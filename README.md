@@ -170,12 +170,79 @@ by retention, centralized/localized concept steering, and small search cost.
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 23m | **GPU**: 0.3h
+- **Jobs**: 9 total (8 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-05 05:18] - method_runs
+- Implemented and ran the paper's TopK SAE pretraining, concept-score
+  assignment, CA/DC/L1 supervised fine-tuning, and single-latent steering on
+  synthetic and tiny-diffusion activation benchmarks.
+- A stricter audit found the activation-only benchmark was not enough for a
+  final core-claim signoff because the intervention was not yet exercised
+  inside a diffusion generation pass.
+- Added hook-based image generation and CLIP image evaluation; submitting that
+  GPU test next.
+
+### [2026-06-05 05:34] - core_claim
+- Continuing-agent audit found the implementation is the paper's actual
+  TopK-SAE plus CA/DC supervised fine-tuning and steering algorithm, not a
+  surrogate.
+- Existing real-diffusion activation scores support the core claim: SAEMNESIA
+  improves average object-erasure score over the unsupervised SAE baseline
+  while using one latent and fewer search evaluations.
+- Image-level diffusion artifacts are still missing, so `core_claim_plus` is
+  pending the next GPU job.
+
+### [2026-06-05 05:35] - core_claim
+- Job `dcc1b786-dba` reached image generation but failed in CLIP image
+  evaluation because Transformers returned structured feature objects.
+- The run also exposed a SAEMNESIA fine-tuning regression on real diffusion
+  activations, so the supervised phase was restored to reconstruction
+  preservation plus CA/DC and latent L1.
+- Milestone remains `core_claim`; the next job retries the full image-level
+  benchmark after these fixes.
+
+### [2026-06-05 05:40] - core_claim
+- Job `860fbb99-dee` completed the full hook-based image-generation and CLIP
+  image-evaluation path.
+- Image-level scoring supports the method over the unsupervised SAE baseline:
+  SAEMNESIA Avg 57.99 versus baseline Avg 48.61 on the tiny diffusion image
+  benchmark.
+- The activation aggregate in the same run regressed, so `core_claim_plus`
+  remains pending a corrective rerun with the earlier successful fine-tuning
+  sparsity term.
+
+### [2026-06-05 05:47] - core_claim
+- Job `dab41b3f-edf` completed the corrective full diffusion activation plus
+  image benchmark.
+- The image-level result remained positive, but the latest activation aggregate
+  still trailed the unsupervised SAE baseline by 0.87 Avg points.
+- `scripts/run.sh` now calls `scripts/reproduce.sh` so the next job refreshes
+  all implemented experiments, including the synthetic experiments, in one
+  final scoring file.
+
+### [2026-06-05 05:55] - core_claim_plus
+- Job `0f3c6e7e-cec` completed the full end-to-end reproduction suite.
+- SAEMNESIA beats the unsupervised SAE baseline on synthetic object unlearning,
+  synthetic sequential unlearning, and image-level tiny-diffusion unlearning,
+  while preserving the intended locality and search-effort constraints.
+- The latest real-diffusion activation aggregate remains weaker than the
+  baseline, so the reproduction stops at `core_claim_plus` rather than a higher
+  milestone.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.

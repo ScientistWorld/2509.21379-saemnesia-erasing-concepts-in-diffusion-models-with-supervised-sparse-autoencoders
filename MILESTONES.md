@@ -62,7 +62,4 @@
   milestone.
 
 ## Stop Justification
-- Stopped after reaching `core_claim_plus`. The reusable environment is
-  complete, the full suite validates, and the remaining gap is a research
-  quality issue in the scaled real-activation benchmark rather than a packaging
-  or execution blocker.
+- Completed at milestone `core_claim_plus`.
