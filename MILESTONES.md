@@ -43,7 +43,15 @@
   remains pending a corrective rerun with the earlier successful fine-tuning
   sparsity term.
 
+### [2026-06-05 05:47] - core_claim
+- Job `dab41b3f-edf` completed the corrective full diffusion activation plus
+  image benchmark.
+- The image-level result remained positive, but the latest activation aggregate
+  still trailed the unsupervised SAE baseline by 0.87 Avg points.
+- `scripts/run.sh` now calls `scripts/reproduce.sh` so the next job refreshes
+  all implemented experiments, including the synthetic experiments, in one
+  final scoring file.
+
 ## Stop Justification
-- Not stopped. The next job reruns the full activation plus image benchmark
-  after restoring the fine-tuning sparsity term used in the successful
-  real-activation reproduction.
+- Not stopped. The next job runs the full end-to-end reproduction script to
+  refresh all implemented scores before final milestone assessment.

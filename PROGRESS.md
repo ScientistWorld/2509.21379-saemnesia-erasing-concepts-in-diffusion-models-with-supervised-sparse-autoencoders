@@ -109,18 +109,30 @@ Completed job `860fbb99-dee`:
 - The same run still regressed on activation aggregation: SAEMNESIA Avg 60.42
   versus baseline Avg 61.46 for `diffusion_activation_unlearning`.
 
-Pending corrective retry:
+Completed job `dab41b3f-edf`:
 
-- The current turn restores the supervised fine-tuning sparsity term to
-  pre-activation L1, matching the earlier successful real-activation run, and
-  resubmits the full activation plus image benchmark.
-- Until that job completes, the current milestone remains `core_claim` from the
-  completed real-diffusion activation benchmark rather than `core_claim_plus`.
+- The full diffusion activation plus hook-based image benchmark completed after
+  restoring pre-activation L1.
+- `tiny_diffusion_image_unlearning` remained positive: SAEMNESIA Avg 57.99
+  versus baseline Avg 48.61.
+- `diffusion_activation_unlearning` remained slightly below the baseline in
+  the latest scored run: SAEMNESIA Avg 60.59 versus baseline Avg 61.46, though
+  SAEMNESIA still used one latent and seven search evaluations versus three
+  latents and 21 evaluations for the baseline.
+
+Pending full-suite refresh:
+
+- The current turn updates `scripts/run.sh` to call `scripts/reproduce.sh` so
+  the next job refreshes `scoring/scores.json` with the synthetic, diffusion
+  activation, sequential, and image experiments in one end-to-end run.
+- Until that job completes, the current milestone remains `core_claim`; the
+  image-level result supports the core claim, while activation aggregate
+  weakness is documented as a limitation.
 
 ## Remaining
 
-- Run the new in-denoising image benchmark in the container and compare
-  SAEMNESIA against the unsupervised SAE baseline.
+- Run the full end-to-end reproduction script once after image evaluation was
+  added so `scoring/scores.json` includes every implemented experiment.
 - Higher-fidelity future work would replace the tiny public pipeline with
   Stable Diffusion v1.5 cross-attention activations from UnlearnCanvas and
   reproduce more paper tables.
@@ -143,6 +155,10 @@ Pending corrective retry:
   end-to-end, but it also confirmed that TopK-latent L1 in fine-tuning weakens
   the real-activation reproduction. The method now uses pre-activation L1 as in
   the earlier successful run.
+- Job `dab41b3f-edf` showed that restoring pre-activation L1 was not sufficient
+  to recover the earlier 72.22 activation Avg in the current full diffusion
+  pipeline. The reproducible image-level benchmark remains positive, and the
+  activation shortfall is retained in `scores.json` rather than hidden.
 - The tiny diffusion model is much less semantically capable than SD v1.5, so
   the reproduced scores should be interpreted as a scaled validation of the
   algorithm and evaluation environment, not an attempt to match the paper's
