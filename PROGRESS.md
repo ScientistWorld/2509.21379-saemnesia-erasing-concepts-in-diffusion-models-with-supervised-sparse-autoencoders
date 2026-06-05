@@ -11,18 +11,24 @@
 - Added a method-agnostic evaluator that reads artifacts and writes
   `scoring/scores.json`.
 - `python validate.py --reference-only` passes.
+- CPU job `5c96b9a5-705` completed the full `scripts/reproduce.sh` path.
 
 ## Results
 
-No compute job has completed yet. The next submitted job runs
-`scripts/reproduce.sh` to generate scores for the baseline and SAEMNESIA method.
+Completed job `5c96b9a5-705`:
+
+- `unsupervised_sae`: UA 84.03, IRA 97.71, CRA 82.12, Avg 87.95.
+- `saemnesia_synthetic`: UA 45.66, IRA 100.00, CRA 93.66, Avg 79.77.
+- SAEMNESIA centralization was strong (`centralization_gap` 0.212 vs. baseline
+  0.038) and used one latent with seven search evaluations, but the steering was
+  too weak to erase target objects reliably.
 
 ## Remaining
 
-- Run the reproduction inside the container with dependencies installed.
-- Inspect `scoring/scores.json` and compare against the reference contract.
-- If the method runs but the primary result is weak, tune the scaled experiment
-  without changing the SAEMNESIA algorithm.
+- Rerun after fixing the steering threshold to use the paper's global activation
+  mean condition and adding the seven-value multiplier search on validation.
+- Reach `core_claim` only if SAEMNESIA improves object unlearning while
+  preserving retention and reduced search cost.
 
 ## Issues
 
@@ -32,6 +38,9 @@ No compute job has completed yet. The next submitted job runs
 - Full UnlearnCanvas plus Stable Diffusion activation extraction is too large
   for the first job, so the current environment uses a deterministic activation
   substitute.
+- Initial steering used the concept mean as the activation threshold. The paper
+  thresholds on the overall validation mean and uses the concept mean for
+  normalization; this has been fixed for the next run.
 
 ## Deviations from Paper
 

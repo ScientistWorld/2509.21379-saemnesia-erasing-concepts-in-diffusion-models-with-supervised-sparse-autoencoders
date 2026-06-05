@@ -133,15 +133,18 @@ def steer_concepts(
     x: torch.Tensor,
     concept_map: dict[int, int],
     concept_means: torch.Tensor,
-    gamma: float,
+    global_means: torch.Tensor,
+    gamma_by_concept: dict[int, float] | float,
 ) -> tuple[torch.Tensor, torch.Tensor]:
     outputs = []
     targets = []
     for concept, latent in concept_map.items():
         _, _, z = model(x)
-        threshold = concept_means[concept, latent]
+        gamma = gamma_by_concept[concept] if isinstance(gamma_by_concept, dict) else gamma_by_concept
+        concept_mean = concept_means[concept, latent]
+        threshold = global_means[latent]
         mask = z[:, latent] > threshold
-        z[mask, latent] = gamma * threshold * z[mask, latent]
+        z[mask, latent] = gamma * concept_mean * z[mask, latent]
         outputs.append(model.decode(z).cpu())
         targets.append(concept)
     return torch.stack(outputs, dim=0), torch.tensor(targets, dtype=torch.long)

@@ -20,6 +20,50 @@ from saemnesia import (
 )
 
 
+def _nearest(x: torch.Tensor, prototypes: torch.Tensor) -> torch.Tensor:
+    distances = ((x[:, None, :] - prototypes[None, :, :]) ** 2).sum(dim=-1)
+    return distances.argmin(dim=1)
+
+
+@torch.no_grad()
+def _select_multipliers(
+    model: TopKSAE,
+    val_x: torch.Tensor,
+    val_object: torch.Tensor,
+    val_style: torch.Tensor,
+    object_proto: torch.Tensor,
+    style_proto: torch.Tensor,
+    object_map: dict[int, int],
+    concept_means: torch.Tensor,
+    global_means: torch.Tensor,
+    candidates: tuple[float, ...],
+) -> dict[int, float]:
+    selected: dict[int, float] = {}
+    n_objects = len(object_map)
+    for concept in range(n_objects):
+        best_gamma = candidates[0]
+        best_score = -1.0
+        latent = object_map[concept]
+        for gamma in candidates:
+            _, _, z = model(val_x)
+            mask = z[:, latent] > global_means[latent]
+            z[mask, latent] = gamma * concept_means[concept, latent] * z[mask, latent]
+            x_hat = model.decode(z)
+            obj_pred = _nearest(x_hat, object_proto)
+            style_pred = _nearest(x_hat, style_proto)
+            target_mask = val_object == concept
+            retain_mask = ~target_mask
+            ua = (obj_pred[target_mask] != concept).float().mean()
+            ira = (obj_pred[retain_mask] == val_object[retain_mask]).float().mean()
+            cra = (style_pred == val_style).float().mean()
+            score = float(((ua + ira + cra) / 3.0).item())
+            if score > best_score:
+                best_score = score
+                best_gamma = gamma
+        selected[concept] = float(best_gamma)
+    return selected
+
+
 def train(dataset_path: Path, out_dir: Path, config: SaemnesiaConfig) -> dict:
     torch.manual_seed(config.seed)
     np.random.seed(config.seed)
@@ -31,6 +75,8 @@ def train(dataset_path: Path, out_dir: Path, config: SaemnesiaConfig) -> dict:
     val_object = torch.tensor(data["val_object"], dtype=torch.long)
     val_style = torch.tensor(data["val_style"], dtype=torch.long)
     test_x = torch.tensor(data["test_x"], dtype=torch.float32)
+    object_proto = torch.tensor(data["object_proto"], dtype=torch.float32)
+    style_proto = torch.tensor(data["style_proto"], dtype=torch.float32)
     n_objects = len(data["objects"])
     n_styles = len(data["styles"])
 
@@ -81,8 +127,21 @@ def train(dataset_path: Path, out_dir: Path, config: SaemnesiaConfig) -> dict:
         for concept in range(n_objects):
             means.append(val_z[val_object == concept].mean(dim=0))
         concept_means = torch.stack(means, dim=0)
+        global_means = val_z.mean(dim=0)
+        gamma_by_concept = _select_multipliers(
+            model,
+            val_x,
+            val_object,
+            val_style,
+            object_proto,
+            style_proto,
+            object_map,
+            concept_means,
+            global_means,
+            (-1.0, -2.0, -5.0, -10.0, -20.0, -40.0, -80.0),
+        )
         steered_x, target_objects = steer_concepts(
-            model, test_x, object_map, concept_means, config.steering_gamma
+            model, test_x, object_map, concept_means, global_means, gamma_by_concept
         )
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -99,6 +158,7 @@ def train(dataset_path: Path, out_dir: Path, config: SaemnesiaConfig) -> dict:
     summary = {
         "object_map": object_map,
         "style_map": style_map,
+        "gamma_by_concept": gamma_by_concept,
         "centralization_gap": centralization_gap,
         "reconstruction_mse": recon_mse,
         "config": config.__dict__,

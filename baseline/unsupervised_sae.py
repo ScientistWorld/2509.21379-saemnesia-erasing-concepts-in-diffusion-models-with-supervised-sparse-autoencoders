@@ -43,12 +43,13 @@ def main() -> None:
     top_latents = torch.topk(scores, k=3, dim=1).indices
     with torch.no_grad():
         _, _, val_z = model(val_x)
+        global_means = val_z.mean(dim=0)
         steered = []
         for concept in range(n_objects):
             _, _, z = model(test_x)
             for latent in top_latents[concept].tolist():
                 threshold = val_z[val_object == concept, latent].mean()
-                mask = z[:, latent] > threshold
+                mask = z[:, latent] > global_means[latent]
                 z[mask, latent] = cfg.steering_gamma * threshold * z[mask, latent]
             steered.append(model.decode(z).cpu())
         recon, _, _ = model(test_x)
