@@ -15,9 +15,9 @@ minus the corresponding normalized average on samples not containing that
 concept. Each object and style is assigned a distinct high-scoring latent.
 
 At inference, the method erases an object by steering only that object's assigned
-post-TopK latent. If the latent activation is above its validation-set concept
-mean, it is multiplied by a negative concept multiplier normalized by that mean,
-then decoded back to the activation space.
+post-TopK latent. If the latent activation is above its validation-set global
+mean, it is multiplied by a negative concept multiplier scaled by the target
+concept mean, then decoded back to the activation space.
 
 The baseline is an unsupervised TopK SAE that selects multiple top-scoring
 latents per concept post hoc, matching the paper's contrast with SAeUron-style
