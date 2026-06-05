@@ -4,19 +4,19 @@
       "results": {
         "unsupervised_sae_diffusion": {
           "unlearning_accuracy": 100.0,
-          "in_domain_retain_accuracy": 33.33333333333333,
+          "in_domain_retain_accuracy": 31.25,
           "cross_domain_retain_accuracy": 53.125,
-          "avg_score": 62.15277777777778,
-          "centralization_gap": 0.0019772276282310486,
+          "avg_score": 61.458333333333336,
+          "centralization_gap": 0.007901346310973167,
           "latents_per_concept": 3.0,
           "search_evaluations": 21.0
         },
         "saemnesia_diffusion": {
           "unlearning_accuracy": 87.5,
-          "in_domain_retain_accuracy": 41.666666666666664,
-          "cross_domain_retain_accuracy": 87.5,
-          "avg_score": 72.22222222222221,
-          "centralization_gap": 0.0004604714922606945,
+          "in_domain_retain_accuracy": 29.166666666666664,
+          "cross_domain_retain_accuracy": 51.5625,
+          "avg_score": 56.076388888888886,
+          "centralization_gap": 0.0014254942070692778,
           "latents_per_concept": 1.0,
           "search_evaluations": 7.0
         }
@@ -26,17 +26,17 @@
       "results": {
         "unsupervised_sae_diffusion": {
           "sequential_unlearning_accuracy": 93.75,
-          "sequential_retain_accuracy": 61.11111111111111,
-          "cross_domain_retain_accuracy": 50.0,
-          "avg_score": 68.28703703703704,
+          "sequential_retain_accuracy": 58.333333333333336,
+          "cross_domain_retain_accuracy": 42.1875,
+          "avg_score": 64.75694444444446,
           "latents_per_concept": 3.0,
           "search_evaluations": 21.0
         },
         "saemnesia_diffusion": {
-          "sequential_unlearning_accuracy": 93.75,
-          "sequential_retain_accuracy": 66.66666666666666,
-          "cross_domain_retain_accuracy": 62.5,
-          "avg_score": 74.30555555555554,
+          "sequential_unlearning_accuracy": 85.41666666666666,
+          "sequential_retain_accuracy": 44.44444444444444,
+          "cross_domain_retain_accuracy": 42.1875,
+          "avg_score": 57.34953703703704,
           "latents_per_concept": 1.0,
           "search_evaluations": 7.0
         }
