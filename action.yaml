@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Retry the full tiny-diffusion activation and hook-based image benchmark after fixing CLIP structured outputs and restoring SAEMNESIA fine-tuning."
+notes: "Rerun the full tiny-diffusion activation plus image benchmark after restoring pre-activation L1 in SAEMNESIA fine-tuning."
