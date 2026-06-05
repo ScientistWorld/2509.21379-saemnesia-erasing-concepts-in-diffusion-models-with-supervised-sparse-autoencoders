@@ -4,7 +4,7 @@ Evaluation reads method artifacts from `outputs/<method>/artifacts.npz` and
 writes `scoring/scores.json`. The evaluator is method-agnostic and imports only
 from `eval/` and `data/`.
 
-The main experiment is `synthetic_object_unlearning`. It measures:
+The main experiment is `diffusion_activation_unlearning`. It measures:
 
 - `unlearning_accuracy`: target-object samples should no longer be classified as
   the removed object.
@@ -17,8 +17,12 @@ The main experiment is `synthetic_object_unlearning`. It measures:
 - `latents_per_concept`: number of steered latents needed per removed concept.
 - `search_evaluations`: number of steering hyperparameter evaluations required.
 
+The secondary experiment is `diffusion_activation_sequential_unlearning`, which
+applies cumulative object removals and measures sequential unlearning accuracy,
+retention, style/domain preservation, locality, and search cost.
+
 The paper's full benchmark uses UnlearnCanvas ViT classifiers and FID on images.
-This workspace uses prototype classification on activation vectors as a scaled,
-portable substitute, while preserving the benefit and constraint structure:
-successful unlearning must be accompanied by retention, centralized concept
-localization, and small search cost.
+This workspace uses prototype classification on prompt-level aggregates of U-Net
+cross-attention activations as a scaled, portable substitute, while preserving
+the benefit and constraint structure: successful unlearning must be accompanied
+by retention, centralized/localized concept steering, and small search cost.

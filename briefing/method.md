@@ -2,7 +2,9 @@
 
 SAEMNESIA trains a supervised TopK sparse autoencoder over diffusion
 cross-attention activations. The reproduced method keeps the paper's computation
-but scales the activation source to a deterministic synthetic dataset.
+but scales the activation source to a public tiny Stable Diffusion pipeline. A
+synthetic activation generator remains available as a lightweight regression
+test, while the scored target uses real U-Net cross-attention activations.
 
 The implementation has two training phases. First, a TopK sparse autoencoder is
 trained with reconstruction loss and an auxiliary dead-latent loss. Second, the

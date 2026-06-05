@@ -71,15 +71,23 @@ Completed job `e277c33d-610`:
   reproduction. The next job uses prompt-level aggregation for evaluation and
   prefers the paper's `up.1.1`-analogue cross-attention block.
 
+Completed job `61a96657-264`:
+
+- Re-ran the real tiny Stable Diffusion benchmark with prompt-level evaluation
+  aggregation and the `up.1.1`-analogue cross-attention block.
+- `diffusion_activation_unlearning`: SAEMNESIA Avg 72.22 versus baseline Avg
+  62.15. It used one latent per concept and seven search evaluations, while
+  the baseline used three latents and 21 evaluations.
+- `diffusion_activation_sequential_unlearning`: SAEMNESIA Avg 74.31 versus
+  baseline Avg 68.29 with the same locality/search advantage.
+- This supports the paper's central claim in a scaled real-diffusion activation
+  setting: supervised SAE concept assignment enables more targeted concept
+  erasure than the unsupervised SAE baseline.
+
 ## Remaining
 
 - Run the new diffusion activation benchmark in the container and compare
   SAEMNESIA against the unsupervised SAE baseline.
-- Re-run the diffusion activation benchmark after fixing prompt-level
-  evaluation and block selection.
-- If the tiny-diffusion benchmark supports the core claim with meaningful
-  retention, restore `core_claim`; if it also validates the sequential target,
-  restore `core_claim_plus`.
 - Higher-fidelity future work would replace the tiny public pipeline with
   Stable Diffusion v1.5 cross-attention activations from UnlearnCanvas and
   reproduce more paper tables.
@@ -95,6 +103,10 @@ Completed job `e277c33d-610`:
 - First real-activation job scored each spatial vector independently, which
   made background patches dominate retention. The evaluator now aggregates
   vectors by prompt/image ID when the dataset provides `test_prompt_id`.
+- The tiny diffusion model is much less semantically capable than SD v1.5, so
+  the reproduced scores should be interpreted as a scaled validation of the
+  algorithm and evaluation environment, not an attempt to match the paper's
+  absolute UnlearnCanvas numbers.
 - Initial steering used the concept mean as the activation threshold. The paper
   thresholds on the overall validation mean and uses the concept mean for
   normalization; this was fixed before job `4af9f542-442`.

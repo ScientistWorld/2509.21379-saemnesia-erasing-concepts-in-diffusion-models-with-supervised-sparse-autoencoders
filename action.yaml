@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: true
-milestone: method_runs
-notes: "Second real-activation test: use the paper's up.1.1-analogue cross-attention block, prompt-level evaluation aggregation, and stronger SAEMNESIA fine-tuning to check whether the diffusion benchmark supports core_claim."
+action: done
+gpus: 0
+test: false
+milestone: core_claim_plus
+notes: "Reproduced the core claim and an additional sequential setting on real tiny Stable Diffusion U-Net cross-attention activations. SAEMNESIA outperforms the unsupervised SAE baseline while using fewer latents and fewer steering search evaluations; environment and scoring files are packaged."

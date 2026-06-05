@@ -6,11 +6,14 @@ that contain known object and style concepts. For a requested target object, it
 must suppress evidence of that object while preserving non-target objects and
 the style/domain information.
 
-The reusable benchmark in this workspace uses a deterministic, scaled activation
-dataset rather than full Stable Diffusion images. Each sample is an
-activation-like vector labeled with one object and one style. The problem remains
-the same: remove a requested object concept from the representation without
-collapsing unrelated object or style information.
+The reusable benchmark in this workspace uses a scaled real-diffusion
+activation dataset rather than full Stable Diffusion images. Activations are
+extracted from a local tiny Stable Diffusion U-Net cross-attention block while
+generating structured object/style prompts. Each vector is labeled with one
+object and one style, and evaluation aggregates vectors back to prompt-level
+representations. The problem remains the same: remove a requested object concept
+from the representation without collapsing unrelated object or style
+information.
 
 The method under test must write steered activation artifacts for each target
 object. Evaluation code then scores those artifacts without depending on the

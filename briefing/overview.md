@@ -7,6 +7,6 @@ rather than searching over many latent combinations.
 
 This reproduction implements the paper's TopK SAE, supervised
 concept-assignment/decorrelation losses, score-based concept mapping, and
-single-latent steering on a scaled activation benchmark. The environment compares
-the supervised method against an unsupervised SAE baseline and scores both
-unlearning effectiveness and retention/search constraints.
+single-latent steering on a scaled real-diffusion activation benchmark. The
+environment compares the supervised method against an unsupervised SAE baseline
+and scores both unlearning effectiveness and retention/search constraints.

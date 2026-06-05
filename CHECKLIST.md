@@ -33,12 +33,12 @@
 - [x] Dataset generator implemented
 - [x] Tiny Stable Diffusion model download scripted
 - [x] Real diffusion activation benchmark run in container
-- [ ] Prompt-level real diffusion evaluation validated
+- [x] Prompt-level real diffusion evaluation validated
 
 ## Milestones
 - [x] `method_runs`
-- [ ] `core_claim`
-- [ ] `core_claim_plus`
+- [x] `core_claim`
+- [x] `core_claim_plus`
 - [ ] `secondary_claims`
 - [ ] `majority`
 - [ ] `near_complete`

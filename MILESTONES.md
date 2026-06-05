@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -17,3 +17,9 @@
 - GPU test job `e277c33d-610` completed end-to-end on real tiny Stable Diffusion U-Net cross-attention activations.
 - SAEMNESIA beat the unsupervised SAE baseline on average score while using one latent and seven evaluations, but retention was weak because the first evaluator scored individual spatial vectors rather than prompt/image-level representations.
 - Updated the extractor to prefer the paper's `up.1.1`-analogue cross-attention block and updated evaluation to aggregate vectors by prompt ID when available.
+
+### [2026-06-05 05:09] - core_claim_plus
+- GPU test job `61a96657-264` completed the revised real-diffusion activation benchmark.
+- On single-object unlearning, SAEMNESIA improved average score over the unsupervised SAE baseline (72.22 vs. 62.15) while using one latent per concept and seven search evaluations instead of three latents and 21 evaluations.
+- On sequential unlearning, SAEMNESIA also improved average score (74.31 vs. 68.29) with the same locality/search advantage.
+- The result restores `core_claim_plus` on a scaled but real diffusion activation setting.
