@@ -31,6 +31,9 @@
   `method/diffusion_generate.py` applies SAE steering inside a U-Net
   cross-attention module during denoising, and `eval/evaluate_images.py` scores
   generated images with a fixed local CLIP classifier.
+- GPU job `0f3c6e7e-cec` completed the full end-to-end `scripts/reproduce.sh`
+  suite and `python validate.py --compare` passes with all five implemented
+  experiments in `scoring/scores.json`.
 
 ## Results
 
@@ -120,22 +123,33 @@ Completed job `dab41b3f-edf`:
   SAEMNESIA still used one latent and seven search evaluations versus three
   latents and 21 evaluations for the baseline.
 
-Pending full-suite refresh:
+Completed job `0f3c6e7e-cec`:
 
-- The current turn updates `scripts/run.sh` to call `scripts/reproduce.sh` so
-  the next job refreshes `scoring/scores.json` with the synthetic, diffusion
-  activation, sequential, and image experiments in one end-to-end run.
-- Until that job completes, the current milestone remains `core_claim`; the
-  image-level result supports the core claim, while activation aggregate
-  weakness is documented as a limitation.
+- Ran the full end-to-end reproduction suite through `scripts/run.sh`, which
+  now delegates to `scripts/reproduce.sh`.
+- `synthetic_object_unlearning`: SAEMNESIA Avg 98.09 versus baseline Avg 90.87,
+  with one latent and seven search evaluations versus three latents and 21
+  evaluations.
+- `synthetic_sequential_unlearning`: SAEMNESIA Avg 93.45 versus baseline Avg
+  78.16, again with the lower locality/search cost.
+- `tiny_diffusion_image_unlearning`: SAEMNESIA Avg 57.99 versus baseline Avg
+  48.61, with 100.00 target-object erasure versus 75.00 for the baseline.
+- The latest real-diffusion activation aggregate remains the main limitation:
+  SAEMNESIA Avg 60.59 versus baseline Avg 61.46 for single-target activation
+  unlearning, and 58.04 versus 64.76 for sequential activation unlearning.
+- Current milestone is `core_claim_plus`: the method's core computation is
+  reproduced and supports the claim across synthetic object, synthetic
+  sequential, and image-level tiny-diffusion settings, but not across the full
+  real-activation score suite.
 
 ## Remaining
 
-- Run the full end-to-end reproduction script once after image evaluation was
-  added so `scoring/scores.json` includes every implemented experiment.
-- Higher-fidelity future work would replace the tiny public pipeline with
+- Higher-fidelity future work should replace the tiny public pipeline with
   Stable Diffusion v1.5 cross-attention activations from UnlearnCanvas and
   reproduce more paper tables.
+- Improve the scaled real-diffusion activation benchmark, where the current
+  prompt-level aggregate does not consistently favor SAEMNESIA despite positive
+  image-level and synthetic results.
 
 ## Issues
 
@@ -159,6 +173,9 @@ Pending full-suite refresh:
   to recover the earlier 72.22 activation Avg in the current full diffusion
   pipeline. The reproducible image-level benchmark remains positive, and the
   activation shortfall is retained in `scores.json` rather than hidden.
+- Job `0f3c6e7e-cec` refreshed all implemented scores in one file. The synthetic
+  and image-level experiments support the claim; the real-activation aggregate
+  is the main unresolved gap and is not hidden or replaced by paper values.
 - The tiny diffusion model is much less semantically capable than SD v1.5, so
   the reproduced scores should be interpreted as a scaled validation of the
   algorithm and evaluation environment, not an attempt to match the paper's

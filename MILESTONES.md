@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -52,6 +52,17 @@
   all implemented experiments, including the synthetic experiments, in one
   final scoring file.
 
+### [2026-06-05 05:55] - core_claim_plus
+- Job `0f3c6e7e-cec` completed the full end-to-end reproduction suite.
+- SAEMNESIA beats the unsupervised SAE baseline on synthetic object unlearning,
+  synthetic sequential unlearning, and image-level tiny-diffusion unlearning,
+  while preserving the intended locality and search-effort constraints.
+- The latest real-diffusion activation aggregate remains weaker than the
+  baseline, so the reproduction stops at `core_claim_plus` rather than a higher
+  milestone.
+
 ## Stop Justification
-- Not stopped. The next job runs the full end-to-end reproduction script to
-  refresh all implemented scores before final milestone assessment.
+- Stopped after reaching `core_claim_plus`. The reusable environment is
+  complete, the full suite validates, and the remaining gap is a research
+  quality issue in the scaled real-activation benchmark rather than a packaging
+  or execution blocker.
