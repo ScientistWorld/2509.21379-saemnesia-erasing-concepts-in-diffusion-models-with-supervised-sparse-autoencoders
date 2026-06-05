@@ -17,8 +17,8 @@ collateral damage.
 
 Scientists may change the sparse representation model, assignment strategy,
 regularization, steering rule, training schedule, or concept-localization
-procedure, as long as the method still operates on the provided activations and
-produces evaluated steering artifacts.
+procedure, as long as the method still operates through interpretable
+activation-space control and produces evaluated image or activation artifacts.
 
 ## Out of Bounds
 

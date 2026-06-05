@@ -32,13 +32,15 @@
 ## Data
 - [x] Dataset generator implemented
 - [x] Tiny Stable Diffusion model download scripted
+- [x] CLIP evaluator model download scripted
 - [x] Real diffusion activation benchmark run in container
 - [x] Prompt-level real diffusion evaluation validated
+- [ ] In-denoising image benchmark run in container
 
 ## Milestones
 - [x] `method_runs`
-- [x] `core_claim`
-- [x] `core_claim_plus`
+- [ ] `core_claim`
+- [ ] `core_claim_plus`
 - [ ] `secondary_claims`
 - [ ] `majority`
 - [ ] `near_complete`

@@ -28,6 +28,19 @@ mkdir -p scoring
 
 METHOD_NAME="${1:-saemnesia_synthetic}"
 ARTIFACTS="${2:-outputs/${METHOD_NAME}/artifacts.npz}"
+
+if [ -d "$ARTIFACTS" ] && [ -f "$ARTIFACTS/images.jsonl" ]; then
+  IMAGE_EXPERIMENT="${3:-tiny_diffusion_image_unlearning}"
+  CLIP_DIR="${4:-data/downloads/clip-vit-large-patch14}"
+  python eval/evaluate_images.py \
+    --images-dir "$ARTIFACTS" \
+    --clip-dir "$CLIP_DIR" \
+    --scores scoring/scores.json \
+    --method-name "$METHOD_NAME" \
+    --experiment "$IMAGE_EXPERIMENT"
+  exit 0
+fi
+
 DATASET="${3:-data/saemnesia_synthetic.npz}"
 OBJECT_EXPERIMENT="${4:-synthetic_object_unlearning}"
 SEQUENTIAL_EXPERIMENT="${5:-synthetic_sequential_unlearning}"

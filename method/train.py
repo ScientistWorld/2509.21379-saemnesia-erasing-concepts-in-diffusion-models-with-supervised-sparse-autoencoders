@@ -137,10 +137,11 @@ def train(dataset_path: Path, out_dir: Path, config: SaemnesiaConfig) -> dict:
 
     for _ in range(config.finetune_epochs):
         for x, obj, style in loader:
-            recon, pre, _ = model(x)
-            unsup = F.mse_loss(recon, x)
+            recon, pre, z = model(x)
+            fired += (z > 0).any(dim=0).float()
+            unsup = F.mse_loss(recon, x) + config.aux_alpha * auxiliary_dead_latent_loss(model, x, pre, fired)
             sup = supervised_loss(pre, obj, style, object_map, style_map, config.dc_gamma)
-            l1 = pre.abs().mean()
+            l1 = F.relu(pre).mean()
             loss = unsup + config.beta * sup + config.l1_lambda * l1
             opt.zero_grad()
             loss.backward()
@@ -178,7 +179,22 @@ def train(dataset_path: Path, out_dir: Path, config: SaemnesiaConfig) -> dict:
         )
 
     out_dir.mkdir(parents=True, exist_ok=True)
-    torch.save({"model": model.state_dict(), "object_map": object_map, "style_map": style_map}, out_dir / "model.pt")
+    torch.save(
+        {
+            "model": model.state_dict(),
+            "dim": train_x.shape[1],
+            "n_latents": config.n_latents,
+            "k": config.k,
+            "object_map": object_map,
+            "style_map": style_map,
+            "concept_means": concept_means.cpu(),
+            "global_means": global_means.cpu(),
+            "gamma_by_concept": gamma_by_concept,
+            "objects": [str(x) for x in data["objects"].tolist()],
+            "styles": [str(x) for x in data["styles"].tolist()],
+        },
+        out_dir / "model.pt",
+    )
     np.savez_compressed(
         out_dir / "artifacts.npz",
         steered_x=steered_x.numpy(),

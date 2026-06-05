@@ -1,5 +1,12 @@
 # Experiment Overview
 
+## tiny_diffusion_image_unlearning
+
+Tests the concept-erasure task on generated images from a local tiny diffusion
+model. The experiment asks whether target-object prompts stop being recognized
+as the target object while unrelated object prompts and style/domain labels
+remain recognizable.
+
 ## diffusion_activation_unlearning
 
 Tests the central concept-erasure task on cross-attention activations extracted

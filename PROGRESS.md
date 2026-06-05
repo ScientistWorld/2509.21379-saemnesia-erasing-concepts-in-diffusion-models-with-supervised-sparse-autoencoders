@@ -27,6 +27,10 @@
   `diffusers/tiny-stable-diffusion-torch`: `data/diffusion_activations.py`
   hooks a U-Net cross-attention module, stores object/style-labeled
   activations, and reuses the existing method-independent evaluator.
+- Added hook-based tiny Stable Diffusion image generation:
+  `method/diffusion_generate.py` applies SAE steering inside a U-Net
+  cross-attention module during denoising, and `eval/evaluate_images.py` scores
+  generated images with a fixed local CLIP classifier.
 
 ## Results
 
@@ -84,9 +88,17 @@ Completed job `61a96657-264`:
   setting: supervised SAE concept assignment enables more targeted concept
   erasure than the unsupervised SAE baseline.
 
+Pending image-level job:
+
+- The current turn submits a GPU test that generates images with the SAE hook
+  active during denoising for both the unsupervised baseline and SAEMNESIA, then
+  scores `tiny_diffusion_image_unlearning` with CLIP.
+- Until that job completes, the conservative milestone is `method_runs` rather
+  than a finalized `core_claim`.
+
 ## Remaining
 
-- Run the new diffusion activation benchmark in the container and compare
+- Run the new in-denoising image benchmark in the container and compare
   SAEMNESIA against the unsupervised SAE baseline.
 - Higher-fidelity future work would replace the tiny public pipeline with
   Stable Diffusion v1.5 cross-attention activations from UnlearnCanvas and

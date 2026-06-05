@@ -118,6 +118,25 @@ def main() -> None:
             sequential_removed.append(mask_row)
         recon, _, _ = model(test_x)
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    concept_means = torch.stack(
+        [val_z[val_object == concept].mean(dim=0) for concept in range(n_objects)],
+        dim=0,
+    )
+    torch.save(
+        {
+            "model": model.state_dict(),
+            "dim": train_x.shape[1],
+            "n_latents": n_latents,
+            "k": k,
+            "top_latents": top_latents.cpu(),
+            "concept_means": concept_means.cpu(),
+            "global_means": global_means.cpu(),
+            "steering_gamma": steering_gamma,
+            "objects": [str(x) for x in data["objects"].tolist()],
+            "styles": [str(x) for x in data["styles"].tolist()],
+        },
+        args.out_dir / "model.pt",
+    )
     np.savez_compressed(
         args.out_dir / "artifacts.npz",
         steered_x=torch.stack(steered).numpy(),
