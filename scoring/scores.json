@@ -21,6 +21,26 @@
           "search_evaluations": 7.0
         }
       }
+    },
+    "synthetic_sequential_unlearning": {
+      "results": {
+        "unsupervised_sae": {
+          "sequential_unlearning_accuracy": 99.86400462962962,
+          "sequential_retain_accuracy": 88.49652777777779,
+          "cross_domain_retain_accuracy": 46.12268518518518,
+          "avg_score": 78.16107253086419,
+          "latents_per_concept": 3.0,
+          "search_evaluations": 21.0
+        },
+        "saemnesia_synthetic": {
+          "sequential_unlearning_accuracy": 100.0,
+          "sequential_retain_accuracy": 100.0,
+          "cross_domain_retain_accuracy": 80.35300925925925,
+          "avg_score": 93.45100308641975,
+          "latents_per_concept": 1.0,
+          "search_evaluations": 7.0
+        }
+      }
     }
   }
 }
