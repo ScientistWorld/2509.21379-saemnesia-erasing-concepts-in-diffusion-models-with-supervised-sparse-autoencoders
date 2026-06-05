@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Rerun the full tiny-diffusion activation plus image benchmark after restoring pre-activation L1 in SAEMNESIA fine-tuning."
+notes: "Run the full end-to-end reproduction suite so scores.json includes synthetic, diffusion activation, sequential, and image experiments."
