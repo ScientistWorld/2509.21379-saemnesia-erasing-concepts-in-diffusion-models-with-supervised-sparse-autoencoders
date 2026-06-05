@@ -13,10 +13,10 @@
         },
         "saemnesia_diffusion": {
           "unlearning_accuracy": 87.5,
-          "in_domain_retain_accuracy": 31.25,
-          "cross_domain_retain_accuracy": 62.5,
-          "avg_score": 60.416666666666664,
-          "centralization_gap": 0.0014711740659549832,
+          "in_domain_retain_accuracy": 33.33333333333333,
+          "cross_domain_retain_accuracy": 60.9375,
+          "avg_score": 60.59027777777778,
+          "centralization_gap": 0.0012293757172301412,
           "latents_per_concept": 1.0,
           "search_evaluations": 7.0
         }
