@@ -1,5 +1,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: none
-notes: "CPU smoke test: install dependencies, generate synthetic activation data, run unsupervised SAE baseline and SAEMNESIA, evaluate scores, and validate comparison."
+milestone: method_runs
+notes: "Rerun scaled reproduction after fixing SAEMNESIA steering threshold to use global validation mean and adding seven-value validation multiplier search."
