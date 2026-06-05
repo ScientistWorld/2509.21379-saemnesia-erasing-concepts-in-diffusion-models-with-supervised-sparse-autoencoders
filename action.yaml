@@ -1,8 +1,6 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
-gpus: 1
-test: false
-milestone: core_claim
-notes: "Run the full end-to-end reproduction suite so scores.json includes synthetic, diffusion activation, sequential, and image experiments."
+action: done
+milestone: core_claim_plus
+notes: "Full suite completed and validated. SAEMNESIA reproduces the core claim on synthetic object, synthetic sequential, and tiny-diffusion image experiments; latest real-activation aggregate remains documented as the main limitation."
