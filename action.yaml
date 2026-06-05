@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim
-notes: "Run full tiny-diffusion activation training plus hook-based image generation and CLIP image-level evaluation to test core_claim_plus."
+notes: "Retry the full tiny-diffusion activation and hook-based image benchmark after fixing CLIP structured outputs and restoring SAEMNESIA fine-tuning."
