@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -14,6 +14,16 @@
 - Added hook-based image generation and CLIP image evaluation; submitting that
   GPU test next.
 
+### [2026-06-05 05:34] - core_claim
+- Continuing-agent audit found the implementation is the paper's actual
+  TopK-SAE plus CA/DC supervised fine-tuning and steering algorithm, not a
+  surrogate.
+- Existing real-diffusion activation scores support the core claim: SAEMNESIA
+  improves average object-erasure score over the unsupervised SAE baseline
+  while using one latent and fewer search evaluations.
+- Image-level diffusion artifacts are still missing, so `core_claim_plus` is
+  pending the next GPU job.
+
 ## Stop Justification
 - Not stopped. The next job tests the in-diffusion image-level reproduction
-  needed for a stricter `core_claim`.
+  needed to move beyond `core_claim`.

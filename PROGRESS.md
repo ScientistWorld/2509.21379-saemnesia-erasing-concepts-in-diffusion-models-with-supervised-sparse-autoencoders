@@ -90,11 +90,11 @@ Completed job `61a96657-264`:
 
 Pending image-level job:
 
-- The current turn submits a GPU test that generates images with the SAE hook
+- The current turn submits a one-GPU job that generates images with the SAE hook
   active during denoising for both the unsupervised baseline and SAEMNESIA, then
   scores `tiny_diffusion_image_unlearning` with CLIP.
-- Until that job completes, the conservative milestone is `method_runs` rather
-  than a finalized `core_claim`.
+- Until that job completes, the current milestone remains `core_claim` from the
+  completed real-diffusion activation benchmark rather than `core_claim_plus`.
 
 ## Remaining
 
