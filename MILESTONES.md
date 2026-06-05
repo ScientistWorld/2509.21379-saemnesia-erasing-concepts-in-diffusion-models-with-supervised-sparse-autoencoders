@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -28,5 +28,16 @@
 - The result preserves the paper's core constraints: one latent per concept and
   seven validation search evaluations for the proposed method.
 
+### [2026-06-05 05:08] - core_claim_plus
+- CPU test job `ebd0a5fc-230` completed with exit code 0 on the expanded
+  scoring suite.
+- The cumulative sequential-unlearning experiment reached Avg 93.45 for
+  SAEMNESIA versus Avg 78.16 for the unsupervised SAE baseline.
+- The expanded result still preserves the paper's locality and search
+  constraints: one latent per concept and seven validation search evaluations.
+
 ## Stop Justification
-- Not stopped.
+- Stopping at `core_claim_plus`: the reusable scaled research gym is packaged,
+  validated, and covers the central single-object claim plus a sequential
+  cumulative-removal setting. Full Stable Diffusion/UnlearnCanvas reproduction
+  remains a higher-fidelity extension beyond this compact environment.

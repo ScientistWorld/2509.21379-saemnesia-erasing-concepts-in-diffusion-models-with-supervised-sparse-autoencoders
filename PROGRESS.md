@@ -17,8 +17,9 @@
   claim: supervised concept-latent centralization plus single-latent steering
   outperforms the unsupervised SAE baseline while preserving retention and
   requiring fewer search evaluations.
-- Added a cumulative sequential-unlearning evaluator and artifacts for the next
-  run.
+- CPU job `ebd0a5fc-230` completed the expanded scoring suite, including the
+  cumulative sequential-unlearning stress test.
+- `python validate.py --compare` passes with both scored experiments.
 
 ## Results
 
@@ -38,13 +39,25 @@ Completed job `4af9f542-442`:
   baseline uses three latents per concept and 21 validation evaluations in this
   scaled setup.
 
+Completed job `ebd0a5fc-230`:
+
+- `synthetic_object_unlearning` matched the prior successful run: SAEMNESIA Avg
+  98.09 versus baseline Avg 90.87.
+- `synthetic_sequential_unlearning`: SAEMNESIA sequential UA 100.00, sequential
+  retain 100.00, CRA 80.35, Avg 93.45.
+- `synthetic_sequential_unlearning`: baseline sequential UA 99.86, sequential
+  retain 88.50, CRA 46.12, Avg 78.16.
+- SAEMNESIA preserved the locality and search constraints in the sequential
+  experiment: one latent per concept and seven validation search evaluations.
+
 ## Remaining
 
-- Run the new sequential cumulative-unlearning experiment and compare whether
-  the same single-latent steering policy remains effective after multiple
-  concepts are removed from the same activations.
-- If the sequential run is successful, update `scores.json` and claim
-  `core_claim_plus`.
+- Higher-fidelity future work would replace the synthetic activation benchmark
+  with Stable Diffusion v1.5 cross-attention activations from UnlearnCanvas and
+  reproduce more paper tables.
+- The current environment is complete enough for future agents to optimize the
+  paper's problem family through `scripts/reproduce.sh` and
+  `scripts/evaluate.sh`.
 
 ## Issues
 
