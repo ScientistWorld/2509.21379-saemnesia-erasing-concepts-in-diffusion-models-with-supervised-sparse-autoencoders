@@ -1,5 +1,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: method_runs
-notes: "Rerun scaled reproduction after fixing SAEMNESIA steering threshold to use global validation mean and adding seven-value validation multiplier search."
+milestone: core_claim
+notes: "Run the expanded scaled reproduction with cumulative sequential-unlearning artifacts and scoring; expected to support core_claim_plus if SAEMNESIA keeps retention under cumulative erasure."
