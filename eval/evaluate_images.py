@@ -10,6 +10,58 @@ from PIL import Image
 from transformers import CLIPModel, CLIPProcessor
 
 
+def _feature_tensor(output: object) -> torch.Tensor:
+    """Normalize CLIP feature API differences across Transformers versions."""
+    if torch.is_tensor(output):
+        return output
+    if isinstance(output, (tuple, list)) and output and torch.is_tensor(output[0]):
+        return output[0]
+    if isinstance(output, dict):
+        for key in ("text_embeds", "image_embeds", "pooler_output", "last_hidden_state"):
+            value = output.get(key)
+            if torch.is_tensor(value):
+                return value[:, 0] if key == "last_hidden_state" and value.ndim == 3 else value
+    for attr in ("text_embeds", "image_embeds", "pooler_output", "last_hidden_state"):
+        value = getattr(output, attr, None)
+        if torch.is_tensor(value):
+            return value[:, 0] if attr == "last_hidden_state" and value.ndim == 3 else value
+    raise TypeError(f"Unsupported CLIP feature output type: {type(output)!r}")
+
+
+def _projection_dim(model: CLIPModel) -> int | None:
+    for name in ("text_projection", "visual_projection"):
+        projection = getattr(model, name, None)
+        out_features = getattr(projection, "out_features", None)
+        if isinstance(out_features, int):
+            return out_features
+    projection_dim = getattr(model.config, "projection_dim", None)
+    return int(projection_dim) if projection_dim is not None else None
+
+
+def _project_if_needed(model: CLIPModel, features: torch.Tensor, projection_name: str) -> torch.Tensor:
+    projection_dim = _projection_dim(model)
+    if projection_dim is None or features.shape[-1] == projection_dim:
+        return features
+    projection = getattr(model, projection_name, None)
+    if projection is None:
+        return features
+    return projection(features)
+
+
+def _text_features(model: CLIPModel, text_inputs: object) -> torch.Tensor:
+    features = _feature_tensor(model.get_text_features(**text_inputs))
+    return _project_if_needed(model, features, "text_projection")
+
+
+def _image_features(model: CLIPModel, image_inputs: object) -> torch.Tensor:
+    features = _feature_tensor(model.get_image_features(**image_inputs))
+    return _project_if_needed(model, features, "visual_projection")
+
+
+def _normalize(features: torch.Tensor) -> torch.Tensor:
+    return features / features.norm(dim=-1, keepdim=True).clamp_min(1e-12)
+
+
 def _clip_predict(
     model: CLIPModel,
     processor: CLIPProcessor,
@@ -22,18 +74,16 @@ def _clip_predict(
     text = [template.format(label=label) for label in labels for template in templates]
     text_inputs = processor(text=text, return_tensors="pt", padding=True).to(device)
     with torch.no_grad():
-        text_features = model.get_text_features(**text_inputs)
-        text_features = text_features / text_features.norm(dim=-1, keepdim=True)
+        text_features = _normalize(_text_features(model, text_inputs))
     text_features = text_features.reshape(len(labels), len(templates), -1).mean(dim=1)
-    text_features = text_features / text_features.norm(dim=-1, keepdim=True)
+    text_features = _normalize(text_features)
 
     predictions: list[int] = []
     for start in range(0, len(images), batch_size):
         chunk = images[start : start + batch_size]
         inputs = processor(images=chunk, return_tensors="pt").to(device)
         with torch.no_grad():
-            image_features = model.get_image_features(**inputs)
-            image_features = image_features / image_features.norm(dim=-1, keepdim=True)
+            image_features = _normalize(_image_features(model, inputs))
             logits = image_features @ text_features.T
         predictions.extend(logits.argmax(dim=1).cpu().tolist())
     return np.asarray(predictions, dtype=int)

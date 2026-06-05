@@ -24,6 +24,15 @@
 - Image-level diffusion artifacts are still missing, so `core_claim_plus` is
   pending the next GPU job.
 
+### [2026-06-05 05:35] - core_claim
+- Job `dcc1b786-dba` reached image generation but failed in CLIP image
+  evaluation because Transformers returned structured feature objects.
+- The run also exposed a SAEMNESIA fine-tuning regression on real diffusion
+  activations, so the supervised phase was restored to reconstruction
+  preservation plus CA/DC and latent L1.
+- Milestone remains `core_claim`; the next job retries the full image-level
+  benchmark after these fixes.
+
 ## Stop Justification
 - Not stopped. The next job tests the in-diffusion image-level reproduction
   needed to move beyond `core_claim`.

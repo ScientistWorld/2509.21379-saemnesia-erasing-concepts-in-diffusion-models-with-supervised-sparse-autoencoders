@@ -88,11 +88,23 @@ Completed job `61a96657-264`:
   setting: supervised SAE concept assignment enables more targeted concept
   erasure than the unsupervised SAE baseline.
 
-Pending image-level job:
+Failed job `dcc1b786-dba`:
 
-- The current turn submits a one-GPU job that generates images with the SAE hook
-  active during denoising for both the unsupervised baseline and SAEMNESIA, then
-  scores `tiny_diffusion_image_unlearning` with CLIP.
+- The run completed tiny-diffusion activation extraction, baseline activation
+  scoring, SAEMNESIA activation training, and baseline image generation.
+- The image evaluator crashed before scoring generated images because the
+  installed Transformers version returns structured CLIP feature outputs from
+  `get_text_features`/`get_image_features` rather than raw tensors.
+- The same run also showed a fine-tuning loss regression: SAEMNESIA activation
+  Avg fell to 56.08 versus the baseline's 61.46. The supervised phase now uses
+  reconstruction preservation plus CA/DC and L1 on sparse TopK latents; the
+  auxiliary dead-latent loss remains in the SAE pretraining phase.
+
+Pending retry:
+
+- The current turn resubmits a one-GPU job that generates images with the SAE
+  hook active during denoising for both the unsupervised baseline and
+  SAEMNESIA, then scores `tiny_diffusion_image_unlearning` with CLIP.
 - Until that job completes, the current milestone remains `core_claim` from the
   completed real-diffusion activation benchmark rather than `core_claim_plus`.
 
@@ -115,6 +127,9 @@ Pending image-level job:
 - First real-activation job scored each spatial vector independently, which
   made background patches dominate retention. The evaluator now aggregates
   vectors by prompt/image ID when the dataset provides `test_prompt_id`.
+- Job `dcc1b786-dba` exposed a Transformers 5 CLIP API compatibility issue in
+  the image evaluator; the evaluator now extracts tensors from both legacy
+  tensor returns and structured model outputs.
 - The tiny diffusion model is much less semantically capable than SD v1.5, so
   the reproduced scores should be interpreted as a scaled validation of the
   algorithm and evaluation environment, not an attempt to match the paper's
