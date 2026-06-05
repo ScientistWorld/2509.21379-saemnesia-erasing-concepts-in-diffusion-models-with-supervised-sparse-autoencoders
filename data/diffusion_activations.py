@@ -19,14 +19,21 @@ TEMPLATES = (
 )
 
 
-def _pick_cross_attention_module(unet: torch.nn.Module) -> tuple[str, torch.nn.Module]:
+def _pick_cross_attention_module(unet: torch.nn.Module, target_module: str) -> tuple[str, torch.nn.Module]:
     candidates = [(name, module) for name, module in unet.named_modules() if name.endswith("attn2")]
     if not candidates:
         candidates = [(name, module) for name, module in unet.named_modules() if "attn2" in name]
     if not candidates:
         raise RuntimeError("No U-Net cross-attention module containing 'attn2' was found.")
+    if target_module:
+        for name, module in candidates:
+            if target_module in name:
+                return name, module
     for name, module in candidates:
-        if "up_blocks" in name:
+        if "up_blocks.1.attentions.1" in name:
+            return name, module
+    for name, module in candidates:
+        if "up_blocks.1" in name:
             return name, module
     return candidates[0]
 
@@ -78,7 +85,7 @@ def collect(args: argparse.Namespace) -> dict[str, np.ndarray | str]:
     )
     pipe = pipe.to(device)
     pipe.set_progress_bar_config(disable=True)
-    hook_name, hook_module = _pick_cross_attention_module(pipe.unet)
+    hook_name, hook_module = _pick_cross_attention_module(pipe.unet, args.target_module)
 
     captured: list[torch.Tensor] = []
 
@@ -96,9 +103,11 @@ def collect(args: argparse.Namespace) -> dict[str, np.ndarray | str]:
     for split in split_repeats:
         labels[f"{split}_object"] = []
         labels[f"{split}_style"] = []
+        labels[f"{split}_prompt_id"] = []
 
     try:
         for split, repeats in split_repeats.items():
+            prompt_id = 0
             for obj_id, obj in enumerate(OBJECTS):
                 for style_id, style in enumerate(STYLES):
                     for repeat in range(repeats):
@@ -121,6 +130,8 @@ def collect(args: argparse.Namespace) -> dict[str, np.ndarray | str]:
                         arrays[f"{split}_x"].append(prompt_x)
                         labels[f"{split}_object"].append(np.full(len(prompt_x), obj_id, dtype=np.int64))
                         labels[f"{split}_style"].append(np.full(len(prompt_x), style_id, dtype=np.int64))
+                        labels[f"{split}_prompt_id"].append(np.full(len(prompt_x), prompt_id, dtype=np.int64))
+                        prompt_id += 1
     finally:
         handle.remove()
 
@@ -156,6 +167,7 @@ def main() -> None:
     parser.add_argument("--height", type=int, default=64)
     parser.add_argument("--width", type=int, default=64)
     parser.add_argument("--max-vectors-per-prompt", type=int, default=96)
+    parser.add_argument("--target-module", default="up_blocks.1.attentions.1")
     parser.add_argument("--train-repeats", type=int, default=2)
     parser.add_argument("--val-repeats", type=int, default=1)
     parser.add_argument("--test-repeats", type=int, default=1)

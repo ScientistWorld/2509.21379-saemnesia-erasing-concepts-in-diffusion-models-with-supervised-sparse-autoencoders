@@ -15,9 +15,9 @@ fi
 python method/train.py \
   --dataset "$DATASET" \
   --out-dir "$OUT_DIR" \
-  --pretrain-epochs 12 \
-  --finetune-epochs 18 \
-  --n-latents 64 \
-  --k 6
+  --pretrain-epochs 18 \
+  --finetune-epochs 36 \
+  --n-latents 96 \
+  --k 8
 bash scripts/evaluate.sh saemnesia_diffusion "$OUT_DIR/artifacts.npz" "$DATASET" \
   diffusion_activation_unlearning diffusion_activation_sequential_unlearning

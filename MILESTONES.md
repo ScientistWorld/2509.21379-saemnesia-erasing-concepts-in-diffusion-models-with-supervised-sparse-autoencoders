@@ -12,3 +12,8 @@
 ### [2026-06-05 04:58] - method_runs
 - Continuing audit found that the prior `core_claim_plus` evidence used only synthetic activation vectors, which is not faithful enough to the diffusion-model setting of the paper.
 - Added a real-diffusion activation extraction path for a public tiny Stable Diffusion pipeline and set the current milestone back to `method_runs` until that job completes successfully.
+
+### [2026-06-05 05:05] - method_runs
+- GPU test job `e277c33d-610` completed end-to-end on real tiny Stable Diffusion U-Net cross-attention activations.
+- SAEMNESIA beat the unsupervised SAE baseline on average score while using one latent and seven evaluations, but retention was weak because the first evaluator scored individual spatial vectors rather than prompt/image-level representations.
+- Updated the extractor to prefer the paper's `up.1.1`-analogue cross-attention block and updated evaluation to aggregate vectors by prompt ID when available.

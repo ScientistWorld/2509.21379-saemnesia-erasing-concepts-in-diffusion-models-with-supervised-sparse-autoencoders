@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: true
 milestone: method_runs
-notes: "Audit found the prior core_claim_plus was synthetic-only. This job extracts real tiny Stable Diffusion U-Net cross-attention activations, runs the unsupervised SAE baseline and SAEMNESIA, and validates the new diffusion activation scores."
+notes: "Second real-activation test: use the paper's up.1.1-analogue cross-attention block, prompt-level evaluation aggregation, and stronger SAEMNESIA fine-tuning to check whether the diffusion benchmark supports core_claim."

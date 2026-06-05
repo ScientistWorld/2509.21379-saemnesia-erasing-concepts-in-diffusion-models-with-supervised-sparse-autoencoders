@@ -57,13 +57,29 @@ Completed job `ebd0a5fc-230`:
 - SAEMNESIA preserved the locality and search constraints in the sequential
   experiment: one latent per concept and seven validation search evaluations.
 
+Completed job `e277c33d-610`:
+
+- Real tiny Stable Diffusion activation extraction, baseline training,
+  SAEMNESIA training, and validation all completed in the container.
+- `diffusion_activation_unlearning`: SAEMNESIA Avg 62.34 versus baseline Avg
+  61.11, with one latent per concept and seven search evaluations versus the
+  baseline's three latents and 21 evaluations.
+- `diffusion_activation_sequential_unlearning`: SAEMNESIA Avg 69.58 versus
+  baseline Avg 68.29, again with the lower locality/search cost.
+- The result is a real method run on diffusion activations, but object
+  retention and style retention were too weak to treat as a robust core-claim
+  reproduction. The next job uses prompt-level aggregation for evaluation and
+  prefers the paper's `up.1.1`-analogue cross-attention block.
+
 ## Remaining
 
 - Run the new diffusion activation benchmark in the container and compare
   SAEMNESIA against the unsupervised SAE baseline.
-- If the tiny-diffusion benchmark supports the core claim, restore
-  `core_claim`; if it also validates the sequential target, restore
-  `core_claim_plus`.
+- Re-run the diffusion activation benchmark after fixing prompt-level
+  evaluation and block selection.
+- If the tiny-diffusion benchmark supports the core claim with meaningful
+  retention, restore `core_claim`; if it also validates the sequential target,
+  restore `core_claim_plus`.
 - Higher-fidelity future work would replace the tiny public pipeline with
   Stable Diffusion v1.5 cross-attention activations from UnlearnCanvas and
   reproduce more paper tables.
@@ -76,6 +92,9 @@ Completed job `ebd0a5fc-230`:
 - Full UnlearnCanvas plus Stable Diffusion v1.5 extraction is larger than the
   first validated run. The current iteration adds a public tiny Stable
   Diffusion activation benchmark as an intermediate scale step.
+- First real-activation job scored each spatial vector independently, which
+  made background patches dominate retention. The evaluator now aggregates
+  vectors by prompt/image ID when the dataset provides `test_prompt_id`.
 - Initial steering used the concept mean as the activation threshold. The paper
   thresholds on the overall validation mean and uses the concept mean for
   normalization; this was fixed before job `4af9f542-442`.

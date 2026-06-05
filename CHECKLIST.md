@@ -32,7 +32,8 @@
 ## Data
 - [x] Dataset generator implemented
 - [x] Tiny Stable Diffusion model download scripted
-- [ ] Real diffusion activation benchmark run in container
+- [x] Real diffusion activation benchmark run in container
+- [ ] Prompt-level real diffusion evaluation validated
 
 ## Milestones
 - [x] `method_runs`
