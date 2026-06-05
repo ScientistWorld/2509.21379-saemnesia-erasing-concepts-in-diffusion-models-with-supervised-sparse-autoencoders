@@ -7,3 +7,11 @@ object and style labels. The experiment asks whether a system can remove a
 specified object concept while retaining unrelated objects and the cross-domain
 style signal. It also records whether the intervention is localized and whether
 the search effort remains small.
+
+## synthetic_sequential_unlearning
+
+Tests cumulative concept erasure on the same compact activation benchmark.
+After each step, one more object is considered removed. The experiment measures
+whether the removed set stays erased while the remaining object identities and
+style signal are still preserved. It also keeps the same locality and search
+effort constraints as the single-object target.

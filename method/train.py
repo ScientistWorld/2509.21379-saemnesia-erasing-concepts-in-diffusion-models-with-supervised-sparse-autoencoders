@@ -64,6 +64,36 @@ def _select_multipliers(
     return selected
 
 
+@torch.no_grad()
+def _sequential_steering(
+    model: TopKSAE,
+    x: torch.Tensor,
+    object_map: dict[int, int],
+    concept_means: torch.Tensor,
+    global_means: torch.Tensor,
+    gamma_by_concept: dict[int, float],
+) -> tuple[torch.Tensor, torch.Tensor]:
+    outputs = []
+    masks = []
+    removed: list[int] = []
+    for concept in range(len(object_map)):
+        removed.append(concept)
+        _, _, z = model(x)
+        mask_row = torch.zeros(len(object_map), dtype=torch.int64)
+        for removed_concept in removed:
+            latent = object_map[removed_concept]
+            active = z[:, latent] > global_means[latent]
+            z[active, latent] = (
+                gamma_by_concept[removed_concept]
+                * concept_means[removed_concept, latent]
+                * z[active, latent]
+            )
+            mask_row[removed_concept] = 1
+        outputs.append(model.decode(z).cpu())
+        masks.append(mask_row)
+    return torch.stack(outputs, dim=0), torch.stack(masks, dim=0)
+
+
 def train(dataset_path: Path, out_dir: Path, config: SaemnesiaConfig) -> dict:
     torch.manual_seed(config.seed)
     np.random.seed(config.seed)
@@ -143,6 +173,9 @@ def train(dataset_path: Path, out_dir: Path, config: SaemnesiaConfig) -> dict:
         steered_x, target_objects = steer_concepts(
             model, test_x, object_map, concept_means, global_means, gamma_by_concept
         )
+        sequential_x, sequential_removed = _sequential_steering(
+            model, test_x, object_map, concept_means, global_means, gamma_by_concept
+        )
 
     out_dir.mkdir(parents=True, exist_ok=True)
     torch.save({"model": model.state_dict(), "object_map": object_map, "style_map": style_map}, out_dir / "model.pt")
@@ -150,6 +183,8 @@ def train(dataset_path: Path, out_dir: Path, config: SaemnesiaConfig) -> dict:
         out_dir / "artifacts.npz",
         steered_x=steered_x.numpy(),
         target_objects=target_objects.numpy(),
+        sequential_x=sequential_x.numpy(),
+        sequential_removed=sequential_removed.numpy(),
         centralization_gap=np.asarray(centralization_gap, dtype=np.float32),
         latents_per_concept=np.asarray(1.0, dtype=np.float32),
         search_evaluations=np.asarray(float(config.search_evaluations), dtype=np.float32),

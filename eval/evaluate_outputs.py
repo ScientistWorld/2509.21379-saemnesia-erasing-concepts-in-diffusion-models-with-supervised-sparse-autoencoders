@@ -56,9 +56,58 @@ def evaluate(dataset_path: Path, artifact_path: Path, scores_path: Path, method_
         scores = {"experiments": {}}
     scores.setdefault("experiments", {}).setdefault("synthetic_object_unlearning", {}).setdefault("results", {})
     scores["experiments"]["synthetic_object_unlearning"]["results"][method_name] = metrics
+    if "sequential_x" in artifacts and "sequential_removed" in artifacts:
+        seq_metrics = _evaluate_sequential(
+            artifacts["sequential_x"],
+            artifacts["sequential_removed"].astype(bool),
+            y_obj,
+            y_style,
+            obj_proto,
+            style_proto,
+            latents_per_concept,
+            search_evaluations,
+        )
+        scores.setdefault("experiments", {}).setdefault("synthetic_sequential_unlearning", {}).setdefault(
+            "results", {}
+        )
+        scores["experiments"]["synthetic_sequential_unlearning"]["results"][method_name] = seq_metrics
     scores_path.parent.mkdir(parents=True, exist_ok=True)
     scores_path.write_text(json.dumps(scores, indent=2) + "\n", encoding="utf-8")
     return metrics
+
+
+def _evaluate_sequential(
+    sequential_x: np.ndarray,
+    removed_masks: np.ndarray,
+    y_obj: np.ndarray,
+    y_style: np.ndarray,
+    obj_proto: np.ndarray,
+    style_proto: np.ndarray,
+    latents_per_concept: float,
+    search_evaluations: float,
+) -> dict:
+    ua_values = []
+    ra_values = []
+    cra_values = []
+    for row, removed in enumerate(removed_masks):
+        x = sequential_x[row]
+        obj_pred = _nearest(x, obj_proto)
+        style_pred = _nearest(x, style_proto)
+        removed_sample_mask = removed[y_obj]
+        retained_sample_mask = ~removed_sample_mask
+        ua_values.append(float(np.mean(obj_pred[removed_sample_mask] != y_obj[removed_sample_mask])))
+        if retained_sample_mask.any():
+            ra_values.append(float(np.mean(obj_pred[retained_sample_mask] == y_obj[retained_sample_mask])))
+        cra_values.append(float(np.mean(style_pred == y_style)))
+    return {
+        "sequential_unlearning_accuracy": 100.0 * float(np.mean(ua_values)),
+        "sequential_retain_accuracy": 100.0 * float(np.mean(ra_values)),
+        "cross_domain_retain_accuracy": 100.0 * float(np.mean(cra_values)),
+        "avg_score": 100.0
+        * float((np.mean(ua_values) + np.mean(ra_values) + np.mean(cra_values)) / 3.0),
+        "latents_per_concept": latents_per_concept,
+        "search_evaluations": search_evaluations,
+    }
 
 
 def main() -> None:

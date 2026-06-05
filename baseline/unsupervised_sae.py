@@ -45,6 +45,8 @@ def main() -> None:
         _, _, val_z = model(val_x)
         global_means = val_z.mean(dim=0)
         steered = []
+        sequential = []
+        sequential_removed = []
         for concept in range(n_objects):
             _, _, z = model(test_x)
             for latent in top_latents[concept].tolist():
@@ -52,12 +54,27 @@ def main() -> None:
                 mask = z[:, latent] > global_means[latent]
                 z[mask, latent] = cfg.steering_gamma * threshold * z[mask, latent]
             steered.append(model.decode(z).cpu())
+        removed: list[int] = []
+        for concept in range(n_objects):
+            removed.append(concept)
+            _, _, z = model(test_x)
+            mask_row = torch.zeros(n_objects, dtype=torch.int64)
+            for removed_concept in removed:
+                for latent in top_latents[removed_concept].tolist():
+                    threshold = val_z[val_object == removed_concept, latent].mean()
+                    mask = z[:, latent] > global_means[latent]
+                    z[mask, latent] = cfg.steering_gamma * threshold * z[mask, latent]
+                mask_row[removed_concept] = 1
+            sequential.append(model.decode(z).cpu())
+            sequential_removed.append(mask_row)
         recon, _, _ = model(test_x)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(
         args.out_dir / "artifacts.npz",
         steered_x=torch.stack(steered).numpy(),
         target_objects=np.arange(n_objects),
+        sequential_x=torch.stack(sequential).numpy(),
+        sequential_removed=torch.stack(sequential_removed).numpy(),
         centralization_gap=np.asarray(float((torch.topk(scores, k=2, dim=1).values[:, 0] - torch.topk(scores, k=2, dim=1).values[:, 1]).mean())),
         latents_per_concept=np.asarray(3.0, dtype=np.float32),
         search_evaluations=np.asarray(21.0, dtype=np.float32),

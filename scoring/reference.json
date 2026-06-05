@@ -2,7 +2,7 @@
   "experiments": {
     "synthetic_object_unlearning": {
       "description": "Scaled object concept unlearning with labeled activation vectors, mirroring UnlearnCanvas object/style supervision.",
-      "weight": 1.0,
+      "weight": 0.7,
       "primary_metric": "avg_score",
       "metrics": {
         "unlearning_accuracy": {
@@ -52,6 +52,57 @@
           "cross_domain_retain_accuracy": 88.48,
           "avg_score": 91.51,
           "centralization_gap": 0.0404,
+          "latents_per_concept": 1.0,
+          "search_evaluations": 7.0
+        }
+      }
+    },
+    "synthetic_sequential_unlearning": {
+      "description": "Scaled cumulative object unlearning, mirroring the paper's sequential object-removal stress test.",
+      "weight": 0.3,
+      "primary_metric": "avg_score",
+      "metrics": {
+        "sequential_unlearning_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "sequential_retain_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "cross_domain_retain_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "avg_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "latents_per_concept": {
+          "higher_is_better": false,
+          "coefficient": -0.5
+        },
+        "search_evaluations": {
+          "higher_is_better": false,
+          "coefficient": -0.3
+        }
+      },
+      "results": {
+        "unsupervised_sae": {
+          "type": "baseline",
+          "sequential_unlearning_accuracy": 64.0,
+          "sequential_retain_accuracy": 48.4,
+          "cross_domain_retain_accuracy": 74.14,
+          "avg_score": 62.18,
+          "latents_per_concept": 30.0,
+          "search_evaluations": 210.0
+        },
+        "saemnesia_synthetic": {
+          "type": "proposed",
+          "sequential_unlearning_accuracy": 92.4,
+          "sequential_retain_accuracy": 60.9,
+          "cross_domain_retain_accuracy": 88.48,
+          "avg_score": 80.59,
           "latents_per_concept": 1.0,
           "search_evaluations": 7.0
         }
