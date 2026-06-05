@@ -7,9 +7,9 @@ rather than searching over many latent combinations.
 
 This reproduction implements the paper's TopK SAE, supervised
 concept-assignment/decorrelation losses, score-based concept mapping, and
-single-latent steering on a scaled activation benchmark. The environment compares
-the supervised method against an unsupervised SAE baseline and scores both
-unlearning effectiveness and retention/search constraints.
+single-latent steering on a scaled real-diffusion activation benchmark. The
+environment compares the supervised method against an unsupervised SAE baseline
+and scores both unlearning effectiveness and retention/search constraints.
 
 ---
 
@@ -21,11 +21,14 @@ that contain known object and style concepts. For a requested target object, it
 must suppress evidence of that object while preserving non-target objects and
 the style/domain information.
 
-The reusable benchmark in this workspace uses a deterministic, scaled activation
-dataset rather than full Stable Diffusion images. Each sample is an
-activation-like vector labeled with one object and one style. The problem remains
-the same: remove a requested object concept from the representation without
-collapsing unrelated object or style information.
+The reusable benchmark in this workspace uses a scaled real-diffusion
+activation dataset rather than full Stable Diffusion images. Activations are
+extracted from a local tiny Stable Diffusion U-Net cross-attention block while
+generating structured object/style prompts. Each vector is labeled with one
+object and one style, and evaluation aggregates vectors back to prompt-level
+representations. The problem remains the same: remove a requested object concept
+from the representation without collapsing unrelated object or style
+information.
 
 The method under test must write steered activation artifacts for each target
 object. Evaluation code then scores those artifacts without depending on the
@@ -37,7 +40,9 @@ method implementation.
 
 SAEMNESIA trains a supervised TopK sparse autoencoder over diffusion
 cross-attention activations. The reproduced method keeps the paper's computation
-but scales the activation source to a deterministic synthetic dataset.
+but scales the activation source to a public tiny Stable Diffusion pipeline. A
+synthetic activation generator remains available as a lightweight regression
+test, while the scored target uses real U-Net cross-attention activations.
 
 The implementation has two training phases. First, a TopK sparse autoencoder is
 trained with reconstruction loss and an auxiliary dead-latent loss. Second, the
@@ -50,9 +55,9 @@ minus the corresponding normalized average on samples not containing that
 concept. Each object and style is assigned a distinct high-scoring latent.
 
 At inference, the method erases an object by steering only that object's assigned
-post-TopK latent. If the latent activation is above its validation-set concept
-mean, it is multiplied by a negative concept multiplier normalized by that mean,
-then decoded back to the activation space.
+post-TopK latent. If the latent activation is above its validation-set global
+mean, it is multiplied by a negative concept multiplier scaled by the target
+concept mean, then decoded back to the activation space.
 
 The baseline is an unsupervised TopK SAE that selects multiple top-scoring
 latents per concept post hoc, matching the paper's contrast with SAeUron-style
@@ -66,7 +71,7 @@ Evaluation reads method artifacts from `outputs/<method>/artifacts.npz` and
 writes `scoring/scores.json`. The evaluator is method-agnostic and imports only
 from `eval/` and `data/`.
 
-The main experiment is `synthetic_object_unlearning`. It measures:
+The main experiment is `diffusion_activation_unlearning`. It measures:
 
 - `unlearning_accuracy`: target-object samples should no longer be classified as
   the removed object.
@@ -79,11 +84,15 @@ The main experiment is `synthetic_object_unlearning`. It measures:
 - `latents_per_concept`: number of steered latents needed per removed concept.
 - `search_evaluations`: number of steering hyperparameter evaluations required.
 
+The secondary experiment is `diffusion_activation_sequential_unlearning`, which
+applies cumulative object removals and measures sequential unlearning accuracy,
+retention, style/domain preservation, locality, and search cost.
+
 The paper's full benchmark uses UnlearnCanvas ViT classifiers and FID on images.
-This workspace uses prototype classification on activation vectors as a scaled,
-portable substitute, while preserving the benefit and constraint structure:
-successful unlearning must be accompanied by retention, centralized concept
-localization, and small search cost.
+This workspace uses prototype classification on prompt-level aggregates of U-Net
+cross-attention activations as a scaled, portable substitute, while preserving
+the benefit and constraint structure: successful unlearning must be accompanied
+by retention, centralized/localized concept steering, and small search cost.
 
 ---
 
@@ -131,12 +140,39 @@ localization, and small search cost.
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 14m | **GPU**: 0.0h
+- **Jobs**: 5 total (5 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-05 04:47] - core_claim_plus
+- Implemented SAEMNESIA's TopK SAE pretraining, score-based concept-latent assignment, supervised CA/DC/L1 fine-tuning, and single-latent steering.
+- Ran the scaled object unlearning benchmark and a cumulative sequential-unlearning stress test.
+- SAEMNESIA outperformed the unsupervised SAE baseline on both scored experiments while using one latent and seven steering evaluations per concept.
+
+### [2026-06-05 04:58] - method_runs
+- Continuing audit found that the prior `core_claim_plus` evidence used only synthetic activation vectors, which is not faithful enough to the diffusion-model setting of the paper.
+- Added a real-diffusion activation extraction path for a public tiny Stable Diffusion pipeline and set the current milestone back to `method_runs` until that job completes successfully.
+
+### [2026-06-05 05:05] - method_runs
+- GPU test job `e277c33d-610` completed end-to-end on real tiny Stable Diffusion U-Net cross-attention activations.
+- SAEMNESIA beat the unsupervised SAE baseline on average score while using one latent and seven evaluations, but retention was weak because the first evaluator scored individual spatial vectors rather than prompt/image-level representations.
+- Updated the extractor to prefer the paper's `up.1.1`-analogue cross-attention block and updated evaluation to aggregate vectors by prompt ID when available.
+
+### [2026-06-05 05:09] - core_claim_plus
+- GPU test job `61a96657-264` completed the revised real-diffusion activation benchmark.
+- On single-object unlearning, SAEMNESIA improved average score over the unsupervised SAE baseline (72.22 vs. 62.15) while using one latent per concept and seven search evaluations instead of three latents and 21 evaluations.
+- On sequential unlearning, SAEMNESIA also improved average score (74.31 vs. 68.29) with the same locality/search advantage.
+- The result restores `core_claim_plus` on a scaled but real diffusion activation setting.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
-
-## Stop Justification
-- Completed at milestone `core_claim`.
+**Current: core_claim_plus**
