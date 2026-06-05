@@ -1,26 +1,142 @@
+# Overview
+
+SAEMNESIA addresses concept erasure in diffusion models by training supervised
+sparse autoencoders whose latents align one-to-one with labeled concepts. This
+centralization lets the method remove a concept by steering a single latent
+rather than searching over many latent combinations.
+
+This reproduction implements the paper's TopK SAE, supervised
+concept-assignment/decorrelation losses, score-based concept mapping, and
+single-latent steering on a scaled activation benchmark. The environment compares
+the supervised method against an unsupervised SAE baseline and scores both
+unlearning effectiveness and retention/search constraints.
+
+---
+
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+The task is concept unlearning for text-to-image diffusion representations. A
+system receives activation vectors produced while generating images from prompts
+that contain known object and style concepts. For a requested target object, it
+must suppress evidence of that object while preserving non-target objects and
+the style/domain information.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+The reusable benchmark in this workspace uses a deterministic, scaled activation
+dataset rather than full Stable Diffusion images. Each sample is an
+activation-like vector labeled with one object and one style. The problem remains
+the same: remove a requested object concept from the representation without
+collapsing unrelated object or style information.
 
-## Research Question
+The method under test must write steered activation artifacts for each target
+object. Evaluation code then scores those artifacts without depending on the
+method implementation.
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+---
 
-## Why It Matters
+# Method
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+SAEMNESIA trains a supervised TopK sparse autoencoder over diffusion
+cross-attention activations. The reproduced method keeps the paper's computation
+but scales the activation source to a deterministic synthetic dataset.
 
-## Success Criteria
+The implementation has two training phases. First, a TopK sparse autoencoder is
+trained with reconstruction loss and an auxiliary dead-latent loss. Second, the
+model is fine-tuned with the SAEMNESIA objective: the unsupervised SAE loss plus
+supervised concept-assignment loss, object/style decorrelation, and L1 sparsity.
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+Concept-latent assignments are computed with the paper's score function: average
+latent activation on samples containing a concept, normalized across latents,
+minus the corresponding normalized average on samples not containing that
+concept. Each object and style is assigned a distinct high-scoring latent.
+
+At inference, the method erases an object by steering only that object's assigned
+post-TopK latent. If the latent activation is above its validation-set concept
+mean, it is multiplied by a negative concept multiplier normalized by that mean,
+then decoded back to the activation space.
+
+The baseline is an unsupervised TopK SAE that selects multiple top-scoring
+latents per concept post hoc, matching the paper's contrast with SAeUron-style
+distributed concept representations.
+
+---
+
+# Evaluation Protocol
+
+Evaluation reads method artifacts from `outputs/<method>/artifacts.npz` and
+writes `scoring/scores.json`. The evaluator is method-agnostic and imports only
+from `eval/` and `data/`.
+
+The main experiment is `synthetic_object_unlearning`. It measures:
+
+- `unlearning_accuracy`: target-object samples should no longer be classified as
+  the removed object.
+- `in_domain_retain_accuracy`: samples from non-target objects should keep their
+  original object labels.
+- `cross_domain_retain_accuracy`: style labels should be preserved.
+- `avg_score`: mean of the three accuracy metrics above.
+- `centralization_gap`: separation between the strongest and second-strongest
+  concept-associated latent scores.
+- `latents_per_concept`: number of steered latents needed per removed concept.
+- `search_evaluations`: number of steering hyperparameter evaluations required.
+
+The paper's full benchmark uses UnlearnCanvas ViT classifiers and FID on images.
+This workspace uses prototype classification on activation vectors as a scaled,
+portable substitute, while preserving the benefit and constraint structure:
+successful unlearning must be accompanied by retention, centralized concept
+localization, and small search cost.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 16m | **GPU**: 0.0h
+- **Jobs**: 3 total (3 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-05 04:20] - none
+- Read the paper and identified SAEMNESIA's core components: TopK sparse
+  autoencoder training, supervised concept-latent assignment, decorrelation, and
+  single-latent steering.
+- Implemented the scaled method, baseline, evaluator, scoring reference, and
+  scripts needed for an initial compute job.
+- Static validation passes, but no submitted job has completed yet, so
+  `method_runs` is not claimed.
+
+### [2026-06-05 04:33] - method_runs
+- CPU test job `5c96b9a5-705` completed with exit code 0.
+- The scaled SAEMNESIA implementation trained, produced steering artifacts, and
+  was evaluated alongside the unsupervised SAE baseline.
+- First steering setting showed strong centralization but weak unlearning
+  accuracy, so `core_claim` is not claimed.
+
+### [2026-06-05 04:53] - core_claim
+- CPU test job `4af9f542-442` completed with exit code 0 after fixing the
+  steering threshold and adding validation multiplier selection.
+- On the scaled object-unlearning benchmark, SAEMNESIA reached Avg 98.09 versus
+  the unsupervised SAE baseline's Avg 90.87.
+- The result preserves the paper's core constraints: one latent per concept and
+  seven validation search evaluations for the proposed method.
+
+### [2026-06-05 05:08] - core_claim_plus
+- CPU test job `ebd0a5fc-230` completed with exit code 0 on the expanded
+  scoring suite.
+- The cumulative sequential-unlearning experiment reached Avg 93.45 for
+  SAEMNESIA versus Avg 78.16 for the unsupervised SAE baseline.
+- The expanded result still preserves the paper's locality and search
+  constraints: one latent per concept and seven validation search evaluations.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim_plus`.

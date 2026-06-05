@@ -37,7 +37,4 @@
   constraints: one latent per concept and seven validation search evaluations.
 
 ## Stop Justification
-- Stopping at `core_claim_plus`: the reusable scaled research gym is packaged,
-  validated, and covers the central single-object claim plus a sequential
-  cumulative-removal setting. Full Stable Diffusion/UnlearnCanvas reproduction
-  remains a higher-fidelity extension beyond this compact environment.
+- Completed at milestone `core_claim_plus`.
