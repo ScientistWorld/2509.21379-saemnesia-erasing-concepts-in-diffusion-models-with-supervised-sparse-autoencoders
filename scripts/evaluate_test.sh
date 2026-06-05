@@ -123,12 +123,36 @@ score_from_outputs() {
 score_from_train_scores() {
   local plan_file
   plan_file="$(mktemp)"
-  python - "$TRAIN_SCORES" > "$plan_file" <<'PY'
+python - "$TRAIN_SCORES" > "$plan_file" <<'PY'
 import json
 import sys
 
 scores = json.load(open(sys.argv[1], encoding="utf-8"))
 experiments = scores.get("experiments", scores)
+metadata = experiments.get("_metadata", {}) if isinstance(experiments, dict) else {}
+artifact_methods = set()
+
+for method, info in sorted(metadata.get("artifacts", {}).items()):
+    kind = info.get("kind")
+    artifact_methods.add(method)
+    if kind == "image":
+        print("\t".join([
+            "image",
+            method,
+            info["path"],
+            "",
+            info.get("experiment", "tiny_diffusion_image_unlearning"),
+            "",
+        ]))
+    elif kind == "outputs":
+        print("\t".join([
+            "outputs",
+            method,
+            info["path"],
+            info.get("dataset", "data/saemnesia_synthetic.npz"),
+            info.get("object_experiment", "synthetic_object_unlearning"),
+            info.get("sequential_experiment", "synthetic_sequential_unlearning"),
+        ]))
 
 def methods_for(*names):
     out = set()
@@ -136,7 +160,7 @@ def methods_for(*names):
         exp = experiments.get(name, {})
         results = exp.get("results", exp) if isinstance(exp, dict) else {}
         for method in results:
-            if not method.startswith("_"):
+            if not method.startswith("_") and method not in artifact_methods:
                 out.add(method)
     return sorted(out)
 
@@ -167,12 +191,16 @@ PY
     [[ -n "$kind" ]] || continue
     found=1
     if [[ "$kind" == "image" ]]; then
-      image_dir="$(image_dir_for_method "$method_name")" || {
-        echo "Could not locate image artifact for method $method_name" >&2
-        rm -f "$plan_file"
-        exit 2
-      }
-      score_image "$method_name" "$image_dir" "tiny_diffusion_image_unlearning"
+      if [[ -n "${artifact:-}" ]]; then
+        image_dir="$artifact"
+      else
+        image_dir="$(image_dir_for_method "$method_name")" || {
+          echo "Could not locate image artifact for method $method_name" >&2
+          rm -f "$plan_file"
+          exit 2
+        }
+      fi
+      score_image "$method_name" "$image_dir" "${object_exp:-tiny_diffusion_image_unlearning}"
     else
       if [[ ! -f "$artifact" ]]; then
         echo "Could not locate artifact for method $method_name: $artifact" >&2

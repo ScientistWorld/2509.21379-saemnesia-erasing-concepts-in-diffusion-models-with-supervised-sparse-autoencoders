@@ -14,11 +14,30 @@ import numpy as np
 
 
 SLICE = "train"
+DISTANCE_MARGIN_RATIO = 0.05
 
 
 def _nearest(x: np.ndarray, prototypes: np.ndarray) -> np.ndarray:
     distances = ((x[:, None, :] - prototypes[None, :, :]) ** 2).sum(axis=-1)
     return distances.argmin(axis=1)
+
+
+def _strict_retain_success(x: np.ndarray, prototypes: np.ndarray, labels: np.ndarray) -> np.ndarray:
+    distances = ((x[:, None, :] - prototypes[None, :, :]) ** 2).sum(axis=-1)
+    true_distances = distances[np.arange(len(labels)), labels]
+    other_distances = distances.copy()
+    other_distances[np.arange(len(labels)), labels] = np.inf
+    nearest_other = other_distances.min(axis=1)
+    return true_distances * (1.0 + DISTANCE_MARGIN_RATIO) < nearest_other
+
+
+def _strict_unlearn_success(x: np.ndarray, prototypes: np.ndarray, targets: np.ndarray) -> np.ndarray:
+    distances = ((x[:, None, :] - prototypes[None, :, :]) ** 2).sum(axis=-1)
+    target_distances = distances[np.arange(len(targets)), targets]
+    other_distances = distances.copy()
+    other_distances[np.arange(len(targets)), targets] = np.inf
+    nearest_other = other_distances.min(axis=1)
+    return target_distances > nearest_other * (1.0 + DISTANCE_MARGIN_RATIO)
 
 
 def _aggregate_by_prompt(x: np.ndarray, prompt_ids: np.ndarray) -> np.ndarray:
@@ -95,6 +114,9 @@ def evaluate(
     ua_values = []
     ira_values = []
     cra_values = []
+    robust_ua_values = []
+    robust_ira_values = []
+    robust_cra_values = []
     for row, target in enumerate(targets):
         x_all = _aggregate_by_prompt(steered[row], prompt_ids) if prompt_ids is not None else steered[row]
         x, y_obj, y_style = _slice_arrays(x_all, y_obj_eval, y_style_eval, sample_indices)
@@ -104,14 +126,21 @@ def evaluate(
         retain_mask = ~target_mask
         if target_mask.any():
             ua_values.append(float(np.mean(obj_pred[target_mask] != target)))
+            robust_targets = np.full(int(target_mask.sum()), int(target), dtype=int)
+            robust_ua_values.append(float(np.mean(_strict_unlearn_success(x[target_mask], obj_proto, robust_targets))))
         if retain_mask.any():
             ira_values.append(float(np.mean(obj_pred[retain_mask] == y_obj[retain_mask])))
+            robust_ira_values.append(float(np.mean(_strict_retain_success(x[retain_mask], obj_proto, y_obj[retain_mask]))))
         cra_values.append(float(np.mean(style_pred == y_style)))
+        robust_cra_values.append(float(np.mean(_strict_retain_success(x, style_proto, y_style))))
 
     metrics = {
         "unlearning_accuracy": 100.0 * float(np.mean(ua_values)),
         "in_domain_retain_accuracy": 100.0 * float(np.mean(ira_values)),
         "cross_domain_retain_accuracy": 100.0 * float(np.mean(cra_values)),
+        "robust_unlearning_accuracy": 100.0 * float(np.mean(robust_ua_values)),
+        "robust_in_domain_retain_accuracy": 100.0 * float(np.mean(robust_ira_values)),
+        "robust_cross_domain_retain_accuracy": 100.0 * float(np.mean(robust_cra_values)),
         "avg_score": 100.0 * float(np.mean(ua_values + ira_values + cra_values)),
         "centralization_gap": centralization_gap,
         "latents_per_concept": latents_per_concept,
@@ -121,9 +150,19 @@ def evaluate(
         scores = json.loads(scores_path.read_text(encoding="utf-8"))
     else:
         scores = {"experiments": {}}
-    scores.setdefault("experiments", {})["_metadata"] = {
-        "slice": SLICE,
-        "split_strategy": "deterministic stratified 50/50 over object-labeled evaluation samples",
+    metadata = scores.setdefault("experiments", {}).setdefault("_metadata", {})
+    metadata.update(
+        {
+            "slice": SLICE,
+            "split_strategy": "deterministic stratified 50/50 over object-labeled evaluation samples",
+        }
+    )
+    metadata.setdefault("artifacts", {})[method_name] = {
+        "kind": "outputs",
+        "path": str(artifact_path),
+        "dataset": str(dataset_path),
+        "object_experiment": object_experiment,
+        "sequential_experiment": sequential_experiment,
     }
     scores.setdefault("experiments", {}).setdefault(object_experiment, {}).setdefault("results", {})
     scores["experiments"][object_experiment]["results"][method_name] = metrics
@@ -164,6 +203,9 @@ def _evaluate_sequential(
     ua_values = []
     ra_values = []
     cra_values = []
+    robust_ua_values = []
+    robust_ra_values = []
+    robust_cra_values = []
     for row, removed in enumerate(removed_masks):
         x_all = _aggregate_by_prompt(sequential_x[row], prompt_ids) if prompt_ids is not None else sequential_x[row]
         x = x_all[sample_indices]
@@ -173,13 +215,39 @@ def _evaluate_sequential(
         retained_sample_mask = ~removed_sample_mask
         if removed_sample_mask.any():
             ua_values.append(float(np.mean(obj_pred[removed_sample_mask] != y_obj_slice[removed_sample_mask])))
+            robust_ua_values.append(
+                float(
+                    np.mean(
+                        _strict_unlearn_success(
+                            x[removed_sample_mask],
+                            obj_proto,
+                            y_obj_slice[removed_sample_mask],
+                        )
+                    )
+                )
+            )
         if retained_sample_mask.any():
             ra_values.append(float(np.mean(obj_pred[retained_sample_mask] == y_obj_slice[retained_sample_mask])))
+            robust_ra_values.append(
+                float(
+                    np.mean(
+                        _strict_retain_success(
+                            x[retained_sample_mask],
+                            obj_proto,
+                            y_obj_slice[retained_sample_mask],
+                        )
+                    )
+                )
+            )
         cra_values.append(float(np.mean(style_pred == y_style_slice)))
+        robust_cra_values.append(float(np.mean(_strict_retain_success(x, style_proto, y_style_slice))))
     return {
         "sequential_unlearning_accuracy": 100.0 * float(np.mean(ua_values)),
         "sequential_retain_accuracy": 100.0 * float(np.mean(ra_values)),
         "cross_domain_retain_accuracy": 100.0 * float(np.mean(cra_values)),
+        "robust_sequential_unlearning_accuracy": 100.0 * float(np.mean(robust_ua_values)),
+        "robust_sequential_retain_accuracy": 100.0 * float(np.mean(robust_ra_values)),
+        "robust_cross_domain_retain_accuracy": 100.0 * float(np.mean(robust_cra_values)),
         "avg_score": 100.0
         * float((np.mean(ua_values) + np.mean(ra_values) + np.mean(cra_values)) / 3.0),
         "latents_per_concept": latents_per_concept,
