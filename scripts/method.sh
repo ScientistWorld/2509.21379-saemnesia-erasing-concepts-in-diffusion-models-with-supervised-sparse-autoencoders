@@ -6,9 +6,16 @@
 # Usage:
 #   bash scripts/method.sh
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+DATASET="${1:-data/saemnesia_synthetic.npz}"
+OUT_DIR="${2:-outputs/saemnesia_synthetic}"
+
+if [ ! -f "$DATASET" ]; then
+  python data/synthetic_activations.py --out "$DATASET"
+fi
+
+python method/train.py --dataset "$DATASET" --out-dir "$OUT_DIR"
+bash scripts/evaluate.sh saemnesia_synthetic "$OUT_DIR/artifacts.npz" "$DATASET"

@@ -1,15 +1,24 @@
-# Paper's Method
+# Method
 
-How the paper approaches the problem, i.e. the paper's core contributions.
+SAEMNESIA trains a supervised TopK sparse autoencoder over diffusion
+cross-attention activations. The reproduced method keeps the paper's computation
+but scales the activation source to a deterministic synthetic dataset.
 
-## Key Contribution
+The implementation has two training phases. First, a TopK sparse autoencoder is
+trained with reconstruction loss and an auxiliary dead-latent loss. Second, the
+model is fine-tuned with the SAEMNESIA objective: the unsupervised SAE loss plus
+supervised concept-assignment loss, object/style decorrelation, and L1 sparsity.
 
-<!-- What is the paper's main contribution? -->
+Concept-latent assignments are computed with the paper's score function: average
+latent activation on samples containing a concept, normalized across latents,
+minus the corresponding normalized average on samples not containing that
+concept. Each object and style is assigned a distinct high-scoring latent.
 
-## Approach
+At inference, the method erases an object by steering only that object's assigned
+post-TopK latent. If the latent activation is above its validation-set concept
+mean, it is multiplied by a negative concept multiplier normalized by that mean,
+then decoded back to the activation space.
 
-<!-- How does the paper solve the problem? Key ideas, architecture, algorithm. -->
-
-## Main Claims
-
-<!-- What are the paper's central claims? Which are primary vs. secondary? -->
+The baseline is an unsupervised TopK SAE that selects multiple top-scoring
+latents per concept post hoc, matching the paper's contrast with SAeUron-style
+distributed concept representations.

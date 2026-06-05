@@ -13,8 +13,25 @@
 # Usage:
 #   bash scripts/baseline.sh <name>
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run baseline
+NAME="${1:-unsupervised_sae}"
+DATASET="${2:-data/saemnesia_synthetic.npz}"
+OUT_DIR="${3:-outputs/${NAME}}"
+
+if [ ! -f "$DATASET" ]; then
+  python data/synthetic_activations.py --out "$DATASET"
+fi
+
+case "$NAME" in
+  unsupervised_sae)
+    python baseline/unsupervised_sae.py --dataset "$DATASET" --out-dir "$OUT_DIR"
+    bash scripts/evaluate.sh "$NAME" "$OUT_DIR/artifacts.npz" "$DATASET"
+    ;;
+  *)
+    echo "Unknown baseline: $NAME" >&2
+    exit 2
+    ;;
+esac

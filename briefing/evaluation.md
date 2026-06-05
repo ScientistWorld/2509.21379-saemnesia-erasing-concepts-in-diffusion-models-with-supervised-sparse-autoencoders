@@ -1,15 +1,24 @@
-# Evaluation
+# Evaluation Protocol
 
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
+Evaluation reads method artifacts from `outputs/<method>/artifacts.npz` and
+writes `scoring/scores.json`. The evaluator is method-agnostic and imports only
+from `eval/` and `data/`.
 
-## Metrics
+The main experiment is `synthetic_object_unlearning`. It measures:
 
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
+- `unlearning_accuracy`: target-object samples should no longer be classified as
+  the removed object.
+- `in_domain_retain_accuracy`: samples from non-target objects should keep their
+  original object labels.
+- `cross_domain_retain_accuracy`: style labels should be preserved.
+- `avg_score`: mean of the three accuracy metrics above.
+- `centralization_gap`: separation between the strongest and second-strongest
+  concept-associated latent scores.
+- `latents_per_concept`: number of steered latents needed per removed concept.
+- `search_evaluations`: number of steering hyperparameter evaluations required.
 
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+The paper's full benchmark uses UnlearnCanvas ViT classifiers and FID on images.
+This workspace uses prototype classification on activation vectors as a scaled,
+portable substitute, while preserving the benefit and constraint structure:
+successful unlearning must be accompanied by retention, centralized concept
+localization, and small search cost.

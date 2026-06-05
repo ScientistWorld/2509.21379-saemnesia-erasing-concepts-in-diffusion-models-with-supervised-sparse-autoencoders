@@ -1,14 +1,12 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+SAEMNESIA addresses concept erasure in diffusion models by training supervised
+sparse autoencoders whose latents align one-to-one with labeled concepts. This
+centralization lets the method remove a concept by steering a single latent
+rather than searching over many latent combinations.
 
-## Short Summary
-
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
-
-## Key Results
-
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+This reproduction implements the paper's TopK SAE, supervised
+concept-assignment/decorrelation losses, score-based concept mapping, and
+single-latent steering on a scaled activation benchmark. The environment compares
+the supervised method against an unsupervised SAE baseline and scores both
+unlearning effectiveness and retention/search constraints.

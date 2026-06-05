@@ -2,36 +2,46 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Read the SAEMNESIA paper and extracted the core algorithm and reported metrics.
+- Implemented a scaled SAEMNESIA reproduction: TopK SAE pretraining,
+  score-based concept-latent assignment, supervised CA/DC/L1 fine-tuning, and
+  single-latent steering.
+- Implemented an unsupervised SAE baseline that steers multiple top-scoring
+  latents per concept.
+- Added a method-agnostic evaluator that reads artifacts and writes
+  `scoring/scores.json`.
+- `python validate.py --reference-only` passes.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute job has completed yet. The next submitted job runs
+`scripts/reproduce.sh` to generate scores for the baseline and SAEMNESIA method.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the reproduction inside the container with dependencies installed.
+- Inspect `scoring/scores.json` and compare against the reference contract.
+- If the method runs but the primary result is weak, tune the scaled experiment
+  without changing the SAEMNESIA algorithm.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The paper markdown does not specify exact SAE expansion factor, TopK value,
+  optimizer, batch size, or epoch counts. The reproduction uses documented
+  scaled choices in `method/saemnesia.py`.
+- Full UnlearnCanvas plus Stable Diffusion activation extraction is too large
+  for the first job, so the current environment uses a deterministic activation
+  substitute.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Paper data: Stable Diffusion v1.5 cross-attention activations from
+  UnlearnCanvas object/style prompts across 50 denoising steps.
+- Reproduction data: deterministic synthetic activation vectors with object and
+  style labels.
+- Reason: first-turn reproduction needs a portable, non-internet compute job and
+  avoids downloading large diffusion models/datasets before verifying the
+  algorithmic pipeline.
+- Algorithm preserved: TopK SAE, two-phase training, score-based assignments,
+  CA/DC/L1 supervised objective, and single-latent negative steering are
+  implemented directly.

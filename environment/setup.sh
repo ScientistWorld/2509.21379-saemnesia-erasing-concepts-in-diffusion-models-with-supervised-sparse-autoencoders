@@ -14,6 +14,7 @@
 # Use: uv pip install --system <packages>
 # Do NOT create a venv (python -m venv, virtualenv, etc.).
 
-set -e
+set -euo pipefail
 
-# uv pip install --system <packages>
+python -m pip install uv
+uv pip install --system numpy torch
