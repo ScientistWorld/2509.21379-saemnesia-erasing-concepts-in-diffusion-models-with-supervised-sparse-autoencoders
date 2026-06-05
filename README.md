@@ -175,4 +175,7 @@ by retention, centralized/localized concept steering, and small search cost.
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
+
+## Stop Justification
+- Completed at milestone `core_claim`.
