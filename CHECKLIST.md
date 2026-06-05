@@ -35,7 +35,7 @@
 - [x] CLIP evaluator model download scripted
 - [x] Real diffusion activation benchmark run in container
 - [x] Prompt-level real diffusion evaluation validated
-- [ ] In-denoising image benchmark run in container
+- [x] In-denoising image benchmark run in container
 
 ## Milestones
 - [x] `method_runs`

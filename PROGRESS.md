@@ -96,15 +96,24 @@ Failed job `dcc1b786-dba`:
   installed Transformers version returns structured CLIP feature outputs from
   `get_text_features`/`get_image_features` rather than raw tensors.
 - The same run also showed a fine-tuning loss regression: SAEMNESIA activation
-  Avg fell to 56.08 versus the baseline's 61.46. The supervised phase now uses
-  reconstruction preservation plus CA/DC and L1 on sparse TopK latents; the
-  auxiliary dead-latent loss remains in the SAE pretraining phase.
+  Avg fell to 56.08 versus the baseline's 61.46.
 
-Pending retry:
+Completed job `860fbb99-dee`:
 
-- The current turn resubmits a one-GPU job that generates images with the SAE
-  hook active during denoising for both the unsupervised baseline and
-  SAEMNESIA, then scores `tiny_diffusion_image_unlearning` with CLIP.
+- The CLIP evaluator fix worked and the job completed the full image-level
+  pipeline.
+- `tiny_diffusion_image_unlearning`: SAEMNESIA Avg 57.99 versus baseline Avg
+  48.61. SAEMNESIA reached 100.00 object-erasure accuracy versus 75.00 for the
+  unsupervised baseline, with equal in-domain retention and slightly higher
+  style retention.
+- The same run still regressed on activation aggregation: SAEMNESIA Avg 60.42
+  versus baseline Avg 61.46 for `diffusion_activation_unlearning`.
+
+Pending corrective retry:
+
+- The current turn restores the supervised fine-tuning sparsity term to
+  pre-activation L1, matching the earlier successful real-activation run, and
+  resubmits the full activation plus image benchmark.
 - Until that job completes, the current milestone remains `core_claim` from the
   completed real-diffusion activation benchmark rather than `core_claim_plus`.
 
@@ -130,6 +139,10 @@ Pending retry:
 - Job `dcc1b786-dba` exposed a Transformers 5 CLIP API compatibility issue in
   the image evaluator; the evaluator now extracts tensors from both legacy
   tensor returns and structured model outputs.
+- Job `860fbb99-dee` confirmed the image evaluator and generation pipeline run
+  end-to-end, but it also confirmed that TopK-latent L1 in fine-tuning weakens
+  the real-activation reproduction. The method now uses pre-activation L1 as in
+  the earlier successful run.
 - The tiny diffusion model is much less semantically capable than SD v1.5, so
   the reproduced scores should be interpreted as a scaled validation of the
   algorithm and evaluation environment, not an attempt to match the paper's

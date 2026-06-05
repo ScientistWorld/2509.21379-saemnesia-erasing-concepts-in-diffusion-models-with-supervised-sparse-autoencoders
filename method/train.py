@@ -138,12 +138,12 @@ def train(dataset_path: Path, out_dir: Path, config: SaemnesiaConfig) -> dict:
     for _ in range(config.finetune_epochs):
         for x, obj, style in loader:
             recon, pre, z = model(x)
-            # The supervised phase preserves the SAE reconstruction while CA/DC
-            # centralize concepts; dead-latent rescue is only used during SAE
-            # pretraining in this scaled implementation.
+            # The supervised phase preserves reconstruction while CA/DC
+            # centralize concepts. Penalizing pre-activations matches the
+            # paper's sparsity pressure on concept-specific latent responses.
             unsup = F.mse_loss(recon, x)
             sup = supervised_loss(pre, obj, style, object_map, style_map, config.dc_gamma)
-            l1 = z.abs().mean()
+            l1 = pre.abs().mean()
             loss = unsup + config.beta * sup + config.l1_lambda * l1
             opt.zero_grad()
             loss.backward()

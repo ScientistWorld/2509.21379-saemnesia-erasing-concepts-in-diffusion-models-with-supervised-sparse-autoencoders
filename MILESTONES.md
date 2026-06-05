@@ -33,6 +33,17 @@
 - Milestone remains `core_claim`; the next job retries the full image-level
   benchmark after these fixes.
 
+### [2026-06-05 05:40] - core_claim
+- Job `860fbb99-dee` completed the full hook-based image-generation and CLIP
+  image-evaluation path.
+- Image-level scoring supports the method over the unsupervised SAE baseline:
+  SAEMNESIA Avg 57.99 versus baseline Avg 48.61 on the tiny diffusion image
+  benchmark.
+- The activation aggregate in the same run regressed, so `core_claim_plus`
+  remains pending a corrective rerun with the earlier successful fine-tuning
+  sparsity term.
+
 ## Stop Justification
-- Not stopped. The next job tests the in-diffusion image-level reproduction
-  needed to move beyond `core_claim`.
+- Not stopped. The next job reruns the full activation plus image benchmark
+  after restoring the fine-tuning sparsity term used in the successful
+  real-activation reproduction.
