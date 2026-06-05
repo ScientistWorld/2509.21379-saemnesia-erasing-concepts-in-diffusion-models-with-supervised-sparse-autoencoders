@@ -1,0 +1,26 @@
+{
+  "experiments": {
+    "synthetic_object_unlearning": {
+      "results": {
+        "unsupervised_sae": {
+          "unlearning_accuracy": 84.02777777777777,
+          "in_domain_retain_accuracy": 97.70833333333333,
+          "cross_domain_retain_accuracy": 82.11805555555557,
+          "avg_score": 87.95138888888889,
+          "centralization_gap": 0.03757033124566078,
+          "latents_per_concept": 3.0,
+          "search_evaluations": 21.0
+        },
+        "saemnesia_synthetic": {
+          "unlearning_accuracy": 45.65972222222223,
+          "in_domain_retain_accuracy": 100.0,
+          "cross_domain_retain_accuracy": 93.66319444444443,
+          "avg_score": 79.77430555555556,
+          "centralization_gap": 0.2124740034341812,
+          "latents_per_concept": 1.0,
+          "search_evaluations": 7.0
+        }
+      }
+    }
+  }
+}

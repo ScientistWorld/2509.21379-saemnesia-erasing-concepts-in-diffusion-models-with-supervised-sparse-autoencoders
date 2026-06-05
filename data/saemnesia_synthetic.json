@@ -1,0 +1,21 @@
+{
+  "dim": 64,
+  "objects": [
+    "bears",
+    "cats",
+    "flowers",
+    "frogs",
+    "rabbits",
+    "waterfalls"
+  ],
+  "styles": [
+    "cubism",
+    "impressionism",
+    "watercolor",
+    "sketch"
+  ],
+  "train_samples": 1152,
+  "val_samples": 288,
+  "test_samples": 576,
+  "seed": 7
+}
