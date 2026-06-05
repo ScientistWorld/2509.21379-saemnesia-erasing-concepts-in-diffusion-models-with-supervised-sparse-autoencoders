@@ -29,9 +29,13 @@ mkdir -p scoring
 METHOD_NAME="${1:-saemnesia_synthetic}"
 ARTIFACTS="${2:-outputs/${METHOD_NAME}/artifacts.npz}"
 DATASET="${3:-data/saemnesia_synthetic.npz}"
+OBJECT_EXPERIMENT="${4:-synthetic_object_unlearning}"
+SEQUENTIAL_EXPERIMENT="${5:-synthetic_sequential_unlearning}"
 
 python eval/evaluate_outputs.py \
   --dataset "$DATASET" \
   --artifacts "$ARTIFACTS" \
   --scores scoring/scores.json \
-  --method-name "$METHOD_NAME"
+  --method-name "$METHOD_NAME" \
+  --object-experiment "$OBJECT_EXPERIMENT" \
+  --sequential-experiment "$SEQUENTIAL_EXPERIMENT"

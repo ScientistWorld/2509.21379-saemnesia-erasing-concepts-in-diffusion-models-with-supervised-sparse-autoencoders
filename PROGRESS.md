@@ -20,6 +20,13 @@
 - CPU job `ebd0a5fc-230` completed the expanded scoring suite, including the
   cumulative sequential-unlearning stress test.
 - `python validate.py --compare` passes with both scored experiments.
+- Continuing audit on 2026-06-05 found that the prior benchmark was a useful
+  algorithmic smoke test but not enough to justify `core_claim_plus`, because
+  it did not extract activations from an actual diffusion U-Net.
+- Added a scaled real-diffusion activation path using
+  `diffusers/tiny-stable-diffusion-torch`: `data/diffusion_activations.py`
+  hooks a U-Net cross-attention module, stores object/style-labeled
+  activations, and reuses the existing method-independent evaluator.
 
 ## Results
 
@@ -52,21 +59,23 @@ Completed job `ebd0a5fc-230`:
 
 ## Remaining
 
-- Higher-fidelity future work would replace the synthetic activation benchmark
-  with Stable Diffusion v1.5 cross-attention activations from UnlearnCanvas and
+- Run the new diffusion activation benchmark in the container and compare
+  SAEMNESIA against the unsupervised SAE baseline.
+- If the tiny-diffusion benchmark supports the core claim, restore
+  `core_claim`; if it also validates the sequential target, restore
+  `core_claim_plus`.
+- Higher-fidelity future work would replace the tiny public pipeline with
+  Stable Diffusion v1.5 cross-attention activations from UnlearnCanvas and
   reproduce more paper tables.
-- The current environment is complete enough for future agents to optimize the
-  paper's problem family through `scripts/reproduce.sh` and
-  `scripts/evaluate.sh`.
 
 ## Issues
 
 - The paper markdown does not specify exact SAE expansion factor, TopK value,
   optimizer, batch size, or epoch counts. The reproduction uses documented
   scaled choices in `method/saemnesia.py`.
-- Full UnlearnCanvas plus Stable Diffusion activation extraction is too large
-  for the first job, so the current environment uses a deterministic activation
-  substitute.
+- Full UnlearnCanvas plus Stable Diffusion v1.5 extraction is larger than the
+  first validated run. The current iteration adds a public tiny Stable
+  Diffusion activation benchmark as an intermediate scale step.
 - Initial steering used the concept mean as the activation threshold. The paper
   thresholds on the overall validation mean and uses the concept mean for
   normalization; this was fixed before job `4af9f542-442`.
@@ -75,11 +84,13 @@ Completed job `ebd0a5fc-230`:
 
 - Paper data: Stable Diffusion v1.5 cross-attention activations from
   UnlearnCanvas object/style prompts across 50 denoising steps.
-- Reproduction data: deterministic synthetic activation vectors with object and
-  style labels.
-- Reason: first-turn reproduction needs a portable, non-internet compute job and
-  avoids downloading large diffusion models/datasets before verifying the
-  algorithmic pipeline.
+- Current synthetic regression data: deterministic synthetic activation vectors
+  with object and style labels.
+- Current real-activation data: U-Net cross-attention vectors from the public
+  `diffusers/tiny-stable-diffusion-torch` pipeline with object/style prompts.
+- Reason: the tiny pipeline keeps the diffusion activation procedure intact
+  while fitting the available compute and download budget; full SD v1.5 remains
+  a higher-fidelity extension.
 - Algorithm preserved: TopK SAE, two-phase training, score-based assignments,
   CA/DC/L1 supervised objective, and single-latent negative steering are
   implemented directly.

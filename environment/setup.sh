@@ -17,4 +17,4 @@
 set -euo pipefail
 
 python -m pip install uv
-uv pip install --system numpy torch
+uv pip install --system numpy torch diffusers transformers accelerate scipy pillow safetensors huggingface_hub

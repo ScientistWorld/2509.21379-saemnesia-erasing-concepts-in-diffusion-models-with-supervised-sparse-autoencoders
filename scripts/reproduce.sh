@@ -22,4 +22,7 @@ rm -f scoring/scores.json
 python data/synthetic_activations.py --out data/saemnesia_synthetic.npz
 bash scripts/baseline.sh unsupervised_sae data/saemnesia_synthetic.npz outputs/unsupervised_sae
 bash scripts/method.sh data/saemnesia_synthetic.npz outputs/saemnesia_synthetic
+bash scripts/diffusion_data.sh
+bash scripts/baseline_diffusion.sh data/downloads/saemnesia_diffusion_activations.npz outputs/unsupervised_sae_diffusion
+bash scripts/method_diffusion.sh data/downloads/saemnesia_diffusion_activations.npz outputs/saemnesia_diffusion
 python validate.py --compare

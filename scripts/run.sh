@@ -13,4 +13,8 @@ set -euo pipefail
 
 cd /home/user
 
-bash scripts/reproduce.sh
+rm -f scoring/scores.json
+bash scripts/diffusion_data.sh
+bash scripts/baseline_diffusion.sh data/downloads/saemnesia_diffusion_activations.npz outputs/unsupervised_sae_diffusion
+bash scripts/method_diffusion.sh data/downloads/saemnesia_diffusion_activations.npz outputs/saemnesia_diffusion
+python validate.py --compare

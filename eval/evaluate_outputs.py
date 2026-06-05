@@ -14,7 +14,14 @@ def _nearest(x: np.ndarray, prototypes: np.ndarray) -> np.ndarray:
     return distances.argmin(axis=1)
 
 
-def evaluate(dataset_path: Path, artifact_path: Path, scores_path: Path, method_name: str) -> dict:
+def evaluate(
+    dataset_path: Path,
+    artifact_path: Path,
+    scores_path: Path,
+    method_name: str,
+    object_experiment: str,
+    sequential_experiment: str,
+) -> dict:
     data = np.load(dataset_path, allow_pickle=True)
     artifacts = np.load(artifact_path, allow_pickle=True)
     steered = artifacts["steered_x"]
@@ -54,8 +61,8 @@ def evaluate(dataset_path: Path, artifact_path: Path, scores_path: Path, method_
         scores = json.loads(scores_path.read_text(encoding="utf-8"))
     else:
         scores = {"experiments": {}}
-    scores.setdefault("experiments", {}).setdefault("synthetic_object_unlearning", {}).setdefault("results", {})
-    scores["experiments"]["synthetic_object_unlearning"]["results"][method_name] = metrics
+    scores.setdefault("experiments", {}).setdefault(object_experiment, {}).setdefault("results", {})
+    scores["experiments"][object_experiment]["results"][method_name] = metrics
     if "sequential_x" in artifacts and "sequential_removed" in artifacts:
         seq_metrics = _evaluate_sequential(
             artifacts["sequential_x"],
@@ -67,10 +74,8 @@ def evaluate(dataset_path: Path, artifact_path: Path, scores_path: Path, method_
             latents_per_concept,
             search_evaluations,
         )
-        scores.setdefault("experiments", {}).setdefault("synthetic_sequential_unlearning", {}).setdefault(
-            "results", {}
-        )
-        scores["experiments"]["synthetic_sequential_unlearning"]["results"][method_name] = seq_metrics
+        scores.setdefault("experiments", {}).setdefault(sequential_experiment, {}).setdefault("results", {})
+        scores["experiments"][sequential_experiment]["results"][method_name] = seq_metrics
     scores_path.parent.mkdir(parents=True, exist_ok=True)
     scores_path.write_text(json.dumps(scores, indent=2) + "\n", encoding="utf-8")
     return metrics
@@ -116,8 +121,17 @@ def main() -> None:
     parser.add_argument("--artifacts", type=Path, default=Path("outputs/saemnesia_synthetic/artifacts.npz"))
     parser.add_argument("--scores", type=Path, default=Path("scoring/scores.json"))
     parser.add_argument("--method-name", default="saemnesia_synthetic")
+    parser.add_argument("--object-experiment", default="synthetic_object_unlearning")
+    parser.add_argument("--sequential-experiment", default="synthetic_sequential_unlearning")
     args = parser.parse_args()
-    metrics = evaluate(args.dataset, args.artifacts, args.scores, args.method_name)
+    metrics = evaluate(
+        args.dataset,
+        args.artifacts,
+        args.scores,
+        args.method_name,
+        args.object_experiment,
+        args.sequential_experiment,
+    )
     print(json.dumps(metrics, indent=2))
 
 

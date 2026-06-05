@@ -1,5 +1,20 @@
 # Experiment Overview
 
+## diffusion_activation_unlearning
+
+Tests the central concept-erasure task on cross-attention activations extracted
+from a local diffusion model. The experiment asks whether a system can remove a
+specified object concept while preserving unrelated objects and the style signal.
+It also records whether the intervention is localized and whether the search
+effort remains small.
+
+## diffusion_activation_sequential_unlearning
+
+Tests cumulative concept erasure on real diffusion activations. After each
+step, one more object is considered removed. The experiment measures whether the
+removed set stays erased while the remaining object identities and style signal
+are still preserved.
+
 ## synthetic_object_unlearning
 
 Tests the central concept-erasure task on a compact activation benchmark with

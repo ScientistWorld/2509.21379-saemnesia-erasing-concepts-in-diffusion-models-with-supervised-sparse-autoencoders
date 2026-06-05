@@ -31,12 +31,13 @@
 
 ## Data
 - [x] Dataset generator implemented
-- [x] No pretrained models required for scaled run
+- [x] Tiny Stable Diffusion model download scripted
+- [ ] Real diffusion activation benchmark run in container
 
 ## Milestones
 - [x] `method_runs`
-- [x] `core_claim`
-- [x] `core_claim_plus`
+- [ ] `core_claim`
+- [ ] `core_claim_plus`
 - [ ] `secondary_claims`
 - [ ] `majority`
 - [ ] `near_complete`

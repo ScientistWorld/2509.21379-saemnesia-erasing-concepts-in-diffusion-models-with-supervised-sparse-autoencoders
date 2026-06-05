@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
-test: false
-milestone: core_claim_plus
-notes: "Scaled SAEMNESIA reproduction is packaged and validated. It implements the paper's supervised TopK SAE training, concept-latent assignment, and single-latent steering, with scored object and sequential unlearning experiments."
+action: submit
+gpus: 1
+test: true
+milestone: method_runs
+notes: "Audit found the prior core_claim_plus was synthetic-only. This job extracts real tiny Stable Diffusion U-Net cross-attention activations, runs the unsupervised SAE baseline and SAEMNESIA, and validates the new diffusion activation scores."
