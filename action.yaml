@@ -1,6 +1,5 @@
-# Train/test split evaluation is complete.
-action: done
-gpus: 0
-test: false
+action: submit
+gpus: 1
+test: true
 milestone: core_claim_plus
-notes: "Audited download paths, verified HF endpoints, and tracked data/downloads/.gitkeep for fresh clones."
+notes: "Refresh official scoring/scores.json with the standard evaluator after adding declared robust and CLIP-margin metrics."
