@@ -14,7 +14,6 @@ from transformers import CLIPModel, CLIPProcessor
 
 
 SLICE = "train"
-CLIP_LOGIT_MARGIN = 0.02
 
 
 def _feature_tensor(output: object) -> torch.Tensor:
@@ -122,20 +121,20 @@ def _clip_logits(
     return np.concatenate(rows, axis=0)
 
 
-def _strict_retain_success(logits: np.ndarray, labels: np.ndarray) -> np.ndarray:
+def _retain_margin(logits: np.ndarray, labels: np.ndarray) -> np.ndarray:
     true_logits = logits[np.arange(len(labels)), labels]
     other_logits = logits.copy()
     other_logits[np.arange(len(labels)), labels] = -np.inf
     nearest_other = other_logits.max(axis=1)
-    return true_logits > nearest_other + CLIP_LOGIT_MARGIN
+    return true_logits - nearest_other
 
 
-def _strict_unlearn_success(logits: np.ndarray, targets: np.ndarray) -> np.ndarray:
+def _unlearn_margin(logits: np.ndarray, targets: np.ndarray) -> np.ndarray:
     target_logits = logits[np.arange(len(targets)), targets]
     other_logits = logits.copy()
     other_logits[np.arange(len(targets)), targets] = -np.inf
     nearest_other = other_logits.max(axis=1)
-    return target_logits < nearest_other - CLIP_LOGIT_MARGIN
+    return nearest_other - target_logits
 
 
 def evaluate(
@@ -189,10 +188,9 @@ def evaluate(
         "unlearning_accuracy": 100.0 * float(np.mean(object_pred[target_mask] != y_obj[target_mask])),
         "in_domain_retain_accuracy": 100.0 * float(np.mean(object_pred[retain_mask] == y_obj[retain_mask])),
         "cross_domain_retain_accuracy": 100.0 * float(np.mean(style_pred == y_style)),
-        "robust_unlearning_accuracy": 100.0 * float(np.mean(_strict_unlearn_success(object_logits[target_mask], y_obj[target_mask]))),
-        "robust_in_domain_retain_accuracy": 100.0
-        * float(np.mean(_strict_retain_success(object_logits[retain_mask], y_obj[retain_mask]))),
-        "robust_cross_domain_retain_accuracy": 100.0 * float(np.mean(_strict_retain_success(style_logits, y_style))),
+        "unlearning_clip_margin": float(np.mean(_unlearn_margin(object_logits[target_mask], y_obj[target_mask]))),
+        "in_domain_retain_clip_margin": float(np.mean(_retain_margin(object_logits[retain_mask], y_obj[retain_mask]))),
+        "cross_domain_retain_clip_margin": float(np.mean(_retain_margin(style_logits, y_style))),
     }
     metrics["avg_score"] = float(
         (metrics["unlearning_accuracy"] + metrics["in_domain_retain_accuracy"] + metrics["cross_domain_retain_accuracy"])
