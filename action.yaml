@@ -1,8 +1,6 @@
-# This iteration runs train/test evaluation on the compute node.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: submit
-gpus: 1
+# Train/test split evaluation is complete.
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Rerun evaluate_train/test after replacing saturated image robust thresholds with continuous CLIP margin metrics."
+notes: "Deterministic stratified 50/50 artifact re-scoring; 90 train metrics, 90 test metrics; avg-score gaps mostly within 3.6 points, with saemnesia_diffusion sequential at -9.4; image CLIP margins replace saturated robust thresholds."
