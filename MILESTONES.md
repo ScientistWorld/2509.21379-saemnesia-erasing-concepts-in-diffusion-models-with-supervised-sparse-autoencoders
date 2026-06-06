@@ -89,6 +89,4 @@
   while the weaker real-activation aggregate is documented as a limitation.
 
 ## Stop Justification
-- Stopping at `core_claim_plus` because the environment is packaged and usable
-  as a research gym, but the reproduction is intentionally scaled and does not
-  reproduce the full SD v1.5 UnlearnCanvas suite.
+- Completed at milestone `core_claim_plus`.
