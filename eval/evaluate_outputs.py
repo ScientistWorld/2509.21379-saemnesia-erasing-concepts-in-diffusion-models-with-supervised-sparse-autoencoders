@@ -36,9 +36,20 @@ def evaluate(
     artifacts = np.load(artifact_path, allow_pickle=True)
     steered = artifacts["steered_x"]
     targets = artifacts["target_objects"].astype(int)
-    latents_per_concept = float(artifacts["latents_per_concept"])
-    search_evaluations = float(artifacts["search_evaluations"])
-    centralization_gap = float(artifacts["centralization_gap"])
+    if "intervention_latents" in artifacts:
+        intervention_latents = artifacts["intervention_latents"]
+        latents_per_concept = float(np.mean([len(np.unique(row)) for row in intervention_latents]))
+    else:
+        latents_per_concept = float(artifacts["latents_per_concept"])
+    if "candidate_multipliers" in artifacts:
+        search_evaluations = latents_per_concept * float(len(np.unique(artifacts["candidate_multipliers"])))
+    else:
+        search_evaluations = float(artifacts["search_evaluations"])
+    if "score_matrix" in artifacts:
+        top2 = np.sort(artifacts["score_matrix"], axis=1)[:, -2:]
+        centralization_gap = float(np.mean(top2[:, 1] - top2[:, 0]))
+    else:
+        centralization_gap = float(artifacts["centralization_gap"])
 
     y_obj = data["test_object"].astype(int)
     y_style = data["test_style"].astype(int)

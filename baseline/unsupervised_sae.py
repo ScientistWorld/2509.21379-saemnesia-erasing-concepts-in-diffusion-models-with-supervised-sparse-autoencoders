@@ -69,6 +69,7 @@ def main() -> None:
     lr = 2e-3
     aux_alpha = 0.03
     steering_gamma = -18.0
+    multiplier_candidates = (-1.0, -2.0, -5.0, -10.0, -20.0, -40.0, -80.0)
     torch.manual_seed(seed)
     data = np.load(args.dataset, allow_pickle=True)
     train_x = torch.tensor(data["train_x"], dtype=torch.float32)
@@ -143,6 +144,9 @@ def main() -> None:
         target_objects=np.arange(n_objects),
         sequential_x=torch.stack(sequential).numpy(),
         sequential_removed=torch.stack(sequential_removed).numpy(),
+        intervention_latents=top_latents.numpy().astype(np.int64),
+        candidate_multipliers=np.asarray(multiplier_candidates, dtype=np.float32),
+        score_matrix=scores.cpu().numpy().astype(np.float32),
         centralization_gap=np.asarray(float((torch.topk(scores, k=2, dim=1).values[:, 0] - torch.topk(scores, k=2, dim=1).values[:, 1]).mean())),
         latents_per_concept=np.asarray(3.0, dtype=np.float32),
         search_evaluations=np.asarray(21.0, dtype=np.float32),

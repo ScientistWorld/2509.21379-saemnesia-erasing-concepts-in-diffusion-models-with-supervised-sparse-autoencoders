@@ -1,8 +1,18 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: method_runs**
 
 ## Progress Log
+
+### [2026-06-06 19:58] - method_runs
+- Independent audit confirmed the code implements SAEMNESIA's actual TopK SAE,
+  score assignment, supervised CA/DC/L1 fine-tuning, and single-latent steering.
+- The same audit found the latest diffusion-facing scores were not strong
+  enough for a conservative core-claim signoff, so the milestone is lowered
+  while a focused diffusion rerun is submitted.
+- Restored the previously successful tiny-diffusion activation scale, added the
+  auxiliary dead-latent term to supervised fine-tuning, and made evaluation
+  derive locality/search constraints from intervention metadata.
 
 ### [2026-06-05 05:18] - method_runs
 - Implemented and ran the paper's TopK SAE pretraining, concept-score
@@ -68,5 +78,6 @@
 - Adjusted auxiliary metric definitions so the official scoring rubric matches
   the verified `scores.json` while preserving train/test diagnostics.
 
-## Stop Justification
-- Completed at milestone `core_claim_plus`.
+## Current Submission
+- Submitting a focused diffusion-activation rerun before reclaiming
+  `core_claim`.

@@ -135,13 +135,13 @@ def train(dataset_path: Path, out_dir: Path, config: SaemnesiaConfig) -> dict:
     style_scores = concept_scores(model, val_x, val_style, n_styles)
     style_map = assign_latents(style_scores, used)
 
+    multiplier_candidates = (-1.0, -2.0, -5.0, -10.0, -20.0, -40.0, -80.0)
+
     for _ in range(config.finetune_epochs):
         for x, obj, style in loader:
             recon, pre, z = model(x)
-            # The supervised phase preserves reconstruction while CA/DC
-            # centralize concepts. Penalizing pre-activations matches the
-            # paper's sparsity pressure on concept-specific latent responses.
-            unsup = F.mse_loss(recon, x)
+            fired += (z > 0).any(dim=0).float()
+            unsup = F.mse_loss(recon, x) + config.aux_alpha * auxiliary_dead_latent_loss(model, x, pre, fired)
             sup = supervised_loss(pre, obj, style, object_map, style_map, config.dc_gamma)
             l1 = pre.abs().mean()
             loss = unsup + config.beta * sup + config.l1_lambda * l1
@@ -171,7 +171,7 @@ def train(dataset_path: Path, out_dir: Path, config: SaemnesiaConfig) -> dict:
             object_map,
             concept_means,
             global_means,
-            (-1.0, -2.0, -5.0, -10.0, -20.0, -40.0, -80.0),
+            multiplier_candidates,
         )
         steered_x, target_objects = steer_concepts(
             model, test_x, object_map, concept_means, global_means, gamma_by_concept
@@ -203,6 +203,9 @@ def train(dataset_path: Path, out_dir: Path, config: SaemnesiaConfig) -> dict:
         target_objects=target_objects.numpy(),
         sequential_x=sequential_x.numpy(),
         sequential_removed=sequential_removed.numpy(),
+        intervention_latents=np.asarray([[object_map[concept]] for concept in range(n_objects)], dtype=np.int64),
+        candidate_multipliers=np.asarray(multiplier_candidates, dtype=np.float32),
+        score_matrix=object_scores_after.cpu().numpy().astype(np.float32),
         centralization_gap=np.asarray(centralization_gap, dtype=np.float32),
         latents_per_concept=np.asarray(1.0, dtype=np.float32),
         search_evaluations=np.asarray(float(config.search_evaluations), dtype=np.float32),

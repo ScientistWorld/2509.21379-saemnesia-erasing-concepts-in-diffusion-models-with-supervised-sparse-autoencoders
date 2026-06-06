@@ -1,3 +1,5 @@
-action: done
-milestone: core_claim_plus
-notes: "Final verification passed; workspace is ready as a scaled SAEMNESIA research gym."
+action: submit
+gpus: 1
+test: true
+milestone: method_runs
+notes: "Focused diffusion-activation rerun after restoring the successful scaled extraction size, adding finetune aux loss, and deriving constraint metrics from intervention metadata."
