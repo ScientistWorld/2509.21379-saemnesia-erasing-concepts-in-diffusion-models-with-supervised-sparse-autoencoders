@@ -64,18 +64,18 @@
           "unlearning_accuracy": 100.0,
           "in_domain_retain_accuracy": 16.666666666666664,
           "cross_domain_retain_accuracy": 56.25,
-          "robust_unlearning_accuracy": 25.0,
-          "robust_in_domain_retain_accuracy": 0.0,
-          "robust_cross_domain_retain_accuracy": 0.0,
+          "unlearning_clip_margin": 0.0074723102152347565,
+          "in_domain_retain_clip_margin": -0.009187936782836914,
+          "cross_domain_retain_clip_margin": -0.0002672392874956131,
           "avg_score": 57.638888888888886
         },
         "unsupervised_sae_image": {
           "unlearning_accuracy": 75.0,
           "in_domain_retain_accuracy": 16.666666666666664,
           "cross_domain_retain_accuracy": 50.0,
-          "robust_unlearning_accuracy": 25.0,
-          "robust_in_domain_retain_accuracy": 0.0,
-          "robust_cross_domain_retain_accuracy": 0.0,
+          "unlearning_clip_margin": 0.008353367447853088,
+          "in_domain_retain_clip_margin": -0.008104301057755947,
+          "cross_domain_retain_clip_margin": -6.806384772062302e-05,
           "avg_score": 47.22222222222222
         }
       }
