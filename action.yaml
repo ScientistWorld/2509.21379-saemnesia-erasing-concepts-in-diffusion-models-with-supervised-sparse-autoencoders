@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: true
+action: done
 milestone: core_claim_plus
-notes: "Refresh official scoring/scores.json with the standard evaluator after adding declared robust and CLIP-margin metrics."
+notes: "Final verification passed; workspace is ready as a scaled SAEMNESIA research gym."

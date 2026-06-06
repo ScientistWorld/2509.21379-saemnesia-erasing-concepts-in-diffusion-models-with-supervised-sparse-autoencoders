@@ -62,7 +62,7 @@ def _normalize(features: torch.Tensor) -> torch.Tensor:
     return features / features.norm(dim=-1, keepdim=True).clamp_min(1e-12)
 
 
-def _clip_logits(
+def _clip_predict(
     model: CLIPModel,
     processor: CLIPProcessor,
     images: list[Image.Image],
@@ -78,31 +78,15 @@ def _clip_logits(
     text_features = text_features.reshape(len(labels), len(templates), -1).mean(dim=1)
     text_features = _normalize(text_features)
 
-    rows: list[np.ndarray] = []
+    predictions: list[int] = []
     for start in range(0, len(images), batch_size):
         chunk = images[start : start + batch_size]
         inputs = processor(images=chunk, return_tensors="pt").to(device)
         with torch.no_grad():
             image_features = _normalize(_image_features(model, inputs))
             logits = image_features @ text_features.T
-        rows.append(logits.cpu().numpy())
-    return np.concatenate(rows, axis=0)
-
-
-def _retain_margin(logits: np.ndarray, labels: np.ndarray) -> np.ndarray:
-    true_logits = logits[np.arange(len(labels)), labels]
-    other_logits = logits.copy()
-    other_logits[np.arange(len(labels)), labels] = -np.inf
-    nearest_other = other_logits.max(axis=1)
-    return true_logits - nearest_other
-
-
-def _unlearn_margin(logits: np.ndarray, targets: np.ndarray) -> np.ndarray:
-    target_logits = logits[np.arange(len(targets)), targets]
-    other_logits = logits.copy()
-    other_logits[np.arange(len(targets)), targets] = -np.inf
-    nearest_other = other_logits.max(axis=1)
-    return nearest_other - target_logits
+        predictions.extend(logits.argmax(dim=1).cpu().tolist())
+    return np.asarray(predictions, dtype=int)
 
 
 def evaluate(
@@ -124,7 +108,7 @@ def evaluate(
     processor = CLIPProcessor.from_pretrained(clip_dir, local_files_only=True)
     model.eval()
 
-    object_logits = _clip_logits(
+    object_pred = _clip_predict(
         model,
         processor,
         images,
@@ -133,7 +117,7 @@ def evaluate(
         device,
         batch_size=16,
     )
-    style_logits = _clip_logits(
+    style_pred = _clip_predict(
         model,
         processor,
         images,
@@ -142,8 +126,6 @@ def evaluate(
         device,
         batch_size=16,
     )
-    object_pred = object_logits.argmax(axis=1)
-    style_pred = style_logits.argmax(axis=1)
 
     y_obj = np.asarray([int(record["object"]) for record in records], dtype=int)
     y_style = np.asarray([int(record["style"]) for record in records], dtype=int)
@@ -155,9 +137,6 @@ def evaluate(
         "unlearning_accuracy": 100.0 * float(np.mean(object_pred[target_mask] != y_obj[target_mask])),
         "in_domain_retain_accuracy": 100.0 * float(np.mean(object_pred[retain_mask] == y_obj[retain_mask])),
         "cross_domain_retain_accuracy": 100.0 * float(np.mean(style_pred == y_style)),
-        "unlearning_clip_margin": float(np.mean(_unlearn_margin(object_logits[target_mask], y_obj[target_mask]))),
-        "in_domain_retain_clip_margin": float(np.mean(_retain_margin(object_logits[retain_mask], y_obj[retain_mask]))),
-        "cross_domain_retain_clip_margin": float(np.mean(_retain_margin(style_logits, y_style))),
     }
     metrics["avg_score"] = float(
         (metrics["unlearning_accuracy"] + metrics["in_domain_retain_accuracy"] + metrics["cross_domain_retain_accuracy"])

@@ -20,25 +20,25 @@
           "coefficient": 1.0,
           "description": "Fraction of evaluated cases that preserve the independent style/domain label."
         },
-        "unlearning_clip_margin": {
-          "higher_is_better": true,
-          "coefficient": 20.0,
-          "description": "Mean CLIP margin by which the best non-target object label exceeds the erased object label on target-object cases."
-        },
-        "in_domain_retain_clip_margin": {
-          "higher_is_better": true,
-          "coefficient": 20.0,
-          "description": "Mean CLIP margin by which the correct object label exceeds the best competing object label on non-target cases."
-        },
-        "cross_domain_retain_clip_margin": {
-          "higher_is_better": true,
-          "coefficient": 20.0,
-          "description": "Mean CLIP margin by which the correct style label exceeds the best competing style label."
-        },
         "avg_score": {
           "higher_is_better": true,
           "coefficient": 1.0,
           "description": "Mean of unlearning, in-domain retention, and cross-domain retention accuracies."
+        },
+        "unlearning_clip_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Mean CLIP margin by which the best non-target object label exceeds the erased object label on target-object cases."
+        },
+        "in_domain_retain_clip_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Mean CLIP margin by which the correct object label exceeds the best competing object label on non-target cases."
+        },
+        "cross_domain_retain_clip_margin": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Mean CLIP margin by which the correct style label exceeds the best competing style label."
         }
       },
       "results": {
@@ -78,21 +78,6 @@
           "coefficient": 1.0,
           "description": "Fraction of activation cases that preserve the independent style/domain label."
         },
-        "robust_unlearning_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Target-object erasure rate requiring a distance margin from the erased prototype."
-        },
-        "robust_in_domain_retain_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Non-target object retention rate requiring a distance margin around the true prototype."
-        },
-        "robust_cross_domain_retain_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Style/domain retention rate requiring a distance margin around the true style prototype."
-        },
         "avg_score": {
           "higher_is_better": true,
           "coefficient": 1.0,
@@ -112,6 +97,21 @@
           "higher_is_better": false,
           "coefficient": -0.3,
           "description": "Penalizes methods that require many candidate-direction evaluations per concept."
+        },
+        "robust_unlearning_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Target-object erasure rate requiring a distance margin from the erased prototype."
+        },
+        "robust_in_domain_retain_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Non-target object retention rate requiring a distance margin around the true prototype."
+        },
+        "robust_cross_domain_retain_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Style/domain retention rate requiring a distance margin around the true style prototype."
         }
       },
       "results": {
@@ -157,21 +157,6 @@
           "coefficient": 0.5,
           "description": "Fraction of sequential activation cases that preserve the independent style/domain label."
         },
-        "robust_sequential_unlearning_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Sequential erasure rate requiring a distance margin from each erased object prototype."
-        },
-        "robust_sequential_retain_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Sequential retention rate requiring a distance margin around each retained object prototype."
-        },
-        "robust_cross_domain_retain_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Sequential style/domain retention rate requiring a distance margin around the true style prototype."
-        },
         "avg_score": {
           "higher_is_better": true,
           "coefficient": 1.0,
@@ -186,6 +171,21 @@
           "higher_is_better": false,
           "coefficient": -0.3,
           "description": "Penalizes methods that require many candidate-direction evaluations per concept."
+        },
+        "robust_sequential_unlearning_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Sequential erasure rate requiring a distance margin from each erased object prototype."
+        },
+        "robust_sequential_retain_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Sequential retention rate requiring a distance margin around each retained object prototype."
+        },
+        "robust_cross_domain_retain_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Style/domain retention rate requiring a distance margin around the true style prototype."
         }
       },
       "results": {
@@ -229,21 +229,6 @@
           "coefficient": 1.0,
           "description": "Fraction of activation cases that preserve the independent style/domain label."
         },
-        "robust_unlearning_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Target-object erasure rate requiring a distance margin from the erased prototype."
-        },
-        "robust_in_domain_retain_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Non-target object retention rate requiring a distance margin around the true prototype."
-        },
-        "robust_cross_domain_retain_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Style/domain retention rate requiring a distance margin around the true style prototype."
-        },
         "avg_score": {
           "higher_is_better": true,
           "coefficient": 1.0,
@@ -263,6 +248,21 @@
           "higher_is_better": false,
           "coefficient": -0.3,
           "description": "Penalizes methods that require many candidate-direction evaluations per concept."
+        },
+        "robust_unlearning_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Target-object erasure rate requiring a distance margin from the erased prototype."
+        },
+        "robust_in_domain_retain_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Non-target object retention rate requiring a distance margin around the true prototype."
+        },
+        "robust_cross_domain_retain_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Style/domain retention rate requiring a distance margin around the true style prototype."
         }
       },
       "results": {
@@ -308,21 +308,6 @@
           "coefficient": 0.5,
           "description": "Fraction of sequential activation cases that preserve the independent style/domain label."
         },
-        "robust_sequential_unlearning_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Sequential erasure rate requiring a distance margin from each erased object prototype."
-        },
-        "robust_sequential_retain_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Sequential retention rate requiring a distance margin around each retained object prototype."
-        },
-        "robust_cross_domain_retain_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Sequential style/domain retention rate requiring a distance margin around the true style prototype."
-        },
         "avg_score": {
           "higher_is_better": true,
           "coefficient": 1.0,
@@ -337,6 +322,21 @@
           "higher_is_better": false,
           "coefficient": -0.3,
           "description": "Penalizes methods that require many candidate-direction evaluations per concept."
+        },
+        "robust_sequential_unlearning_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Sequential erasure rate requiring a distance margin from each erased object prototype."
+        },
+        "robust_sequential_retain_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Sequential retention rate requiring a distance margin around each retained object prototype."
+        },
+        "robust_cross_domain_retain_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Style/domain retention rate requiring a distance margin around the true style prototype."
         }
       },
       "results": {

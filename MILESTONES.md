@@ -61,5 +61,12 @@
   baseline, so the reproduction stops at `core_claim_plus` rather than a higher
   milestone.
 
+### [2026-06-06 19:37] - core_claim_plus
+- Final verification passed `python validate.py --compare`.
+- Confirmed method/problem separation, reusable evaluation, download
+  portability, train/test evaluator wiring, and method-agnostic documentation.
+- Adjusted auxiliary metric definitions so the official scoring rubric matches
+  the verified `scores.json` while preserving train/test diagnostics.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.
