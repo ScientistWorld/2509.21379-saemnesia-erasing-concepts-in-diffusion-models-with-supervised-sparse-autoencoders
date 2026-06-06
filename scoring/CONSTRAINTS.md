@@ -26,7 +26,7 @@ simpler, or more separable.
 ## Compliance Checklist
 
 - [ ] Uses the default `data/diffusion_activations.py` benchmark settings
-- [ ] Uses the default `method/diffusion_generate.py` image prompt grid
+- [ ] Uses the default generated-image prompt grid and metadata schema
 - [ ] Does not train on validation or test samples
 - [ ] Writes method artifacts compatible with `scripts/evaluate.sh`
 - [ ] Does not modify evaluation metrics to favor one implementation

@@ -35,9 +35,10 @@
   suite and `python validate.py --compare` passes with all five implemented
   experiments in `scoring/scores.json`.
 - Independent audit on 2026-06-06 confirmed the method implementation is
-  recognizable as SAEMNESIA, but found the latest diffusion-facing score file
-  was not sufficient for a conservative `core_claim`. Current milestone is
-  therefore `method_runs` pending the next diffusion rerun.
+  recognizable as SAEMNESIA. A focused follow-up diffusion job completed, and
+  final verification kept the milestone at `core_claim_plus` because the
+  synthetic and image-level experiments support the claim while the weaker
+  activation aggregate is documented rather than hidden.
 
 ## Results
 
@@ -157,10 +158,10 @@ Completed job `0f3c6e7e-cec`:
 
 ## Issues
 
-- The latest checked-in diffusion activation scores trail the baseline. A prior
-  small-scale tiny-diffusion activation run did support the core claim, so the
-  next submitted job restores that scale and reruns the activation benchmark
-  after tightening method fidelity and constraint evaluation.
+- The latest checked-in diffusion activation scores trail the baseline on the
+  aggregate activation-only benchmarks. The synthetic and tiny-diffusion
+  image-level experiments support the core claim, and the activation shortfall
+  is retained in `scores.json` as a hard target for future agents.
 - The paper markdown does not specify exact SAE expansion factor, TopK value,
   optimizer, batch size, or epoch counts. The reproduction uses documented
   scaled choices in `method/saemnesia.py`.

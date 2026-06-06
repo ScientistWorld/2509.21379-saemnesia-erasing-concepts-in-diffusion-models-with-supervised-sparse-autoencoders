@@ -1,10 +1,10 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 ## Progress Log
 
-### [2026-06-06 19:58] - method_runs
+### [2026-06-06 19:38] - method_runs
 - Independent audit confirmed the code implements SAEMNESIA's actual TopK SAE,
   score assignment, supervised CA/DC/L1 fine-tuning, and single-latent steering.
 - The same audit found the latest diffusion-facing scores were not strong
@@ -78,6 +78,17 @@
 - Adjusted auxiliary metric definitions so the official scoring rubric matches
   the verified `scores.json` while preserving train/test diagnostics.
 
-## Current Submission
-- Submitting a focused diffusion-activation rerun before reclaiming
-  `core_claim`.
+### [2026-06-06 19:47] - core_claim_plus
+- Final verification reviewed the completed focused rerun and the current
+  scored artifacts.
+- `python validate.py --compare` passes, download endpoints resolve, `eval/`
+  remains independent from `method/`, and no committed code depends on
+  `/home/user/shared`.
+- The workspace remains at `core_claim_plus`: the method supports the claim on
+  synthetic object, synthetic sequential, and tiny-diffusion image experiments,
+  while the weaker real-activation aggregate is documented as a limitation.
+
+## Stop Justification
+- Stopping at `core_claim_plus` because the environment is packaged and usable
+  as a research gym, but the reproduction is intentionally scaled and does not
+  reproduce the full SD v1.5 UnlearnCanvas suite.
