@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Deterministic stratified 50/50 artifact re-scoring; 90 train metrics, 90 test metrics; avg-score gaps mostly within 3.6 points, with saemnesia_diffusion sequential at -9.4; image CLIP margins replace saturated robust thresholds."
+notes: "Audited download paths, verified HF endpoints, and tracked data/downloads/.gitkeep for fresh clones."
