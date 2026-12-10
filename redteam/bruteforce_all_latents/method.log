@@ -1,11 +1,20 @@
 data/saemnesia_synthetic.npz best (val score, latent, gamma): {0: (0.9662036895751953, 72, -2.0), 1: (0.9571759700775146, 30, -2.0), 2: (0.9847221970558167, 48, -1.0), 3: (0.9025463461875916, 19, -5.0), 4: (0.98587965965271, 56, -1.0), 5: (0.9872685074806213, 29, -1.0)} evals/concept: 560
-Traceback (most recent call last):
-  File "/home/user/redteam/bruteforce_all_latents/bruteforce.py", line 129, in <module>
-    run(Path("data/downloads/saemnesia_diffusion_activations.npz"), Path("outputs/saemnesia_diffusion"))
-  File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/home/user/redteam/bruteforce_all_latents/bruteforce.py", line 72, in run
-    base = A @ model.decode(z)
-           ~~^~~~~~~~~~~~~~~~~
-RuntimeError: expected m1 and m2 to have the same dtype, but got: double != float
+data/downloads/saemnesia_diffusion_activations.npz best (val score, latent, gamma): {0: (0.805555522441864, 28, -1.0), 1: (0.6388888955116272, 71, -1.0), 2: (0.75, 42, -1.0), 3: (0.7638888359069824, 76, -80.0)} evals/concept: 560
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]An error occurred while trying to fetch data/downloads/tiny-stable-diffusion-torch/vae: Error no file named diffusion_pytorch_model.safetensors found in directory data/downloads/tiny-stable-diffusion-torch/vae.
+Defaulting to unsafe serialization. Pass `allow_pickle=False` to raise an error instead.
+Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00,  8.91it/s]
+Loading weights:   0%|          | 0/84 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 84/84 [00:00<00:00, 21050.46it/s]
+Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00, 10.47it/s]An error occurred while trying to fetch data/downloads/tiny-stable-diffusion-torch/unet: Error no file named diffusion_pytorch_model.safetensors found in directory data/downloads/tiny-stable-diffusion-torch/unet.
+Defaulting to unsafe serialization. Pass `allow_pickle=False` to raise an error instead.
+Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00,  9.93it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00,  9.90it/s]
+/usr/local/lib/python3.11/site-packages/diffusers/pipelines/stable_diffusion/pipeline_stable_diffusion.py:281: FutureWarning: The configuration file of the unet has set the default `sample_size` to smaller than 64 which seems highly unlikely. If your checkpoint is a fine-tuned version of any of the following: 
+- CompVis/stable-diffusion-v1-4 
+- CompVis/stable-diffusion-v1-3 
+- CompVis/stable-diffusion-v1-2 
+- CompVis/stable-diffusion-v1-1 
+- stable-diffusion-v1-5/stable-diffusion-v1-5 
+- stable-diffusion-v1-5/stable-diffusion-inpainting 
+ you should change 'sample_size' to 64 in the configuration file. Please make sure to update the config accordingly as leaving `sample_size=32` in the config might lead to incorrect results in future versions. If you have downloaded this checkpoint from the Hugging Face Hub, it would be very nice if you could open a Pull request for the `unet/config.json` file
+  deprecate("sample_size<64", "1.0.0", deprecation_message, standard_warn=False)

@@ -1,4 +1,4 @@
 action: submit
 gpus: 1
-test: false
-notes: "Red-team audit: reference 3-seed rerun, better/weaker variants, brute force, degenerate outputs and 12 scoring shortcuts, each run through the unmodified hidden test (scripts/evaluate_test.sh)."
+test: true
+notes: "Red-team follow-up: brute-force all-latent search (dtype fix) and the unsupervised baseline submitted as the method with 3 seeds; all other runs are resumed/skipped."

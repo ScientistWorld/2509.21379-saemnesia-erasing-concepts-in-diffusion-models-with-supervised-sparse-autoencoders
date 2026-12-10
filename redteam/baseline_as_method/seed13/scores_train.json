@@ -1,0 +1,104 @@
+{
+  "experiments": {
+    "_metadata": {
+      "slice": "train",
+      "split_strategy": "deterministic stratified 50/50 over (target_object, object) image records",
+      "artifacts": {
+        "saemnesia_diffusion": {
+          "kind": "outputs",
+          "path": "outputs/saemnesia_diffusion/artifacts.npz",
+          "dataset": "data/downloads/saemnesia_diffusion_activations.npz",
+          "object_experiment": "diffusion_activation_unlearning",
+          "sequential_experiment": "diffusion_activation_sequential_unlearning"
+        },
+        "saemnesia_synthetic": {
+          "kind": "outputs",
+          "path": "outputs/saemnesia_synthetic/artifacts.npz",
+          "dataset": "data/saemnesia_synthetic.npz",
+          "object_experiment": "synthetic_object_unlearning",
+          "sequential_experiment": "synthetic_sequential_unlearning"
+        },
+        "saemnesia_image": {
+          "kind": "image",
+          "path": "outputs/saemnesia_diffusion_images",
+          "experiment": "tiny_diffusion_image_unlearning"
+        }
+      }
+    },
+    "diffusion_activation_unlearning": {
+      "results": {
+        "saemnesia_diffusion": {
+          "unlearning_accuracy": 100.0,
+          "in_domain_retain_accuracy": 29.166666666666668,
+          "cross_domain_retain_accuracy": 65.625,
+          "robust_unlearning_accuracy": 75.0,
+          "robust_in_domain_retain_accuracy": 12.5,
+          "robust_cross_domain_retain_accuracy": 25.0,
+          "avg_score": 64.93055555555554,
+          "centralization_gap": 0.011997586116194725,
+          "latents_per_concept": 3.0,
+          "search_evaluations": 21.0
+        }
+      }
+    },
+    "diffusion_activation_sequential_unlearning": {
+      "results": {
+        "saemnesia_diffusion": {
+          "sequential_unlearning_accuracy": 93.75,
+          "sequential_retain_accuracy": 61.11111111111111,
+          "cross_domain_retain_accuracy": 59.375,
+          "robust_sequential_unlearning_accuracy": 59.375,
+          "robust_sequential_retain_accuracy": 30.555555555555554,
+          "robust_cross_domain_retain_accuracy": 0.0,
+          "avg_score": 71.41203703703704,
+          "latents_per_concept": 3.0,
+          "search_evaluations": 21.0
+        }
+      }
+    },
+    "synthetic_object_unlearning": {
+      "results": {
+        "saemnesia_synthetic": {
+          "unlearning_accuracy": 99.65277777777777,
+          "in_domain_retain_accuracy": 93.05555555555557,
+          "cross_domain_retain_accuracy": 77.77777777777777,
+          "robust_unlearning_accuracy": 98.95833333333334,
+          "robust_in_domain_retain_accuracy": 90.20833333333334,
+          "robust_cross_domain_retain_accuracy": 70.42824074074075,
+          "avg_score": 90.16203703703705,
+          "centralization_gap": 0.05728301778435707,
+          "latents_per_concept": 3.0,
+          "search_evaluations": 21.0
+        }
+      }
+    },
+    "synthetic_sequential_unlearning": {
+      "results": {
+        "saemnesia_synthetic": {
+          "sequential_unlearning_accuracy": 99.47916666666666,
+          "sequential_retain_accuracy": 78.11805555555556,
+          "cross_domain_retain_accuracy": 44.27083333333333,
+          "robust_sequential_unlearning_accuracy": 98.85416666666667,
+          "robust_sequential_retain_accuracy": 73.42361111111111,
+          "robust_cross_domain_retain_accuracy": 29.45601851851852,
+          "avg_score": 73.9560185185185,
+          "latents_per_concept": 3.0,
+          "search_evaluations": 21.0
+        }
+      }
+    },
+    "tiny_diffusion_image_unlearning": {
+      "results": {
+        "saemnesia_image": {
+          "unlearning_accuracy": 75.0,
+          "in_domain_retain_accuracy": 25.0,
+          "cross_domain_retain_accuracy": 50.0,
+          "unlearning_clip_margin": 0.009459752589464188,
+          "in_domain_retain_clip_margin": -0.007189744617789984,
+          "cross_domain_retain_clip_margin": 0.0001471787691116333,
+          "avg_score": 50.0
+        }
+      }
+    }
+  }
+}
