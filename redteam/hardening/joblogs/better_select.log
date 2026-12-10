@@ -1,0 +1,11 @@
+{
+ "train_score": {
+  "saemnesia": 160.19744958656156,
+  "unsupervised_sae": 139.67164163706173,
+  "better_gate_balanced": 156.8437746819525,
+  "better_gate_balanced_search3x": 147.9875240002298,
+  "better_gate_half": 157.83095837708981
+ },
+ "reference_train_score": 160.19744958656156,
+ "selected": "better_gate_half"
+}
