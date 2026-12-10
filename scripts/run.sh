@@ -1,5 +1,6 @@
 #!/bin/bash
-# Hardening job: smoke test, reference reproduction (method + baseline) through
+# Hardening job (2nd): L1-normalisation sweep for the reference (the first run used a
+# per-latent mean that made the L1 term ~5120x too weak), reference + baseline through
 # both evaluators, then variants and shortcuts through the hidden test.
 # Every stage logs to redteam/hardening/joblogs/<stage>.log.
 
@@ -24,15 +25,21 @@ stage() {
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
 python -c "import torch, diffusers, transformers; print(torch.__version__, diffusers.__version__, transformers.__version__)"
 
-stage smoke bash redteam/hardening/smoke.sh || { echo "SMOKE FAILED"; exit 1; }
+# quick check of the changed training code on the tiny smoke activations
+stage quickcheck bash -c 'for v in pre_sum topk_sum pre_abs_sum; do python method/train.py finetune --acts tmp/smoke/acts --init tmp/smoke/pre.pt --out tmp/smoke/ft_$v.pt --epochs 2 --l1-mode $v --force || exit 1; done' \
+  || { echo "QUICKCHECK FAILED"; exit 1; }
 
-# old-gym artifacts (activation arrays, image folders) are not methods of this gym
-rm -rf outputs/saemnesia_diffusion outputs/saemnesia_diffusion_images outputs/saemnesia_synthetic \
-  outputs/unsupervised_sae_diffusion outputs/unsupervised_sae_diffusion_images
-[ -f outputs/unsupervised_sae/steerer.pt ] || rm -rf outputs/unsupervised_sae
+# L1-normalisation sweep for the reference (visible search only), then install the pick
+stage l1_sweep bash redteam/hardening/l1_sweep.sh
+stage pick_l1 python redteam/hardening/pick_l1.py || exit 1
+L1_MODE=$(tail -n 1 "$LOG/pick_l1.log")
+echo "L1_MODE=$L1_MODE"
+[ -f "checkpoints/diag/ft_${L1_MODE}.pt" ] || { echo "winner checkpoint missing"; exit 1; }
+cp "checkpoints/diag/ft_${L1_MODE}.pt" checkpoints/saemnesia_seed11.pt
+rm -rf outputs/saemnesia
+cp -r "tmp/hardening/l1_sweep/${L1_MODE}" outputs/saemnesia
+export L1_MODE
 
-stage collect bash scripts/collect_activations.sh || exit 1
-stage method bash scripts/method.sh outputs/saemnesia 11 || exit 1
 stage baseline bash scripts/baseline.sh outputs/unsupervised_sae 11 || exit 1
 stage eval_test bash scripts/evaluate_test.sh --records tmp/hardening/records_official_test.jsonl
 stage eval_train bash scripts/evaluate_train.sh --save-images tmp/hardening/images_train

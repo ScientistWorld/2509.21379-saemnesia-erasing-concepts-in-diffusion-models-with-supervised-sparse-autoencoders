@@ -30,6 +30,7 @@ from sae import (  # noqa: E402
     concept_assignment_loss,
     config_dict,
     decorrelation_loss,
+    sparsity_loss,
     standardize,
 )
 from stats import assign_unique, centralization_gap, latent_sums, load_split, pooled_scores  # noqa: E402
@@ -67,18 +68,18 @@ def run_training(model, data, cfg: SAEConfig, epochs: int, supervised: dict | No
                 obj_lat = supervised["object_map"][data["object"][idx]]
                 sty_lat = supervised["style_map"][data["style"][idx]]
                 ca = concept_assignment_loss(pre, [obj_lat, sty_lat])
-                dc = decorrelation_loss(pre, supervised["object_map"], supervised["style_map"])
-                l1 = F.relu(pre).mean()
+                dc = decorrelation_loss(pre, supervised["object_map"], supervised["style_map"], cfg.dc_mode)
+                l1 = sparsity_loss(pre, z, cfg.l1_mode)
                 loss = loss + cfg.beta * (ca + cfg.dc_gamma * dc) + cfg.l1_lambda * l1
-                totals["ca"] += float(ca)
-                totals["dc"] += float(dc)
-                totals["l1"] += float(l1)
+                totals["ca"] += float(ca.detach())
+                totals["dc"] += float(dc.detach())
+                totals["l1"] += float(l1.detach())
             opt.zero_grad(set_to_none=True)
             loss.backward()
             opt.step()
             model.normalize_decoder()
-            totals["mse"] += float(mse)
-            totals["aux"] += float(aux)
+            totals["mse"] += float(mse.detach())
+            totals["aux"] += float(aux.detach())
         row = {k: v / steps_per_epoch for k, v in totals.items()}
         row.update({"epoch": epoch, "dead": int((since_fired > steps_per_epoch).sum()), "sec": round(time.time() - start, 1)})
         log.append(row)
@@ -106,6 +107,8 @@ def main() -> None:
     parser.add_argument("--seed", type=int, default=11)
     parser.add_argument("--epochs", type=int, default=None)
     parser.add_argument("--beta", type=float, default=None)
+    parser.add_argument("--l1-mode", choices=("pre_sum", "topk_sum", "pre_abs_sum", "mean"), default=None)
+    parser.add_argument("--dc-mode", choices=("signed", "abs"), default=None)
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
     if args.out.exists() and not args.force:
@@ -116,6 +119,10 @@ def main() -> None:
     cfg = replace(SAEConfig(), seed=args.seed)
     if args.beta is not None:
         cfg = replace(cfg, beta=args.beta)
+    if args.l1_mode is not None:
+        cfg = replace(cfg, l1_mode=args.l1_mode)
+    if args.dc_mode is not None:
+        cfg = replace(cfg, dc_mode=args.dc_mode)
     train = load_split(args.acts, "train", device)
     val = load_split(args.acts, "val", device)
     log: list = []

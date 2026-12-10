@@ -27,6 +27,12 @@ class SAEConfig:
     beta: float = 3.0  # weight of the supervised loss (paper 6.10)
     dc_gamma: float = 0.1  # weight of the decorrelation term (paper 6.10)
     l1_lambda: float = 0.01  # weight of the sparsity term (paper 6.10)
+    # L1 on the latent activations v (Eq. 6). The paper does not give the
+    # normalisation; "pre_sum" is the L1 norm of ReLU(v) per sample (summed over
+    # latents, averaged over the batch), "topk_sum" the same on post-TopK codes,
+    # "pre_abs_sum" uses |v|, "mean" averages over latents too (5120x weaker).
+    l1_mode: str = "pre_sum"
+    dc_mode: str = "signed"  # Eq. 9 as written (signed Pearson); "abs" uses |rho|
     seed: int = 11
 
 
@@ -89,13 +95,27 @@ def concept_assignment_loss(pre: torch.Tensor, latent_for_label: list[torch.Tens
     return torch.stack(terms, dim=0).mean()
 
 
-def decorrelation_loss(pre: torch.Tensor, group_a: torch.Tensor, group_b: torch.Tensor) -> torch.Tensor:
+def sparsity_loss(pre: torch.Tensor, z: torch.Tensor, mode: str) -> torch.Tensor:
+    if mode == "pre_sum":
+        return F.relu(pre).sum(-1).mean()
+    if mode == "topk_sum":
+        return z.sum(-1).mean()
+    if mode == "pre_abs_sum":
+        return pre.abs().sum(-1).mean()
+    if mode == "mean":
+        return F.relu(pre).mean()
+    raise ValueError(mode)
+
+
+def decorrelation_loss(pre: torch.Tensor, group_a: torch.Tensor, group_b: torch.Tensor, mode: str = "signed") -> torch.Tensor:
     """Eq. 9: mean Pearson correlation between latents of two concept groups."""
     a = pre[:, group_a]
     b = pre[:, group_b]
     a = (a - a.mean(0, keepdim=True)) / (a.std(0, keepdim=True) + 1e-6)
     b = (b - b.mean(0, keepdim=True)) / (b.std(0, keepdim=True) + 1e-6)
     corr = a.t() @ b / max(1, pre.shape[0] - 1)
+    if mode == "abs":
+        corr = corr.abs()
     return corr.mean()
 
 

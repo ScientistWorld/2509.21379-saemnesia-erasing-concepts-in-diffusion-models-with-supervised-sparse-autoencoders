@@ -14,7 +14,7 @@ run python method/export_steerer.py --mode saemnesia --sae checkpoints/saemnesia
   --gammas -0.25 -0.5 -0.75 -1 -1.5 -2 -3 -5 -7.5 -10 -15 -20 -30 -40
 # seed noise: the reference pipeline with another seed
 run python method/train.py pretrain --seed 12 --out checkpoints/sae_pretrained_seed12.pt
-run python method/train.py finetune --seed 12 --init checkpoints/sae_pretrained_seed12.pt --out checkpoints/saemnesia_seed12.pt
+run python method/train.py finetune --seed 12 --init checkpoints/sae_pretrained_seed12.pt --out checkpoints/saemnesia_seed12.pt --l1-mode "${L1_MODE:-pre_sum}"
 run python method/export_steerer.py --mode saemnesia --sae checkpoints/saemnesia_seed12.pt --out-dir "$H/ref_seed12"
 # evaluator noise: the official reference module scored a second time
 run mkdir -p "$H/ref_rescore"

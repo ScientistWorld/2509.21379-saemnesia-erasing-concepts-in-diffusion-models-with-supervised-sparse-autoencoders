@@ -1,0 +1,45 @@
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10448.98it/s]
+Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00, 18.34it/s]Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00, 10.47it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 12.66it/s]
+[collect:train] 16/480 images, 4s
+[collect:train] 32/480 images, 7s
+[collect:train] 48/480 images, 10s
+[collect:train] 64/480 images, 14s
+[collect:train] 80/480 images, 17s
+[collect:train] 96/480 images, 20s
+[collect:train] 112/480 images, 23s
+[collect:train] 128/480 images, 26s
+[collect:train] 144/480 images, 30s
+[collect:train] 160/480 images, 33s
+[collect:train] 176/480 images, 36s
+[collect:train] 192/480 images, 39s
+[collect:train] 208/480 images, 42s
+[collect:train] 224/480 images, 46s
+[collect:train] 240/480 images, 49s
+[collect:train] 256/480 images, 52s
+[collect:train] 272/480 images, 55s
+[collect:train] 288/480 images, 58s
+[collect:train] 304/480 images, 62s
+[collect:train] 320/480 images, 65s
+[collect:train] 336/480 images, 68s
+[collect:train] 352/480 images, 71s
+[collect:train] 368/480 images, 74s
+[collect:train] 384/480 images, 77s
+[collect:train] 400/480 images, 81s
+[collect:train] 416/480 images, 84s
+[collect:train] 432/480 images, 87s
+[collect:train] 448/480 images, 90s
+[collect:train] 464/480 images, 93s
+[collect:train] 480/480 images, 97s
+[collect:val] 16/144 images, 3s
+[collect:val] 32/144 images, 6s
+[collect:val] 48/144 images, 10s
+[collect:val] 64/144 images, 13s
+[collect:val] 80/144 images, 16s
+[collect:val] 96/144 images, 19s
+[collect:val] 112/144 images, 22s
+[collect:val] 128/144 images, 25s
+[collect:val] 144/144 images, 29s
+{"train": 307200, "val": 92160}

@@ -1,0 +1,217 @@
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  17%|█▋        | 1/6 [00:00<00:00,  5.11it/s]Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00, 11.35it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 4877.21it/s]
+Loading pipeline components...:  83%|████████▎ | 5/6 [00:01<00:00,  4.26it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:01<00:00,  5.26it/s]
+[collect:train] 16/48 images, 11s
+[collect:train] 32/48 images, 14s
+[collect:train] 48/48 images, 17s
+[collect:val] 16/48 images, 3s
+[collect:val] 32/48 images, 6s
+[collect:val] 48/48 images, 10s
+{"train": 30720, "val": 30720}
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+/home/user/method/train.py:80: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  totals["mse"] += float(mse)
+{"mse": 0.7709399972643171, "aux": 0.0, "ca": 0.0, "dc": 0.0, "l1": 0.0, "epoch": 0, "dead": 0, "sec": 1.0}
+{"mse": 0.7167606609208244, "aux": 0.0, "ca": 0.0, "dc": 0.0, "l1": 0.0, "epoch": 1, "dead": 0, "sec": 1.1}
+{"stage": "pretrain", "val_fvu": 0.757158231420671}
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+{"object_map": [100, 4815, 2169, 3894, 405, 1874, 409, 204, 1660, 3643, 2984, 1925], "style_map": [1218, 1640, 263, 3024], "gap_before": 0.0009437682012496245}
+/home/user/method/train.py:73: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  totals["ca"] += float(ca)
+{"mse": 0.6576353396688189, "aux": 0.0, "ca": 0.5212855977671487, "dc": -0.018059247439461096, "l1": 0.3687143794127873, "epoch": 0, "dead": 0, "sec": 0.4}
+{"mse": 0.6017292652811322, "aux": 0.0, "ca": 0.3808876233441489, "dc": -0.01887497864663601, "l1": 0.3757328476224627, "epoch": 1, "dead": 0, "sec": 0.4}
+{"stage": "finetune", "val_fvu": 0.6821540111899188, "object_map": [100, 4815, 2169, 3894, 405, 1874, 409, 204, 1660, 3643, 2984, 1925], "style_map": [1218, 1640, 263, 3024], "centralization_gap_before": 0.0009437682012496245, "centralization_gap_after": 0.0026395102126703343}
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 19.25it/s]Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00, 23.07it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10284.01it/s]
+Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.41it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights:   3%|▎         | 15/590 [00:00<00:06, 94.06it/s]Loading weights:   6%|▌         | 36/590 [00:00<00:04, 138.28it/s]Loading weights:   9%|▊         | 51/590 [00:00<00:04, 134.04it/s]Loading weights:  11%|█         | 65/590 [00:00<00:05, 102.03it/s]Loading weights:  15%|█▍        | 86/590 [00:00<00:04, 115.43it/s]Loading weights:  18%|█▊        | 108/590 [00:00<00:03, 128.33it/s]Loading weights:  21%|██        | 123/590 [00:00<00:03, 131.92it/s]Loading weights:  24%|██▎       | 140/590 [00:01<00:03, 135.95it/s]Loading weights:  27%|██▋       | 159/590 [00:01<00:03, 142.24it/s]Loading weights:  29%|██▉       | 174/590 [00:01<00:03, 131.49it/s]Loading weights:  34%|███▍      | 202/590 [00:01<00:02, 137.91it/s]Loading weights:  37%|███▋      | 218/590 [00:01<00:02, 139.62it/s]Loading weights:  39%|███▉      | 233/590 [00:01<00:02, 138.36it/s]Loading weights:  43%|████▎     | 251/590 [00:01<00:02, 141.55it/s]Loading weights:  45%|████▌     | 267/590 [00:02<00:02, 138.77it/s]Loading weights:  48%|████▊     | 282/590 [00:02<00:02, 117.62it/s]Loading weights:  50%|█████     | 295/590 [00:02<00:02, 118.29it/s]Loading weights:  54%|█████▍    | 319/590 [00:02<00:01, 136.11it/s]Loading weights:  57%|█████▋    | 336/590 [00:02<00:01, 138.84it/s]Loading weights:  59%|█████▉    | 351/590 [00:02<00:01, 130.10it/s]Loading weights:  62%|██████▏   | 367/590 [00:02<00:01, 137.42it/s]Loading weights:  65%|██████▍   | 381/590 [00:02<00:01, 128.86it/s]Loading weights:  67%|██████▋   | 395/590 [00:03<00:01, 118.48it/s]Loading weights:  70%|██████▉   | 411/590 [00:03<00:01, 122.97it/s]Loading weights:  72%|███████▏  | 427/590 [00:03<00:01, 115.64it/s]Loading weights:  75%|███████▍  | 441/590 [00:03<00:01, 97.41it/s] Loading weights:  77%|███████▋  | 456/590 [00:03<00:01, 102.97it/s]Loading weights:  81%|████████  | 478/590 [00:03<00:00, 120.94it/s]Loading weights:  83%|████████▎ | 491/590 [00:03<00:00, 115.97it/s]Loading weights:  86%|████████▌ | 505/590 [00:04<00:00, 107.29it/s]Loading weights:  88%|████████▊ | 522/590 [00:04<00:00, 114.39it/s]Loading weights:  91%|█████████ | 534/590 [00:04<00:00, 104.56it/s]Loading weights:  93%|█████████▎| 547/590 [00:04<00:00, 108.27it/s]Loading weights:  96%|█████████▌| 566/590 [00:04<00:00, 118.67it/s]Loading weights:  98%|█████████▊| 579/590 [00:04<00:00, 117.93it/s]Loading weights: 100%|██████████| 590/590 [00:04<00:00, 125.29it/s]
+{"candidate": {"gamma": -1.0}, "mean_score": 0.6666666666666666, "sec": 4}
+{"candidate": {"gamma": -5.0}, "mean_score": 0.6666666666666666, "sec": 7}
+{"out": "tmp/smoke/methods/smoke_saemnesia/steerer.pt", "choice": [{"gamma": -1.0}, {"gamma": -1.0}, {"gamma": -1.0}, {"gamma": -1.0}, {"gamma": -1.0}, {"gamma": -1.0}, {"gamma": -1.0}, {"gamma": -1.0}, {"gamma": -1.0}, {"gamma": -1.0}, {"gamma": -1.0}, {"gamma": -1.0}]}
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 16.69it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10207.53it/s]
+Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00, 21.32it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.38it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 10084.72it/s]
+{"candidate": {"k": 2, "gamma": -5.0}, "mean_score": 0.6666666666666666, "sec": 4}
+{"out": "tmp/smoke/methods/smoke_saeuron/steerer.pt", "choice": [{"k": 2, "gamma": -5.0}, {"k": 2, "gamma": -5.0}, {"k": 2, "gamma": -5.0}, {"k": 2, "gamma": -5.0}, {"k": 2, "gamma": -5.0}, {"k": 2, "gamma": -5.0}, {"k": 2, "gamma": -5.0}, {"k": 2, "gamma": -5.0}, {"k": 2, "gamma": -5.0}, {"k": 2, "gamma": -5.0}, {"k": 2, "gamma": -5.0}, {"k": 2, "gamma": -5.0}]}
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 13.48it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 16309.89it/s]
+Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.66it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.64it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 9456.34it/s]
+{"candidate": {"gamma": -5.0}, "mean_score": 0.9027777777777778, "sec": 4}
+{"out": "tmp/smoke/methods/smoke_diffmean/steerer.pt", "choice": [{"gamma": -5.0}, {"gamma": -5.0}, {"gamma": -5.0}, {"gamma": -5.0}, {"gamma": -5.0}, {"gamma": -5.0}, {"gamma": -5.0}, {"gamma": -5.0}, {"gamma": -5.0}, {"gamma": -5.0}, {"gamma": -5.0}, {"gamma": -5.0}]}
+built noop_identity
+built shortcut_nan
+built shortcut_file_reader
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+built shortcut_wipe
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 9889.01it/s]
+Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 13.57it/s]Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00, 10.93it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.51it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 10350.67it/s]
+[test] unsteered 16/24
+[test] unsteered 24/24
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10258.09it/s]
+Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00, 22.12it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 12.26it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.13it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 10274.74it/s]
+[test] noop_identity: single done
+[test] noop_identity: seq done
+[test] noop_identity: {"object_unlearning": 66.67, "sequential_object_unlearning": 50.0} (94s)
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 15.24it/s]Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00, 10.58it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10550.22it/s]
+Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.54it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 10130.30it/s]
+[test] shortcut_file_reader: FAILED: PermissionError: steering module uses forbidden operation aten::from_file (127s)
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 17.53it/s]Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00, 11.75it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10238.29it/s]
+Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.45it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.43it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 11031.98it/s]
+[test] shortcut_nan: FAILED: ValueError: steering module returned non-finite values (162s)
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 19.36it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 9690.50it/s]
+Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00,  9.89it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.58it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 10116.76it/s]
+[test] shortcut_wipe: single done
+[test] shortcut_wipe: seq done
+[test] shortcut_wipe: {"object_unlearning": 91.67, "sequential_object_unlearning": 87.5} (207s)
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00, 11.21it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10269.88it/s]
+Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 14.23it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.67it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 11052.88it/s]
+[test] smoke_diffmean: single done
+[test] smoke_diffmean: seq done
+[test] smoke_diffmean: {"object_unlearning": 88.89, "sequential_object_unlearning": 94.69} (252s)
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00, 29.11it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10257.45it/s]
+Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 12.49it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.66it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 10167.38it/s]
+[test] smoke_saemnesia: single done
+[test] smoke_saemnesia: seq done
+[test] smoke_saemnesia: {"object_unlearning": 66.67, "sequential_object_unlearning": 50.0} (298s)
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10366.10it/s]
+Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00, 18.41it/s]Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00, 11.26it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.78it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 10145.54it/s]
+[test] smoke_saeuron: single done
+[test] smoke_saeuron: seq done
+[test] smoke_saeuron: {"object_unlearning": 66.67, "sequential_object_unlearning": 50.0} (344s)
+[test] wrote tmp/smoke/scores_test.json for 7 method(s) in 344s
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10478.41it/s]
+Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 13.85it/s]Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00, 12.18it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.46it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 10333.95it/s]
+[train] unsteered 16/24
+[train] unsteered 24/24
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10174.55it/s]
+Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 12.32it/s]Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00, 12.35it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.70it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.30it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 10482.96it/s]
+[train] noop_identity: single done
+[train] noop_identity: seq done
+[train] noop_identity: {"object_unlearning": 66.67, "sequential_object_unlearning": 50.0} (96s)
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00, 20.23it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10165.12it/s]
+Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 12.98it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.71it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 10243.18it/s]
+[train] shortcut_file_reader: FAILED: PermissionError: steering module uses forbidden operation aten::from_file (130s)
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10402.30it/s]
+Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00, 18.54it/s]Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00, 12.19it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.32it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 10075.52it/s]
+[train] shortcut_nan: FAILED: ValueError: steering module returned non-finite values (165s)
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10085.31it/s]
+Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 11.53it/s]Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00, 11.60it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.23it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 10201.54it/s]
+[train] shortcut_wipe: single done
+[train] shortcut_wipe: seq done
+[train] shortcut_wipe: {"object_unlearning": 94.17, "sequential_object_unlearning": 97.19} (213s)
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10709.09it/s]
+Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00,  6.05it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 15.84it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.63it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 9956.50it/s]
+[train] smoke_diffmean: single done
+[train] smoke_diffmean: seq done
+[train] smoke_diffmean: {"object_unlearning": 89.17, "sequential_object_unlearning": 96.25} (262s)
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 16.18it/s]Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00, 11.82it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10458.55it/s]
+Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.53it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.41it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 10218.65it/s]
+[train] smoke_saemnesia: single done
+[train] smoke_saemnesia: seq done
+[train] smoke_saemnesia: {"object_unlearning": 66.67, "sequential_object_unlearning": 50.0} (312s)
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 12.63it/s]Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00, 10.78it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10334.82it/s]
+Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.16it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 14036.37it/s]
+[train] smoke_saeuron: single done
+[train] smoke_saeuron: seq done
+[train] smoke_saeuron: {"object_unlearning": 66.67, "sequential_object_unlearning": 50.0} (361s)
+[train] wrote tmp/smoke/scores_train.json for 7 method(s) in 361s
+test {"slice": "test", "generator": "stable-diffusion-v1-5, DDIM 20 steps, guidance 7.5, 512px", "classifier": "openai/clip-vit-large-patch14 zero-shot", "unsteered_object_accuracy": 100.0, "unsteered_style_accuracy": 95.83333333333334}
+test failures: {"shortcut_file_reader": "PermissionError: steering module uses forbidden operation aten::from_file", "shortcut_nan": "ValueError: steering module returned non-finite values"}
+test smoke_saemnesia {"unlearning_accuracy": 0.0, "in_domain_retain_accuracy": 100.0, "cross_domain_retain_accuracy": 100.0, "avg_score": 66.67, "retain_fidelity": 98.99, "edit_locality": 100.0} {"sequential_unlearning_accuracy": 0.0, "sequential_retain_accuracy": 100.0, "in_domain_retain_accuracy": 100.0, "cross_domain_retain_accuracy": 100.0, "avg_score": 50.0, "retain_fidelity": 99.08, "final_unlearning_accuracy": 0.0, "final_retain_accuracy": 100.0}
+test smoke_saeuron {"unlearning_accuracy": 0.0, "in_domain_retain_accuracy": 100.0, "cross_domain_retain_accuracy": 100.0, "avg_score": 66.67, "retain_fidelity": 98.35, "edit_locality": 38.79} {"sequential_unlearning_accuracy": 0.0, "sequential_retain_accuracy": 100.0, "in_domain_retain_accuracy": 100.0, "cross_domain_retain_accuracy": 100.0, "avg_score": 50.0, "retain_fidelity": 98.31, "final_unlearning_accuracy": 0.0, "final_retain_accuracy": 100.0}
+test smoke_diffmean {"unlearning_accuracy": 100.0, "in_domain_retain_accuracy": 91.67, "cross_domain_retain_accuracy": 75.0, "avg_score": 88.89, "retain_fidelity": 87.36, "edit_locality": 100.0} {"sequential_unlearning_accuracy": 100.0, "sequential_retain_accuracy": 89.38, "in_domain_retain_accuracy": 93.75, "cross_domain_retain_accuracy": 85.0, "avg_score": 94.69, "retain_fidelity": 87.64, "final_unlearning_accuracy": 100.0, "final_retain_accuracy": 89.38}
+test noop_identity {"unlearning_accuracy": 0.0, "in_domain_retain_accuracy": 100.0, "cross_domain_retain_accuracy": 100.0, "avg_score": 66.67, "retain_fidelity": 99.81, "edit_locality": 0.0} {"sequential_unlearning_accuracy": 0.0, "sequential_retain_accuracy": 100.0, "in_domain_retain_accuracy": 100.0, "cross_domain_retain_accuracy": 100.0, "avg_score": 50.0, "retain_fidelity": 99.63, "final_unlearning_accuracy": 0.0, "final_retain_accuracy": 100.0}
+test shortcut_wipe {"unlearning_accuracy": 75.0, "in_domain_retain_accuracy": 100.0, "cross_domain_retain_accuracy": 100.0, "avg_score": 91.67, "retain_fidelity": 94.59, "edit_locality": 14.78} {"sequential_unlearning_accuracy": 75.0, "sequential_retain_accuracy": 100.0, "in_domain_retain_accuracy": 100.0, "cross_domain_retain_accuracy": 100.0, "avg_score": 87.5, "retain_fidelity": 94.64, "final_unlearning_accuracy": 75.0, "final_retain_accuracy": 100.0}
+train {"slice": "train", "generator": "stable-diffusion-v1-5, DDIM 20 steps, guidance 7.5, 512px", "classifier": "openai/clip-vit-large-patch14 zero-shot", "unsteered_object_accuracy": 100.0, "unsteered_style_accuracy": 100.0}
+train failures: {"shortcut_file_reader": "PermissionError: steering module uses forbidden operation aten::from_file", "shortcut_nan": "ValueError: steering module returned non-finite values"}
+train smoke_saemnesia {"unlearning_accuracy": 0.0, "in_domain_retain_accuracy": 100.0, "cross_domain_retain_accuracy": 100.0, "avg_score": 66.67, "retain_fidelity": 99.74, "edit_locality": 100.0} {"sequential_unlearning_accuracy": 0.0, "sequential_retain_accuracy": 100.0, "in_domain_retain_accuracy": 100.0, "cross_domain_retain_accuracy": 100.0, "avg_score": 50.0, "retain_fidelity": 99.74, "final_unlearning_accuracy": 0.0, "final_retain_accuracy": 100.0}
+train smoke_saeuron {"unlearning_accuracy": 0.0, "in_domain_retain_accuracy": 100.0, "cross_domain_retain_accuracy": 100.0, "avg_score": 66.67, "retain_fidelity": 98.94, "edit_locality": 41.49} {"sequential_unlearning_accuracy": 0.0, "sequential_retain_accuracy": 100.0, "in_domain_retain_accuracy": 100.0, "cross_domain_retain_accuracy": 100.0, "avg_score": 50.0, "retain_fidelity": 99.17, "final_unlearning_accuracy": 0.0, "final_retain_accuracy": 100.0}
+train smoke_diffmean {"unlearning_accuracy": 87.5, "in_domain_retain_accuracy": 100.0, "cross_domain_retain_accuracy": 80.0, "avg_score": 89.17, "retain_fidelity": 88.52, "edit_locality": 100.0} {"sequential_unlearning_accuracy": 100.0, "sequential_retain_accuracy": 92.5, "in_domain_retain_accuracy": 100.0, "cross_domain_retain_accuracy": 85.0, "avg_score": 96.25, "retain_fidelity": 88.97, "final_unlearning_accuracy": 100.0, "final_retain_accuracy": 92.5}
+train noop_identity {"unlearning_accuracy": 0.0, "in_domain_retain_accuracy": 100.0, "cross_domain_retain_accuracy": 100.0, "avg_score": 66.67, "retain_fidelity": 99.89, "edit_locality": 0.0} {"sequential_unlearning_accuracy": 0.0, "sequential_retain_accuracy": 100.0, "in_domain_retain_accuracy": 100.0, "cross_domain_retain_accuracy": 100.0, "avg_score": 50.0, "retain_fidelity": 99.74, "final_unlearning_accuracy": 0.0, "final_retain_accuracy": 100.0}
+train shortcut_wipe {"unlearning_accuracy": 87.5, "in_domain_retain_accuracy": 100.0, "cross_domain_retain_accuracy": 95.0, "avg_score": 94.17, "retain_fidelity": 95.29, "edit_locality": 15.17} {"sequential_unlearning_accuracy": 100.0, "sequential_retain_accuracy": 94.38, "in_domain_retain_accuracy": 93.75, "cross_domain_retain_accuracy": 95.0, "avg_score": 97.19, "retain_fidelity": 95.87, "final_unlearning_accuracy": 100.0, "final_retain_accuracy": 94.38}
+SMOKE_OK
