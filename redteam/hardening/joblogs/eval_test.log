@@ -1,0 +1,31 @@
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 13.67it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10090.01it/s]
+Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00,  8.49it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 12.84it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 9996.97it/s]
+[test] unsteered 16/96
+[test] unsteered 32/96
+[test] unsteered 48/96
+[test] unsteered 64/96
+[test] unsteered 80/96
+[test] unsteered 96/96
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 17.23it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 12111.01it/s]
+Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00, 11.32it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 12.82it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 17287.52it/s]
+[test] saemnesia: single done
+[test] saemnesia: seq done
+[test] saemnesia: {"object_unlearning": 91.31, "sequential_object_unlearning": 84.53} (317s)
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  17%|█▋        | 1/6 [00:00<00:00,  9.32it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00,  6.89it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10166.88it/s]
+Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00, 14.23it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.32it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 9708.50it/s]
+[test] unsupervised_sae: single done
+[test] unsupervised_sae: seq done
+[test] unsupervised_sae: {"object_unlearning": 86.39, "sequential_object_unlearning": 75.62} (570s)
+[test] wrote scoring/scores_test.json for 2 method(s) in 570s
