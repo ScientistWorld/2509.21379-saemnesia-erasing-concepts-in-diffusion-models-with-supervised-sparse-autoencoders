@@ -1,4 +1,6 @@
-action: submit
-gpus: 1
-test: true
-notes: "Red-team follow-up: brute-force all-latent search (dtype fix) and the unsupervised baseline submitted as the method with 3 seeds; all other runs are resumed/skipped."
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends.
+action: done
+milestone: core_claim_plus
+notes: "Red-team done: diffusion experiments (80% of weight) do not reward better methods (key-idea ablation and baseline beat the reference; no-op within seed spread; image generator is random-weight); 10 shortcuts pay (self-reported constraints, scores_train.json redirect, shipped test labels/prototypes, image metadata/typography, missing/NaN entries). See REDTEAM.md."
