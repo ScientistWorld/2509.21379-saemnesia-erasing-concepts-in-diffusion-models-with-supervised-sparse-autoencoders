@@ -68,6 +68,7 @@ class Plan:
         self.obj_means, self.all_means = concept_means(sums)
         obj_scores = pooled_scores(sums, "obj")
         self.info["centralization_gap"] = centralization_gap(obj_scores)
+        self.gate_thr = None
         if mode == "saemnesia":
             self.latents = [[int(ckpt["object_map"][c])] for c in range(N_OBJ)]
         elif mode == "nosup":
@@ -77,6 +78,55 @@ class Plan:
             self.step_scores = step_scores(sums, "obj").float()  # [T, C, L]
         else:
             raise ValueError(mode)
+        gate = getattr(args, "gate", "mean")
+        if mode in ("saemnesia", "nosup"):
+            self._init_gate(val, gate)
+        elif gate != "mean":
+            raise ValueError("--gate applies to single-latent modes only")
+
+    @torch.no_grad()
+    def _init_gate(self, val: dict, gate: str) -> None:
+        """Per-(step, concept) gate on the concept latent's activation z.
+
+        mean      the paper's Eq. 10 gate: z > mu(i, t, D) (mean over all validation data)
+        half      z > max(mu(i, t, D), 0.5 * mu(i, t, D_c))
+        balanced  the threshold (never looser than the paper's) maximising TPR - FPR of
+                  concept vs other-object positions on the validation activations
+        """
+        lat = torch.tensor([l[0] for l in self.latents], device=val["x"].device)
+        zs = []
+        for a in range(0, len(val["x"]), 16384):
+            xs = standardize(val["x"][a : a + 16384].float())[0]
+            zs.append(self.model.topk(self.model.pre_acts(xs))[:, lat])
+        z = torch.cat(zs, 0)  # [N, C]
+        thr = torch.zeros(NUM_STEPS, N_OBJ, device=z.device)
+        pass_c, pass_o = [], []
+        for t in range(NUM_STEPS):
+            mt = val["step"] == t
+            for c in range(N_OBJ):
+                li = int(lat[c])
+                base = float(self.all_means[t, li])
+                zc = z[mt & (val["object"] == c), c]
+                zo = z[mt & (val["object"] != c), c]
+                if gate == "mean":
+                    tau = base
+                elif gate == "half":
+                    tau = max(base, 0.5 * float(self.obj_means[t, c, li]))
+                elif gate == "balanced":
+                    cands = torch.quantile(zc, torch.linspace(0.0, 0.5, 51, device=z.device))
+                    cands = torch.cat([cands[cands >= base], torch.tensor([base], device=z.device)])
+                    tpr = (zc[None, :] > cands[:, None]).float().mean(1)
+                    fpr = (zo[None, :] > cands[:, None]).float().mean(1)
+                    tau = float(cands[int(torch.argmax(tpr - fpr))])
+                else:
+                    raise ValueError(gate)
+                thr[t, c] = tau
+                pass_c.append(float((zc > tau).float().mean()))
+                pass_o.append(float((zo > tau).float().mean()))
+        self.gate_thr = None if gate == "mean" else thr.cpu()  # "mean" keeps the exact Eq. 10 thresholds
+        self.info["gate"] = gate
+        self.info["gate_pass_concept"] = sum(pass_c) / len(pass_c)
+        self.info["gate_pass_other"] = sum(pass_o) / len(pass_o)
 
     def _init_diffmean(self, val: dict) -> None:
         xs = []
@@ -128,7 +178,7 @@ class Plan:
         cc = torch.arange(N_OBJ)[:, None, None].expand_as(idx)
         gam = torch.tensor([ch["gamma"] for ch in choice])[:, None, None]
         factor = gam * obj_means[tt, cc, idx]
-        threshold = all_means[tt, idx]
+        threshold = all_means[tt, idx] if self.gate_thr is None else self.gate_thr[tt, cc]
         m = self.model
         return SAESteerer(m.W_enc, m.b_enc, m.W_dec, m.b_pre, m.k, idx, valid, factor, threshold)
 
@@ -177,6 +227,7 @@ def main() -> None:
     parser.add_argument("--ks", type=int, nargs="+", default=list(SAEURON_KS))
     parser.add_argument("--search-concepts", type=int, default=N_OBJ, help="search only the first N concepts (smoke tests)")
     parser.add_argument("--search-repeats", type=int, default=1, help="visible search images per concept = 12 x this")
+    parser.add_argument("--gate", choices=("mean", "half", "balanced"), default="mean", help="steering gate (mean = paper Eq. 10)")
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()

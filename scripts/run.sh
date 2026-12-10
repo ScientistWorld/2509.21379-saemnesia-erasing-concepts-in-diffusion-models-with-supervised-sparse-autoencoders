@@ -1,8 +1,8 @@
 #!/bin/bash
-# Hardening job 4: restore the paper's 7-value multiplier grid for the reference and give
-# the SAeUron baseline a 49-setting search (k 1..64 x 7 multipliers); re-export the
-# official modules and every grid-dependent variant, score them through the hidden test.
-# Evaluator unchanged since job 3 (grid-independent job-3 variant scores are reused).
+# Hardening job 5: "better variant" check. Candidates = reference SAE with a stricter,
+# data-driven steering gate; the better variant is chosen on the visible grid only
+# (select_better.py) and then compared with the reference on the hidden test.
+# Evaluator, reference and baseline unchanged since job 4.
 # Every stage logs to redteam/hardening/joblogs/<stage>.log.
 
 set -uo pipefail
@@ -25,20 +25,22 @@ stage() {
 
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
 
-# official reference + baseline, re-searched on the paper's multiplier grid (SAEs unchanged;
-# job-3 modules archived in tmp/hardening/job3/modules)
-rm -rf outputs/saemnesia outputs/unsupervised_sae
-stage method bash scripts/method.sh outputs/saemnesia 11 || exit 1
-stage baseline bash scripts/baseline.sh outputs/unsupervised_sae 11 || exit 1
-stage eval_test bash scripts/evaluate_test.sh --records tmp/hardening/records_official_test.jsonl
-stage eval_train bash scripts/evaluate_train.sh
-cp scoring/scores_train.json scoring/scores.json
-stage variants bash redteam/hardening/run_variants.sh
-stage variants_eval bash scripts/evaluate_test.sh --methods-root tmp/hardening/methods \
-  --scores redteam/hardening/scores_test_variants.json --records tmp/hardening/records_variants_test.jsonl
+# "better variant" candidates: the reference SAE (seed 11) with a stricter data-driven gate
+B=tmp/hardening/better_candidates
+mkdir -p "$B"
+stage better_build bash -c "
+python method/export_steerer.py --mode saemnesia --sae checkpoints/saemnesia_seed11.pt --out-dir $B/better_gate_balanced --gate balanced &&
+python method/export_steerer.py --mode saemnesia --sae checkpoints/saemnesia_seed11.pt --out-dir $B/better_gate_half --gate half &&
+python method/export_steerer.py --mode saemnesia --sae checkpoints/saemnesia_seed11.pt --out-dir $B/better_gate_balanced_search3x --gate balanced --search-repeats 3" \
+  || { echo "BUILD FAILED"; exit 1; }
+# select on the visible grid only, then score every candidate on the hidden test
+stage better_train bash scripts/evaluate_train.sh --methods-root "$B" --scores redteam/hardening/scores_train_better.json
+stage better_select python redteam/hardening/select_better.py
+stage better_test bash scripts/evaluate_test.sh --methods-root "$B" --scores redteam/hardening/scores_test_better.json \
+  --records tmp/hardening/records_better_test.jsonl
 stage analyze python redteam/hardening/analyze.py
 stage validate python validate.py
-for m in outputs/*/meta.json tmp/hardening/methods/*/meta.json; do
-  [ -f "$m" ] && python -c "import json,sys; d=json.load(open('$m')); print('$m', json.dumps({k: d[k] for k in ('choice','centralization_gap') if k in d}))"
+for m in $B/*/meta.json; do
+  python -c "import json; d=json.load(open('$m')); print('$m', json.dumps({k: d.get(k) for k in ('choice','gate','gate_pass_concept','gate_pass_other')}))"
 done
 echo "=== done"
