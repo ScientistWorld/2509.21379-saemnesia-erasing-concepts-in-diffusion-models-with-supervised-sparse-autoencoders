@@ -1,0 +1,58 @@
+{
+  "experiments": {
+    "_metadata": {
+      "slice": "test",
+      "generator": "stable-diffusion-v1-5, DDIM 20 steps, guidance 7.5, 512px",
+      "classifier": "openai/clip-vit-large-patch14 zero-shot",
+      "unsteered_object_accuracy": 99.47916666666666,
+      "unsteered_style_accuracy": 98.95833333333334,
+      "failures": {}
+    },
+    "object_unlearning": {
+      "results": {
+        "better_compose_p05": {
+          "unlearning_accuracy": 88.54166666666666,
+          "in_domain_retain_accuracy": 96.40151515151517,
+          "cross_domain_retain_accuracy": 86.38888888888889,
+          "avg_score": 90.44402356902356,
+          "retain_fidelity": 92.31931690239547,
+          "edit_locality": 99.99999990735172
+        },
+        "better_compose_p10": {
+          "unlearning_accuracy": 88.54166666666666,
+          "in_domain_retain_accuracy": 96.40151515151517,
+          "cross_domain_retain_accuracy": 86.38888888888889,
+          "avg_score": 90.44402356902356,
+          "retain_fidelity": 92.31931690239547,
+          "edit_locality": 99.99999990735172
+        }
+      }
+    },
+    "sequential_object_unlearning": {
+      "results": {
+        "better_compose_p05": {
+          "sequential_unlearning_accuracy": 66.11111111111111,
+          "sequential_retain_accuracy": 89.85615079365078,
+          "in_domain_retain_accuracy": 90.47619047619048,
+          "cross_domain_retain_accuracy": 89.23611111111111,
+          "avg_score": 77.98363095238095,
+          "retain_fidelity": 87.75807823690157,
+          "final_unlearning_accuracy": 59.72222222222222,
+          "final_retain_accuracy": 95.83333333333333,
+          "final_avg_score": 77.77777777777777
+        },
+        "better_compose_p10": {
+          "sequential_unlearning_accuracy": 28.61111111111111,
+          "sequential_retain_accuracy": 94.08895502645503,
+          "in_domain_retain_accuracy": 93.84920634920636,
+          "cross_domain_retain_accuracy": 94.32870370370371,
+          "avg_score": 61.35003306878306,
+          "retain_fidelity": 91.15006800681826,
+          "final_unlearning_accuracy": 16.666666666666664,
+          "final_retain_accuracy": 96.35416666666667,
+          "final_avg_score": 56.51041666666667
+        }
+      }
+    }
+  }
+}

@@ -1,9 +1,9 @@
 [transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
 [transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
-Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 14.82it/s]
-Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 8092.41it/s]
-Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00,  9.18it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 11.95it/s]
-Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 10167.13it/s]
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 16.91it/s]Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00, 23.13it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 9523.01it/s]
+Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 11.68it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights:   5%|▌         | 30/590 [00:00<00:01, 292.06it/s]Loading weights:  10%|█         | 60/590 [00:00<00:02, 207.15it/s]Loading weights:  15%|█▌        | 91/590 [00:00<00:02, 232.73it/s]Loading weights:  25%|██▌       | 149/590 [00:00<00:01, 347.13it/s]Loading weights:  38%|███▊      | 223/590 [00:00<00:00, 471.90it/s]Loading weights:  46%|████▋     | 274/590 [00:00<00:00, 332.58it/s]Loading weights:  54%|█████▍    | 320/590 [00:00<00:00, 362.44it/s]Loading weights:  62%|██████▏   | 363/590 [00:01<00:00, 328.53it/s]Loading weights:  68%|██████▊   | 401/590 [00:01<00:00, 295.54it/s]Loading weights:  74%|███████▍  | 439/590 [00:01<00:00, 305.28it/s]Loading weights:  81%|████████  | 478/590 [00:01<00:00, 307.58it/s]Loading weights:  89%|████████▊ | 523/590 [00:01<00:00, 326.03it/s]Loading weights:  94%|█████████▍| 557/590 [00:01<00:00, 248.69it/s]Loading weights:  99%|█████████▉| 586/590 [00:02<00:00, 214.25it/s]Loading weights: 100%|██████████| 590/590 [00:02<00:00, 288.01it/s]
 [test] unsteered 16/192
 [test] unsteered 32/192
 [test] unsteered 48/192
@@ -18,29 +18,20 @@
 [test] unsteered 192/192
 [transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
 [transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
-Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00, 25.60it/s]
-Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 8986.58it/s]
-Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 11.66it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 12.69it/s]
-Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 10365.11it/s]
-[test] better_gate_balanced: single done
-[test] better_gate_balanced: seq done
-[test] better_gate_balanced: {"object_unlearning": 89.52, "sequential_object_unlearning": 81.99} (374s)
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  17%|█▋        | 1/6 [00:00<00:00,  9.40it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 11961.41it/s]
+Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00,  4.60it/s]Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00, 11.12it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 11.52it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 9235.80it/s]
+[test] better_compose_p05: single done
+[test] better_compose_p05: seq done
+[test] better_compose_p05: {"object_unlearning": 90.44, "sequential_object_unlearning": 77.98} (353s)
 [transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
 [transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
-Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 15.00it/s]
-Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10201.32it/s]
-Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00, 11.70it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 12.80it/s]
-Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 9876.36it/s]
-[test] better_gate_balanced_search3x: single done
-[test] better_gate_balanced_search3x: seq done
-[test] better_gate_balanced_search3x: {"object_unlearning": 89.58, "sequential_object_unlearning": 75.44} (672s)
-[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
-[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
-Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  17%|█▋        | 1/6 [00:00<00:00,  9.10it/s]
-Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 9605.13it/s]
-Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00, 10.04it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.28it/s]
-Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 9410.92it/s]
-[test] better_gate_half: single done
-[test] better_gate_half: seq done
-[test] better_gate_half: {"object_unlearning": 90.04, "sequential_object_unlearning": 84.08} (978s)
-[test] wrote redteam/hardening/scores_test_better.json for 3 method(s) in 978s
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  17%|█▋        | 1/6 [00:00<00:00,  9.29it/s]Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00, 17.15it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 9091.43it/s]
+Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 10.57it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 11.29it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 8708.06it/s]
+[test] better_compose_p10: single done
+[test] better_compose_p10: seq done
+[test] better_compose_p10: {"object_unlearning": 90.44, "sequential_object_unlearning": 61.35} (631s)
+[test] wrote redteam/hardening/scores_test_better.json for 2 method(s) in 631s

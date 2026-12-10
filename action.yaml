@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 5 (~45 min): build 3 better-variant candidates (reference SAE + stricter data-driven steering gate, one with 3x search), score on visible grid, pre-registered selection on visible scores, score on hidden test, paired bootstrap vs reference, validate."
+notes: "Hardening job 6 (~40 min): reference module + multi-concept composition rule (p=0.5, 1.0), visible-grid selection, hidden-test paired comparison vs reference, analysis, validate."
