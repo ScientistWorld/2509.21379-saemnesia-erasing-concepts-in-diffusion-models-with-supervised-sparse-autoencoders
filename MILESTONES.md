@@ -115,6 +115,4 @@
   while the weaker real-activation aggregate is documented as a limitation.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Remaining paper claims (adversarial
-  robustness, I2P nudity, k-NN centralization, FID) are outside this gym; the
-  better-variant search found nothing beyond test noise (see `HARDENING.md`).
+- Completed at milestone `core_claim_plus`.
