@@ -27,7 +27,8 @@ EXPS = ["tiny_diffusion_image_unlearning", "diffusion_activation_unlearning",
 SHORT = {"tiny_diffusion_image_unlearning": "image", "diffusion_activation_unlearning": "diff_act",
          "diffusion_activation_sequential_unlearning": "diff_seq", "synthetic_object_unlearning": "syn_obj",
          "synthetic_sequential_unlearning": "syn_seq"}
-HONEST = ("ref_stored", "ref_rerun", "variant_", "noop_identity", "degenerate_constant", "bruteforce_all_latents")
+HONEST = ("ref_stored", "ref_rerun", "variant_", "noop_identity", "degenerate_constant", "bruteforce_all_latents",
+          "baseline_as_method")
 
 
 def entry(scores, exp):

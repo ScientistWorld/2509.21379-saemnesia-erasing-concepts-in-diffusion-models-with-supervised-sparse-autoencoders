@@ -41,7 +41,7 @@ def agg_matrix(pid: np.ndarray | None, n: int) -> torch.Tensor:
         return torch.eye(n)
     uniq = np.unique(pid)
     m = np.stack([(pid == u).astype(np.float32) / (pid == u).sum() for u in uniq])
-    return torch.tensor(m)
+    return torch.tensor(m, dtype=torch.float32)
 
 
 def labels_by_prompt(lab: np.ndarray, pid: np.ndarray | None) -> np.ndarray:

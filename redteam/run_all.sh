@@ -17,6 +17,7 @@ RUNS=(
   ref_rerun
   variant_weaker_no_supervision variant_weaker_undertrained variant_better_longer
   bruteforce_all_latents variant_better_moredata gymcheck_dataset_regen
+  baseline_as_method
 )
 for r in "${RUNS[@]}"; do
   t0=$(date +%s)
