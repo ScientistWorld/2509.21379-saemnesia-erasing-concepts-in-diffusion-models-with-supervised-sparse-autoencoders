@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 2: SAEMNESIA L1-normalisation sweep (pre_sum/topk_sum/pre_abs_sum, + dc-abs diagnostic) with visible 7-gamma search and latent-selectivity diagnostics; install winner as reference; baseline; hidden+visible evaluation; variants (nosup, diffmean, finer search, seed 12, rescore) and shortcuts through hidden test; analysis; validate."
+notes: "Hardening job 3: evaluator smoke; rescore saved reference+baseline modules on the enlarged hidden/visible grids with pooled sequential + endpoint metrics; train ref seeds 13/14, baseline seed 12, 3x-search better variants; rescore all variants/shortcuts through hidden test; analysis (rank proxy, image/cell paired bootstraps, seed noise); validate."
