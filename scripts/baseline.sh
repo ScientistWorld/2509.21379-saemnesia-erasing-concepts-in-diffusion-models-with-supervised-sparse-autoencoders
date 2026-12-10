@@ -1,37 +1,20 @@
 #!/bin/bash
-# Run a baseline method from the paper.
+# Run the paper's baseline (SAeUron-style unsupervised SAE steering) and write
+# outputs/unsupervised_sae/steerer.pt.
 #
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+# Uses the same unsupervised pretrained SAE as the method (phase 1), selects the
+# top-k scoring latents at every denoising step and searches k x multiplier
+# (3 x 7 = 21 evaluations per concept) on visible validation images.
 #
-# Usage:
-#   bash scripts/baseline.sh <name>
+# Usage: bash scripts/baseline.sh [out_dir] [seed]
 
 set -euo pipefail
 
 cd /home/user
 
-NAME="${1:-unsupervised_sae}"
-DATASET="${2:-data/saemnesia_synthetic.npz}"
-OUT_DIR="${3:-outputs/${NAME}}"
+OUT_DIR="${1:-outputs/unsupervised_sae}"
+SEED="${2:-11}"
 
-if [ ! -f "$DATASET" ]; then
-  python data/synthetic_activations.py --out "$DATASET"
-fi
-
-case "$NAME" in
-  unsupervised_sae)
-    python baseline/unsupervised_sae.py --dataset "$DATASET" --out-dir "$OUT_DIR"
-    bash scripts/evaluate.sh "$NAME" "$OUT_DIR/artifacts.npz" "$DATASET"
-    ;;
-  *)
-    echo "Unknown baseline: $NAME" >&2
-    exit 2
-    ;;
-esac
+bash scripts/collect_activations.sh
+python method/train.py pretrain --seed "$SEED" --out "checkpoints/sae_pretrained_seed${SEED}.pt"
+python method/export_steerer.py --mode saeuron --sae "checkpoints/sae_pretrained_seed${SEED}.pt" --out-dir "$OUT_DIR"

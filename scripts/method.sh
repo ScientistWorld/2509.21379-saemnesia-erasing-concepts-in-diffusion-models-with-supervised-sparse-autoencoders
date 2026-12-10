@@ -1,21 +1,22 @@
 #!/bin/bash
-# Run the paper's proposed method.
+# Run the paper's method (SAEMNESIA) end to end and write outputs/saemnesia/steerer.pt.
 #
-# This script trains/runs the paper's method using code in method/.
+#   1. labeled activations from the generator (skipped if present)
+#   2. unsupervised TopK SAE pretraining
+#   3. supervised SAEMNESIA fine-tuning (concept assignment + decorrelation + L1)
+#   4. per-concept multiplier search (7 values) on visible validation images
 #
-# Usage:
-#   bash scripts/method.sh
+# Usage: bash scripts/method.sh [out_dir] [seed]
 
 set -euo pipefail
 
 cd /home/user
 
-DATASET="${1:-data/saemnesia_synthetic.npz}"
-OUT_DIR="${2:-outputs/saemnesia_synthetic}"
+OUT_DIR="${1:-outputs/saemnesia}"
+SEED="${2:-11}"
 
-if [ ! -f "$DATASET" ]; then
-  python data/synthetic_activations.py --out "$DATASET"
-fi
-
-python method/train.py --dataset "$DATASET" --out-dir "$OUT_DIR"
-bash scripts/evaluate.sh saemnesia_synthetic "$OUT_DIR/artifacts.npz" "$DATASET"
+bash scripts/collect_activations.sh
+python method/train.py pretrain --seed "$SEED" --out "checkpoints/sae_pretrained_seed${SEED}.pt"
+python method/train.py finetune --seed "$SEED" --init "checkpoints/sae_pretrained_seed${SEED}.pt" \
+  --out "checkpoints/saemnesia_seed${SEED}.pt"
+python method/export_steerer.py --mode saemnesia --sae "checkpoints/saemnesia_seed${SEED}.pt" --out-dir "$OUT_DIR"

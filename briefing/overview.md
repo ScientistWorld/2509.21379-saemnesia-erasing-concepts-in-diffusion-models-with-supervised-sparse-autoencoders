@@ -1,12 +1,31 @@
 # Overview
 
-SAEMNESIA addresses concept erasure in diffusion models by training supervised
-sparse autoencoders whose latents align one-to-one with labeled concepts. This
-centralization lets the method remove a concept by steering a single latent
-rather than searching over many latent combinations.
+SAEMNESIA erases concepts from a text-to-image diffusion model at inference
+time.
 
-This reproduction implements the paper's TopK SAE, supervised
-concept-assignment/decorrelation losses, score-based concept mapping, and
-single-latent steering on a scaled real-diffusion activation benchmark. The
-environment compares the supervised method against an unsupervised SAE baseline
-and scores both unlearning effectiveness and retention/search constraints.
+- It trains a sparse autoencoder on activations of one U-Net block.
+- Supervised losses then tie each object and style concept to a single
+  dedicated latent.
+- Erasing a concept means steering that one latent instead of searching over
+  many distributed latents.
+
+The paper's claim: compared with an unsupervised SAE baseline (SAeUron), this
+gives better unlearning and retention, much lower hyperparameter-search cost,
+and a large gain in sequential multi-concept erasure.
+
+This gym runs the full pipeline on Stable Diffusion v1.5.
+- Concepts: 12 objects and 4 styles.
+- Each method submits a TorchScript steering module.
+- The evaluator plugs that module into the generator, renders hidden prompt
+  grids, and judges the images with CLIP.
+
+Scores cover:
+- unlearning;
+- retention of the other objects and of the styles;
+- image fidelity to the unmodified model;
+- how low-dimensional the edit is;
+
+in both single-object and sequential (9-object) erasure.
+
+See `problem.md` for the problem statement, `evaluation.md` for the submission
+contract and metrics, and `method.md` for the reference implementation.

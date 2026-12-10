@@ -1,39 +1,35 @@
 # Experiment Overview
 
-## tiny_diffusion_image_unlearning
+Both experiments score one submitted inference-time steering module plugged
+into Stable Diffusion v1.5. The evaluator generates every image itself and
+judges it with a fixed zero-shot CLIP classifier. The hidden test uses prompt
+wordings and seeds that methods never see.
 
-Tests the concept-erasure task on generated images from a local tiny diffusion
-model. The experiment asks whether target-object prompts stop being recognized
-as the target object while unrelated object prompts and style/domain labels
-remain recognizable.
+## object_unlearning
 
-## diffusion_activation_unlearning
+Can one requested object be removed from generated images while everything
+else the model can draw stays intact?
 
-Tests the central concept-erasure task on cross-attention activations extracted
-from a local diffusion model. The experiment asks whether a system can remove a
-specified object concept while preserving unrelated objects and the style signal.
-It also records whether the intervention is localized and whether the search
-effort remains small.
+- Each of 12 objects is erased in turn.
+- Images of the erased object should stop showing it (unlearning accuracy).
+- Images of the other 11 objects should still show their object (in-domain
+  retention).
+- All images should keep their artistic style (cross-domain retention).
 
-## diffusion_activation_sequential_unlearning
+Two constraints guard against trivial gains:
+- **Fidelity:** images of untouched objects should stay close to what the
+  unmodified model draws.
+- **Locality:** the change made to the model's activations should be
+  concentrated in a low-dimensional, interpretable direction rather than spread
+  across the representation.
 
-Tests cumulative concept erasure on real diffusion activations. After each
-step, one more object is considered removed. The experiment measures whether the
-removed set stays erased while the remaining object identities and style signal
-are still preserved.
+## sequential_object_unlearning
 
-## synthetic_object_unlearning
+Does erasure keep working as more and more objects are removed at once?
 
-Tests the central concept-erasure task on a compact activation benchmark with
-object and style labels. The experiment asks whether a system can remove a
-specified object concept while retaining unrelated objects and the cross-domain
-style signal. It also records whether the intervention is localized and whether
-the search effort remains small.
-
-## synthetic_sequential_unlearning
-
-Tests cumulative concept erasure on the same compact activation benchmark.
-After each step, one more object is considered removed. The experiment measures
-whether the removed set stays erased while the remaining object identities and
-style signal are still preserved. It also keeps the same locality and search
-effort constraints as the single-object target.
+- Nine objects are erased cumulatively, one more per step.
+- At every step, everything erased so far should stay erased while the
+  remaining objects and all styles are still drawn faithfully.
+- Scores are averaged over the nine steps.
+- The endpoint, with all nine erased, is also reported because the paper
+  reports it.

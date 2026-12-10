@@ -1,33 +1,19 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
+# Reproduce the reference end to end (GPU, ~1.5 h on one H100).
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# Assumes scripts/download.sh has been run on a node with internet.
+# Produces outputs/saemnesia and outputs/unsupervised_sae, then scores them on
+# the visible grid (scores_train.json, scores.json) and the hidden grid
+# (scores_test.json).
 
 set -euo pipefail
 
 cd /home/user
 
-rm -f scoring/scores.json
-python data/synthetic_activations.py --out data/saemnesia_synthetic.npz
-bash scripts/baseline.sh unsupervised_sae data/saemnesia_synthetic.npz outputs/unsupervised_sae
-bash scripts/method.sh data/saemnesia_synthetic.npz outputs/saemnesia_synthetic
-bash scripts/diffusion_data.sh
-bash scripts/baseline_diffusion.sh data/downloads/saemnesia_diffusion_activations.npz outputs/unsupervised_sae_diffusion
-bash scripts/method_diffusion.sh data/downloads/saemnesia_diffusion_activations.npz outputs/saemnesia_diffusion
-bash scripts/image_diffusion.sh \
-  outputs/unsupervised_sae_diffusion/model.pt \
-  outputs/saemnesia_diffusion/model.pt \
-  outputs/unsupervised_sae_diffusion_images \
-  outputs/saemnesia_diffusion_images
-python validate.py --compare
+bash scripts/collect_activations.sh
+bash scripts/method.sh outputs/saemnesia 11
+bash scripts/baseline.sh outputs/unsupervised_sae 11
+bash scripts/evaluate_train.sh
+cp scoring/scores_train.json scoring/scores.json
+bash scripts/evaluate_test.sh
+python validate.py

@@ -2,28 +2,39 @@
 
 ## Research Problem
 
-This benchmark studies selective concept unlearning in generative-model
-representations. The goal is to suppress a requested concept without degrading
-unrelated concepts or domain/style information.
+The task is to erase concepts from a pretrained text-to-image diffusion model
+at inference time by editing its internal activations. A requested object
+should disappear while every other object, every style, and the general image
+should stay as they were. Erasure must also compose: several objects removed at
+once.
 
 ## Core Contribution Scope
 
-Work should remain in the approach family of interpretable activation-space
-concept localization and steering. The central question is how to produce
-localized, controllable concept representations that can be edited with minimal
-collateral damage.
+Work stays within interpretable, activation-space concept localization and
+steering. The central question is how to find a representation in which a
+concept occupies a small, identifiable part of the activations, so that an edit
+removes the concept and leaves other concepts alone.
 
 ## In Bounds
 
-Scientists may change the sparse representation model, assignment strategy,
-regularization, steering rule, training schedule, or concept-localization
-procedure, as long as the method still operates through interpretable
-activation-space control and produces evaluated image or activation artifacts.
+- Changes to how concepts are localized, for example:
+  - sparse dictionary architecture and training;
+  - supervision;
+  - concept-to-unit assignment;
+  - decorrelation.
+- Changes to how the edit is applied, for example:
+  - gating;
+  - scaling;
+  - per-step behaviour;
+  - composition of several erasures.
+- Changes to how hyperparameters are chosen on visible data.
 
 ## Out of Bounds
 
-Replacing the problem with a generic supervised classifier is out of scope. So is
-changing the dataset distribution, using a separate oracle that directly edits
-labels, or bypassing activation-space concept localization entirely. The
-evaluation should test concept unlearning through interpretable representation
-control, not a different paradigm.
+- Fine-tuning or replacing the generator's weights.
+- Editing prompts or text embeddings outside the hooked block.
+- Classifier-guided or judge-aware generation.
+- Interventions that do not use the hooked activations: for example, collapsing
+  the block output to a fixed image, or encoding the erase mask into a trigger
+  that the judge reacts to.
+- Changing the evaluator, the concept lists or the generator settings.

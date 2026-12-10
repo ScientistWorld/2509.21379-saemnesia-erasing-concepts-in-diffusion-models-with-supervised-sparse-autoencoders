@@ -1,26 +1,50 @@
-# Method
+# Method (reference implementation)
 
-SAEMNESIA trains a supervised TopK sparse autoencoder over diffusion
-cross-attention activations. The reproduced method keeps the paper's computation
-but scales the activation source to a public tiny Stable Diffusion pipeline. A
-synthetic activation generator remains available as a lightweight regression
-test, while the scored target uses real U-Net cross-attention activations.
+The reference implements SAEMNESIA (arXiv 2509.21379) on Stable Diffusion v1.5.
+It intervenes at the paper's block, `up_blocks.1.attentions.1`.
 
-The implementation has two training phases. First, a TopK sparse autoencoder is
-trained with reconstruction loss and an auxiliary dead-latent loss. Second, the
-model is fine-tuned with the SAEMNESIA objective: the unsupervised SAE loss plus
-supervised concept-assignment loss, object/style decorrelation, and L1 sparsity.
+1. **Activations** (`data/collect_activations.py`).
+   - Training set: 480 images (12 objects x 4 styles x 10 prompts/seeds).
+   - Validation set: 144 images (3 per pair).
+   - At each of the 20 DDIM steps, 32 random spatial positions are kept from the
+     text-conditioned branch.
+   - Every vector is labeled with its object, style, step and image.
+   - Vectors are standardized one by one (zero mean, unit variance) before
+     entering the SAE, as in SAeUron.
+2. **Unsupervised TopK SAE** (`method/train.py pretrain`).
+   - Sizes: d = 1280, 5120 latents, k = 32.
+   - Loss: MSE + (1/32) x AuxK over the 256 dead latents.
+   - Adam, lr 4e-4, batch 4096, 100 epochs.
+   - Unit-norm decoder columns, encoder initialised as the decoder's transpose.
+3. **Supervised fine-tuning** (`method/train.py finetune`, 50 epochs). Loss:
+   L = L_unsup + β (L_CA + γ L_DC) + λ L_L1, with β = 3, γ = 0.1, λ = 0.01.
+   - L_CA = −log σ(pre-activation of the latent assigned to each sample's object
+     and style).
+   - L_DC = signed Pearson correlation between object and style latent
+     activations.
+   - L_L1 = L1 on the latent codes.
+   - Latents are assigned to concepts with the paper's score function (Eq. 4),
+     one distinct latent per object and per style, chosen greedily by score.
+4. **Steering** (`method/steering.py`, Eq. 10).
+   - To erase object c, the evaluator's erase mask selects c's single latent.
+   - Wherever that latent's TopK activation z is above its mean over the whole
+     dataset, it becomes γ_c · μ(c) · z, where μ(c) is the latent's mean on
+     concept c.
+   - The change is decoded and added back, on both CFG halves, at every step:
+     out = x + std(x) · W_dec (z' − z). The SAE's reconstruction error is kept.
+   - Several erased objects compose by steering each of their latents.
+5. **Multiplier search** (`method/export_steerer.py --mode saemnesia`).
+   - Candidates: γ_c ∈ {−0.5, −1, −2, −5, −10, −20, −30}, i.e. 7 evaluations per
+     concept.
+   - Each is scored on 12 visible search images per concept with
+     (UA + IRA + CRA) / 3.
+   - The chosen γ_c are frozen into `outputs/saemnesia/steerer.pt`.
 
-Concept-latent assignments are computed with the paper's score function: average
-latent activation on samples containing a concept, normalized across latents,
-minus the corresponding normalized average on samples not containing that
-concept. Each object and style is assigned a distinct high-scoring latent.
+**Baseline (SAeUron-style).** `scripts/baseline.sh` uses the same pretrained
+unsupervised SAE without supervision.
+- At every step it keeps the k latents that score highest for the concept, with
+  k ∈ {1, 4, 16}.
+- It applies the same gating and scaling.
+- It searches k x γ (21 evaluations per concept), with the same selection rule.
 
-At inference, the method erases an object by steering only that object's assigned
-post-TopK latent. If the latent activation is above its validation-set global
-mean, it is multiplied by a negative concept multiplier scaled by the target
-concept mean, then decoded back to the activation space.
-
-The baseline is an unsupervised TopK SAE that selects multiple top-scoring
-latents per concept post hoc, matching the paper's contrast with SAeUron-style
-distributed concept representations.
+Output: `outputs/unsupervised_sae/steerer.pt`.
