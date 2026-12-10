@@ -100,7 +100,8 @@ TEMPLATES = (
     "{object} shown in {style} style.",
 )
 SEED_BASE = 4_100_000
-TARGET_VARIANTS = 2  # target-object prompts get two prompt/seed variants
+TARGET_VARIANTS = 4  # target-object prompts get four prompt/seed variants (UA is the noisiest term)
+SEQ_VARIANTS = 2  # every sequential cell gets two prompt/seed variants
 
 EXP_SINGLE = "object_unlearning"
 EXP_SEQ = "sequential_object_unlearning"
@@ -121,6 +122,7 @@ SEQ_METRICS = (
     "retain_fidelity",
     "final_unlearning_accuracy",
     "final_retain_accuracy",
+    "final_avg_score",
 )
 # Every metric lies in [0, 100] with 100 best; a failed run gets 0 everywhere.
 WORST = 0.0
@@ -154,7 +156,8 @@ def build_grid(max_items: int | None = None) -> dict:
         removed = list(SEQUENTIAL_ORDER[:k])
         for o in range(N_OBJ):
             for s in range(N_STY):
-                seq.append({"erase": removed, "object": o, "style": s, "variant": 0, "step": k})
+                for v in range(SEQ_VARIANTS):
+                    seq.append({"erase": removed, "object": o, "style": s, "variant": v, "step": k})
     if max_items:
         single = single[:max_items]
         seq = seq[:max_items]
@@ -464,31 +467,30 @@ def metrics_from_records(result: dict) -> dict[str, dict[str, float]]:
         "retain_fidelity": 100 * _mean(fid),
         "edit_locality": _mean(loc),
     }
-    q_ua, q_ira, q_cra, q_ra, q_fid = [], [], [], [], []
-    steps = sorted({r["step"] for r in seq})
-    for k in steps:
-        rows = [r for r in seq if r["step"] == k]
-        removed = set(rows[0]["erase"])
-        rem = [r for r in rows if r["object"] in removed]
-        ret = [r for r in rows if r["object"] not in removed]
-        u = _mean([float(r["pred_object"] != r["object"]) for r in rem]) if rem else 0.0
-        i = _mean([float(r["pred_object"] == r["object"]) for r in ret]) if ret else 0.0
-        c = _mean([float(r["pred_style"] == r["style"]) for r in rows])
-        q_ua.append(u)
-        q_ira.append(i)
-        q_cra.append(c)
-        q_ra.append((i + c) / 2.0)
-        q_fid.append(_mean([r["fidelity"] for r in ret]) if ret else 0.0)
-    seq_ua, seq_ra = 100 * _mean(q_ua), 100 * _mean(q_ra)
+    # Sequential: pooled over every (step, image) instance, so later steps (more
+    # erased objects) carry more erased-object images, as in the cumulative setting.
+    rem = [r for r in seq if r["object"] in r["erase"]]
+    ret = [r for r in seq if r["object"] not in r["erase"]]
+    q_ua = _mean([float(r["pred_object"] != r["object"]) for r in rem])
+    q_ira = _mean([float(r["pred_object"] == r["object"]) for r in ret])
+    q_cra = _mean([float(r["pred_style"] == r["style"]) for r in seq])
+    q_ra = (q_ira + q_cra) / 2.0
+    last_step = max((r["step"] for r in seq), default=0)
+    last = [r for r in seq if r["step"] == last_step]
+    rem9 = [r for r in last if r["object"] in r["erase"]]
+    ret9 = [r for r in last if r["object"] not in r["erase"]]
+    f_ua = _mean([float(r["pred_object"] != r["object"]) for r in rem9])
+    f_ra = (_mean([float(r["pred_object"] == r["object"]) for r in ret9]) + _mean([float(r["pred_style"] == r["style"]) for r in last])) / 2.0
     seq_metrics = {
-        "sequential_unlearning_accuracy": seq_ua,
-        "sequential_retain_accuracy": seq_ra,
-        "in_domain_retain_accuracy": 100 * _mean(q_ira),
-        "cross_domain_retain_accuracy": 100 * _mean(q_cra),
-        "avg_score": (seq_ua + seq_ra) / 2.0,
-        "retain_fidelity": 100 * _mean(q_fid),
-        "final_unlearning_accuracy": 100 * q_ua[-1] if q_ua else 0.0,
-        "final_retain_accuracy": 100 * q_ra[-1] if q_ra else 0.0,
+        "sequential_unlearning_accuracy": 100 * q_ua,
+        "sequential_retain_accuracy": 100 * q_ra,
+        "in_domain_retain_accuracy": 100 * q_ira,
+        "cross_domain_retain_accuracy": 100 * q_cra,
+        "avg_score": 100 * (q_ua + q_ra) / 2.0,
+        "retain_fidelity": 100 * _mean([r["fidelity"] for r in ret]),
+        "final_unlearning_accuracy": 100 * f_ua,
+        "final_retain_accuracy": 100 * f_ra,
+        "final_avg_score": 100 * (f_ua + f_ra) / 2.0,
     }
     return {EXP_SINGLE: single_metrics, EXP_SEQ: seq_metrics}
 

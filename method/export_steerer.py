@@ -130,10 +130,10 @@ class Plan:
         return SAESteerer(m.W_enc, m.b_enc, m.W_dec, m.b_pre, m.k, idx, valid, factor, threshold)
 
 
-def run_search(plan: Plan, rt, candidates: list[dict], concepts: list[int], batch_size: int, log) -> dict:
+def run_search(plan: Plan, rt, candidates: list[dict], concepts: list[int], batch_size: int, log, search_repeats: int = 1) -> dict:
     rows, owner = [], []
     for c in concepts:
-        for r in search_set(c):
+        for r in search_set(c, search_repeats):
             rows.append(r)
             owner.append(c)
     results: dict[int, list] = {c: [] for c in concepts}
@@ -173,6 +173,7 @@ def main() -> None:
     parser.add_argument("--gammas", type=float, nargs="+", default=list(GAMMAS))
     parser.add_argument("--ks", type=int, nargs="+", default=list(SAEURON_KS))
     parser.add_argument("--search-concepts", type=int, default=N_OBJ, help="search only the first N concepts (smoke tests)")
+    parser.add_argument("--search-repeats", type=int, default=1, help="visible search images per concept = 12 x this")
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
@@ -190,7 +191,7 @@ def main() -> None:
     rt = Runtime()
     concepts = list(range(min(args.search_concepts, N_OBJ)))
     log: list = []
-    results = run_search(plan, rt, candidates, concepts, args.batch_size, log)
+    results = run_search(plan, rt, candidates, concepts, args.batch_size, log, args.search_repeats)
     choice = []
     for c in range(N_OBJ):
         if c in results:
@@ -206,6 +207,7 @@ def main() -> None:
         "sae": str(args.sae) if args.sae else None,
         "choice": choice,
         "search_evaluations_per_concept": len(candidates),
+        "search_images_per_concept": 12 * args.search_repeats,
         "latents_per_concept": (
             [ch.get("k", 1) for ch in choice] if args.mode == "saeuron" else [1] * N_OBJ
         ),

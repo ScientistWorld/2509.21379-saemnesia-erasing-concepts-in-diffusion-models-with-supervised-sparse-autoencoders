@@ -1,0 +1,47 @@
+data/downloads/sd15_activations/info.json exists; skipping collection (use --force to redo)
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+/home/user/method/train.py:80: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  totals["mse"] += float(mse)
+{"mse": 0.6228503568967183, "aux": 0.0, "ca": 0.0, "dc": 0.0, "l1": 0.0, "epoch": 0, "dead": 0, "sec": 0.6}
+{"mse": 0.3142360047499339, "aux": 0.0, "ca": 0.0, "dc": 0.0, "l1": 0.0, "epoch": 10, "dead": 0, "sec": 4.3}
+{"mse": 0.291740274031957, "aux": 0.0, "ca": 0.0, "dc": 0.0, "l1": 0.0, "epoch": 20, "dead": 0, "sec": 8.0}
+{"mse": 0.28312151789665224, "aux": 0.0, "ca": 0.0, "dc": 0.0, "l1": 0.0, "epoch": 30, "dead": 0, "sec": 11.6}
+{"mse": 0.2784779365857442, "aux": 0.0, "ca": 0.0, "dc": 0.0, "l1": 0.0, "epoch": 40, "dead": 0, "sec": 15.2}
+{"mse": 0.2755628931522369, "aux": 0.0, "ca": 0.0, "dc": 0.0, "l1": 0.0, "epoch": 50, "dead": 0, "sec": 18.9}
+{"mse": 0.2735481031735738, "aux": 0.0, "ca": 0.0, "dc": 0.0, "l1": 0.0, "epoch": 60, "dead": 0, "sec": 22.6}
+{"mse": 0.2720643941561381, "aux": 0.0, "ca": 0.0, "dc": 0.0, "l1": 0.0, "epoch": 70, "dead": 0, "sec": 26.2}
+{"mse": 0.2709228034814199, "aux": 0.0, "ca": 0.0, "dc": 0.0, "l1": 0.0, "epoch": 80, "dead": 0, "sec": 29.9}
+{"mse": 0.2700202616055806, "aux": 0.0, "ca": 0.0, "dc": 0.0, "l1": 0.0, "epoch": 90, "dead": 0, "sec": 33.5}
+{"mse": 0.26934571901957194, "aux": 0.0, "ca": 0.0, "dc": 0.0, "l1": 0.0, "epoch": 99, "dead": 0, "sec": 36.8}
+{"stage": "pretrain", "val_fvu": 0.3809618033973568}
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+{"object_map": [1065, 1762, 4110, 2867, 405, 4634, 1638, 4388, 2599, 379, 535, 3128], "style_map": [3717, 1443, 3693, 3024], "gap_before": 0.0021662040269060483}
+/home/user/method/train.py:73: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  totals["ca"] += float(ca)
+{"mse": 0.28344236334164935, "aux": 0.0, "ca": 0.40392734403411545, "dc": 0.018993845271567503, "l1": 0.04699292669693629, "epoch": 0, "dead": 0, "sec": 0.8}
+{"mse": 0.30538593769073485, "aux": 0.0, "ca": 0.0040673092721651, "dc": -0.8376056202252706, "l1": 0.06061656142274539, "epoch": 10, "dead": 0, "sec": 6.9}
+{"mse": 0.30537310242652893, "aux": 0.0, "ca": 0.0016700910000751416, "dc": -0.9174844519297282, "l1": 0.06324292331933976, "epoch": 20, "dead": 0, "sec": 13.0}
+{"mse": 0.3046477357546488, "aux": 0.0, "ca": 0.0009709748315314451, "dc": -0.9464197262128194, "l1": 0.06618343234062195, "epoch": 30, "dead": 0, "sec": 19.1}
+{"mse": 0.3037182366847992, "aux": 0.0, "ca": 0.0006472325526798764, "dc": -0.9613421336809794, "l1": 0.06932850996653239, "epoch": 40, "dead": 0, "sec": 25.2}
+{"mse": 0.30271565794944766, "aux": 0.0, "ca": 0.00047923794171462455, "dc": -0.9694834272066752, "l1": 0.072328788737456, "epoch": 49, "dead": 0, "sec": 30.7}
+{"stage": "finetune", "val_fvu": 0.42672005282059033, "object_map": [1065, 1762, 4110, 2867, 405, 4634, 1638, 4388, 2599, 379, 535, 3128], "style_map": [3717, 1443, 3693, 3024], "centralization_gap_before": 0.0021662040269060483, "centralization_gap_after": 0.004899304190968644}
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 9895.56it/s]
+Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 12.27it/s]Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00, 11.68it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.39it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 8708.34it/s]
+{"candidate": {"gamma": -0.5}, "mean_score": 0.5543981481481483, "sec": 34}
+{"candidate": {"gamma": -1.0}, "mean_score": 0.4664351851851852, "sec": 67}
+{"candidate": {"gamma": -2.0}, "mean_score": 0.4085648148148147, "sec": 100}
+{"candidate": {"gamma": -5.0}, "mean_score": 0.3935185185185186, "sec": 133}
+{"candidate": {"gamma": -10.0}, "mean_score": 0.417824074074074, "sec": 166}
+{"candidate": {"gamma": -20.0}, "mean_score": 0.4340277777777777, "sec": 199}
+{"candidate": {"gamma": -30.0}, "mean_score": 0.45833333333333326, "sec": 232}
+{"out": "outputs/saemnesia/steerer.pt", "choice": [{"gamma": -0.5}, {"gamma": -0.5}, {"gamma": -0.5}, {"gamma": -0.5}, {"gamma": -30.0}, {"gamma": -0.5}, {"gamma": -1.0}, {"gamma": -1.0}, {"gamma": -0.5}, {"gamma": -0.5}, {"gamma": -0.5}, {"gamma": -1.0}]}

@@ -1,0 +1,32 @@
+data/downloads/sd15_activations/info.json exists; skipping collection (use --force to redo)
+checkpoints/sae_pretrained_seed11.pt exists; skipping
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00, 20.01it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 10363.23it/s]
+Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 12.84it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.56it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 10264.98it/s]
+{"candidate": {"k": 1, "gamma": -0.5}, "mean_score": 0.6759259259259259, "sec": 34}
+{"candidate": {"k": 1, "gamma": -1.0}, "mean_score": 0.6759259259259259, "sec": 67}
+{"candidate": {"k": 1, "gamma": -2.0}, "mean_score": 0.6932870370370371, "sec": 100}
+{"candidate": {"k": 1, "gamma": -5.0}, "mean_score": 0.7071759259259259, "sec": 133}
+{"candidate": {"k": 1, "gamma": -10.0}, "mean_score": 0.6759259259259259, "sec": 166}
+{"candidate": {"k": 1, "gamma": -20.0}, "mean_score": 0.6851851851851852, "sec": 199}
+{"candidate": {"k": 1, "gamma": -30.0}, "mean_score": 0.7025462962962963, "sec": 219}
+{"candidate": {"k": 4, "gamma": -0.5}, "mean_score": 0.6828703703703703, "sec": 242}
+{"candidate": {"k": 4, "gamma": -1.0}, "mean_score": 0.7002314814814815, "sec": 276}
+{"candidate": {"k": 4, "gamma": -2.0}, "mean_score": 0.7025462962962963, "sec": 309}
+{"candidate": {"k": 4, "gamma": -5.0}, "mean_score": 0.6990740740740741, "sec": 343}
+{"candidate": {"k": 4, "gamma": -10.0}, "mean_score": 0.7164351851851851, "sec": 376}
+{"candidate": {"k": 4, "gamma": -20.0}, "mean_score": 0.773148148148148, "sec": 410}
+{"candidate": {"k": 4, "gamma": -30.0}, "mean_score": 0.7881944444444445, "sec": 444}
+{"candidate": {"k": 16, "gamma": -0.5}, "mean_score": 0.6932870370370371, "sec": 481}
+{"candidate": {"k": 16, "gamma": -1.0}, "mean_score": 0.6932870370370372, "sec": 517}
+{"candidate": {"k": 16, "gamma": -2.0}, "mean_score": 0.7442129629629628, "sec": 554}
+{"candidate": {"k": 16, "gamma": -5.0}, "mean_score": 0.7280092592592592, "sec": 591}
+{"candidate": {"k": 16, "gamma": -10.0}, "mean_score": 0.7430555555555555, "sec": 628}
+{"candidate": {"k": 16, "gamma": -20.0}, "mean_score": 0.8159722222222223, "sec": 665}
+{"candidate": {"k": 16, "gamma": -30.0}, "mean_score": 0.857638888888889, "sec": 701}
+{"out": "outputs/unsupervised_sae/steerer.pt", "choice": [{"k": 16, "gamma": -30.0}, {"k": 16, "gamma": -20.0}, {"k": 16, "gamma": -2.0}, {"k": 16, "gamma": -30.0}, {"k": 4, "gamma": -30.0}, {"k": 16, "gamma": -5.0}, {"k": 16, "gamma": -20.0}, {"k": 16, "gamma": -30.0}, {"k": 16, "gamma": -10.0}, {"k": 16, "gamma": -30.0}, {"k": 16, "gamma": -30.0}, {"k": 4, "gamma": -30.0}]}

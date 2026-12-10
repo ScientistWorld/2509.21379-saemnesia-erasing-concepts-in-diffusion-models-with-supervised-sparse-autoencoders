@@ -31,7 +31,7 @@ class SAEConfig:
     # normalisation; "pre_sum" is the L1 norm of ReLU(v) per sample (summed over
     # latents, averaged over the batch), "topk_sum" the same on post-TopK codes,
     # "pre_abs_sum" uses |v|, "mean" averages over latents too (5120x weaker).
-    l1_mode: str = "pre_sum"
+    l1_mode: str = "topk_sum"  # picked by the visible-search sweep (redteam/hardening/l1_sweep.json)
     dc_mode: str = "signed"  # Eq. 9 as written (signed Pearson); "abs" uses |rho|
     seed: int = 11
 

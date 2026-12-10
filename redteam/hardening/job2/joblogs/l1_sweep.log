@@ -1,0 +1,112 @@
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+{"object_map": [1065, 1762, 4110, 2867, 405, 4634, 1638, 4388, 2599, 379, 535, 3128], "style_map": [3717, 1443, 3693, 3024], "gap_before": 0.0021662040269060483}
+{"mse": 0.4996896807352702, "aux": 0.0, "ca": 0.4122291721900304, "dc": 0.012631082062919935, "l1": 58.364595336914064, "epoch": 0, "dead": 0, "sec": 0.5}
+{"mse": 0.5297871279716492, "aux": 0.0, "ca": 0.02813617286582788, "dc": -0.5361274139086405, "l1": 41.329991302490235, "epoch": 10, "dead": 0, "sec": 4.0}
+{"mse": 0.5206928555170695, "aux": 0.0, "ca": 0.024855106050769488, "dc": -0.6190882500012715, "l1": 39.294431660970055, "epoch": 20, "dead": 0, "sec": 7.5}
+{"mse": 0.5149386843045552, "aux": 0.0, "ca": 0.02337440473337968, "dc": -0.6496495056152344, "l1": 38.46512171427409, "epoch": 30, "dead": 0, "sec": 11.0}
+{"mse": 0.5114414938290914, "aux": 0.5466666666666666, "ca": 0.022483616868654886, "dc": -0.6642571679751078, "l1": 37.99670196533203, "epoch": 40, "dead": 1, "sec": 14.9}
+{"mse": 0.5095433847109476, "aux": 1.0, "ca": 0.021946649303038916, "dc": -0.6726636926333109, "l1": 37.7287380472819, "epoch": 49, "dead": 1, "sec": 18.8}
+{"stage": "finetune", "val_fvu": 0.6612920636246827, "object_map": [1065, 1762, 4110, 2867, 405, 4634, 1638, 4388, 2599, 379, 535, 3128], "style_map": [3717, 1443, 3693, 3024], "centralization_gap_before": 0.0021662040269060483, "centralization_gap_after": 0.12140833306959223}
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  17%|█▋        | 1/6 [00:00<00:02,  1.96it/s]Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00,  4.61it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 3412.07it/s]
+Loading pipeline components...:  67%|██████▋   | 4/6 [00:01<00:00,  4.10it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:01<00:00,  6.70it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:01<00:00,  5.26it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights:   4%|▍         | 25/590 [00:00<00:03, 181.03it/s]Loading weights:   7%|▋         | 44/590 [00:00<00:03, 163.69it/s]Loading weights:  10%|█         | 61/590 [00:00<00:04, 115.63it/s]Loading weights:  13%|█▎        | 78/590 [00:00<00:04, 126.07it/s]Loading weights:  16%|█▌        | 92/590 [00:00<00:04, 114.40it/s]Loading weights:  19%|█▉        | 115/590 [00:00<00:04, 113.40it/s]Loading weights:  22%|██▏       | 132/590 [00:01<00:03, 117.71it/s]Loading weights:  28%|██▊       | 164/590 [00:01<00:02, 159.99it/s]Loading weights:  31%|███       | 182/590 [00:01<00:02, 148.85it/s]Loading weights:  35%|███▍      | 204/590 [00:01<00:02, 140.16it/s]Loading weights:  37%|███▋      | 219/590 [00:01<00:03, 117.07it/s]Loading weights:  40%|████      | 236/590 [00:01<00:02, 127.52it/s]Loading weights:  43%|████▎     | 252/590 [00:01<00:02, 129.05it/s]Loading weights:  45%|████▌     | 266/590 [00:02<00:02, 121.45it/s]Loading weights:  47%|████▋     | 279/590 [00:02<00:02, 119.62it/s]Loading weights:  49%|████▉     | 292/590 [00:02<00:02, 117.90it/s]Loading weights:  52%|█████▏    | 309/590 [00:02<00:02, 130.48it/s]Loading weights:  55%|█████▍    | 323/590 [00:02<00:02, 126.81it/s]Loading weights:  59%|█████▉    | 348/590 [00:02<00:01, 136.03it/s]Loading weights:  61%|██████▏   | 362/590 [00:02<00:01, 122.69it/s]Loading weights:  64%|██████▍   | 377/590 [00:02<00:01, 122.56it/s]Loading weights:  67%|██████▋   | 393/590 [00:03<00:01, 125.25it/s]Loading weights:  69%|██████▉   | 406/590 [00:03<00:01, 124.71it/s]Loading weights:  71%|███████   | 419/590 [00:03<00:01, 115.94it/s]Loading weights:  73%|███████▎  | 431/590 [00:03<00:01, 90.85it/s] Loading weights:  77%|███████▋  | 457/590 [00:03<00:01, 115.67it/s]Loading weights:  81%|████████  | 476/590 [00:03<00:00, 128.62it/s]Loading weights:  83%|████████▎ | 490/590 [00:03<00:00, 117.02it/s]Loading weights:  85%|████████▌ | 503/590 [00:04<00:00, 109.36it/s]Loading weights:  88%|████████▊ | 521/590 [00:04<00:00, 115.63it/s]Loading weights:  92%|█████████▏| 540/590 [00:04<00:00, 128.43it/s]Loading weights:  94%|█████████▍| 554/590 [00:04<00:00, 113.99it/s]Loading weights:  96%|█████████▋| 569/590 [00:04<00:00, 115.80it/s]Loading weights: 100%|██████████| 590/590 [00:04<00:00, 125.35it/s]
+{"candidate": {"gamma": -0.5}, "mean_score": 0.7372685185185185, "sec": 23}
+{"candidate": {"gamma": -1.0}, "mean_score": 0.7858796296296297, "sec": 44}
+{"candidate": {"gamma": -2.0}, "mean_score": 0.820601851851852, "sec": 64}
+{"candidate": {"gamma": -5.0}, "mean_score": 0.9131944444444443, "sec": 85}
+{"candidate": {"gamma": -10.0}, "mean_score": 0.923611111111111, "sec": 106}
+{"candidate": {"gamma": -20.0}, "mean_score": 0.8553240740740741, "sec": 127}
+{"candidate": {"gamma": -30.0}, "mean_score": 0.7881944444444443, "sec": 147}
+{"out": "tmp/hardening/l1_sweep/pre_sum/steerer.pt", "choice": [{"gamma": -10.0}, {"gamma": -5.0}, {"gamma": -10.0}, {"gamma": -5.0}, {"gamma": -10.0}, {"gamma": -1.0}, {"gamma": -5.0}, {"gamma": -1.0}, {"gamma": -5.0}, {"gamma": -5.0}, {"gamma": -10.0}, {"gamma": -5.0}]}
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+{"object_map": [1065, 1762, 4110, 2867, 405, 4634, 1638, 4388, 2599, 379, 535, 3128], "style_map": [3717, 1443, 3693, 3024], "gap_before": 0.0021662040269060483}
+{"mse": 0.5100943195819855, "aux": 0.0, "ca": 0.4121614875396093, "dc": 0.013039940626670916, "l1": 49.634376017252606, "epoch": 0, "dead": 0, "sec": 0.5}
+{"mse": 0.522257908185323, "aux": 0.0, "ca": 0.028204943413535754, "dc": -0.5359048509597778, "l1": 41.3732378133138, "epoch": 10, "dead": 0, "sec": 3.9}
+{"mse": 0.5139542428652445, "aux": 0.0, "ca": 0.024925643304983775, "dc": -0.6188643066088358, "l1": 39.32066721598307, "epoch": 20, "dead": 0, "sec": 7.3}
+{"mse": 0.5100048653284709, "aux": 0.06666666666666667, "ca": 0.023440712814529738, "dc": -0.6493690260251364, "l1": 38.4581255086263, "epoch": 30, "dead": 0, "sec": 10.8}
+{"mse": 0.5080055125554402, "aux": 0.37333333333333335, "ca": 0.022540280769268672, "dc": -0.6639450097084045, "l1": 37.962454376220705, "epoch": 40, "dead": 0, "sec": 14.7}
+{"mse": 0.5070521076520283, "aux": 1.0, "ca": 0.021996060584982238, "dc": -0.6723679232597352, "l1": 37.68668329874674, "epoch": 49, "dead": 2, "sec": 18.6}
+{"stage": "finetune", "val_fvu": 0.6633166057563855, "object_map": [1065, 1762, 4110, 2867, 405, 4634, 1638, 4388, 2599, 379, 535, 3128], "style_map": [3717, 1443, 3693, 3024], "centralization_gap_before": 0.0021662040269060483, "centralization_gap_after": 0.12237267377818481}
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  17%|█▋        | 1/6 [00:00<00:00,  9.03it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 9488.61it/s]
+Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00, 13.30it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.71it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 9708.81it/s]
+{"candidate": {"gamma": -0.5}, "mean_score": 0.7650462962962962, "sec": 21}
+{"candidate": {"gamma": -1.0}, "mean_score": 0.7905092592592592, "sec": 42}
+{"candidate": {"gamma": -2.0}, "mean_score": 0.8171296296296298, "sec": 62}
+{"candidate": {"gamma": -5.0}, "mean_score": 0.9027777777777776, "sec": 83}
+{"candidate": {"gamma": -10.0}, "mean_score": 0.9166666666666666, "sec": 105}
+{"candidate": {"gamma": -20.0}, "mean_score": 0.8622685185185186, "sec": 132}
+{"candidate": {"gamma": -30.0}, "mean_score": 0.8067129629629629, "sec": 160}
+{"out": "tmp/hardening/l1_sweep/topk_sum/steerer.pt", "choice": [{"gamma": -10.0}, {"gamma": -5.0}, {"gamma": -10.0}, {"gamma": -10.0}, {"gamma": -2.0}, {"gamma": -1.0}, {"gamma": -5.0}, {"gamma": -1.0}, {"gamma": -5.0}, {"gamma": -5.0}, {"gamma": -20.0}, {"gamma": -5.0}]}
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+{"object_map": [1065, 1762, 4110, 2867, 405, 4634, 1638, 4388, 2599, 379, 535, 3128], "style_map": [3717, 1443, 3693, 3024], "gap_before": 0.0021662040269060483}
+{"mse": 0.40731073419253033, "aux": 0.0, "ca": 0.42579122056563695, "dc": 0.01939894547065099, "l1": 6588.436796875, "epoch": 0, "dead": 0, "sec": 0.6}
+{"mse": 0.8442004672686259, "aux": 0.9996696368853251, "ca": 0.02452215646704038, "dc": -0.4690738391876221, "l1": 88.32518727620443, "epoch": 10, "dead": 1549, "sec": 6.7}
+{"mse": 0.8581742517153422, "aux": 0.34666624625523884, "ca": 0.024822725554307302, "dc": -0.5481103865305582, "l1": 64.23365702311197, "epoch": 20, "dead": 1, "sec": 12.6}
+{"mse": 0.8605615536371867, "aux": 0.0, "ca": 0.025350339164336523, "dc": -0.5785383677482605, "l1": 57.97093887329102, "epoch": 30, "dead": 0, "sec": 17.5}
+{"mse": 0.8621655925114949, "aux": 0.0, "ca": 0.025443572476506235, "dc": -0.5946519311269124, "l1": 55.45068903605143, "epoch": 40, "dead": 0, "sec": 22.0}
+{"mse": 0.8633490324020385, "aux": 0.0, "ca": 0.02526471806069215, "dc": -0.6024649953842163, "l1": 54.254724782307946, "epoch": 49, "dead": 0, "sec": 26.2}
+{"stage": "finetune", "val_fvu": 0.9275164890813404, "object_map": [1065, 1762, 4110, 2867, 405, 4634, 1638, 4388, 2599, 379, 535, 3128], "style_map": [3717, 1443, 3693, 3024], "centralization_gap_before": 0.0021662040269060483, "centralization_gap_after": 0.09990337192685672}
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 12.14it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 9587.88it/s]
+Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00,  8.50it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 12.69it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 13737.08it/s]
+{"candidate": {"gamma": -0.5}, "mean_score": 0.7118055555555555, "sec": 29}
+{"candidate": {"gamma": -1.0}, "mean_score": 0.7407407407407406, "sec": 56}
+{"candidate": {"gamma": -2.0}, "mean_score": 0.78125, "sec": 83}
+{"candidate": {"gamma": -5.0}, "mean_score": 0.9131944444444443, "sec": 111}
+{"candidate": {"gamma": -10.0}, "mean_score": 0.894675925925926, "sec": 138}
+{"candidate": {"gamma": -20.0}, "mean_score": 0.8159722222222222, "sec": 165}
+{"candidate": {"gamma": -30.0}, "mean_score": 0.7511574074074074, "sec": 193}
+{"out": "tmp/hardening/l1_sweep/pre_abs_sum/steerer.pt", "choice": [{"gamma": -5.0}, {"gamma": -5.0}, {"gamma": -5.0}, {"gamma": -20.0}, {"gamma": -5.0}, {"gamma": -2.0}, {"gamma": -5.0}, {"gamma": -10.0}, {"gamma": -5.0}, {"gamma": -10.0}, {"gamma": -10.0}, {"gamma": -5.0}]}
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+{"object_map": [1065, 1762, 4110, 2867, 405, 4634, 1638, 4388, 2599, 379, 535, 3128], "style_map": [3717, 1443, 3693, 3024], "gap_before": 0.0021662040269060483}
+{"mse": 0.49971965392430623, "aux": 0.0, "ca": 0.4117188702027003, "dc": 0.04956481769680977, "l1": 58.49375376383463, "epoch": 0, "dead": 0, "sec": 0.7}
+{"mse": 0.5294878141085306, "aux": 0.0, "ca": 0.02438607042034467, "dc": 0.01370513454079628, "l1": 36.667745412190754, "epoch": 10, "dead": 0, "sec": 5.4}
+{"mse": 0.5205045477549235, "aux": 0.0, "ca": 0.019014607494076092, "dc": 0.013761203065514564, "l1": 34.31852289835612, "epoch": 20, "dead": 0, "sec": 10.1}
+{"mse": 0.5147233295440674, "aux": 0.0, "ca": 0.016744466920693715, "dc": 0.013443072065711022, "l1": 33.429439544677734, "epoch": 30, "dead": 0, "sec": 14.9}
+{"mse": 0.5111619583765665, "aux": 1.0, "ca": 0.01549168236553669, "dc": 0.013725902376075585, "l1": 32.95420110066732, "epoch": 40, "dead": 1, "sec": 19.6}
+{"mse": 0.5091309809684753, "aux": 0.5466666666666666, "ca": 0.014800468273460866, "dc": 0.014081728619833787, "l1": 32.67141209920248, "epoch": 49, "dead": 1, "sec": 25.2}
+{"stage": "finetune", "val_fvu": 0.6592272494547698, "object_map": [1065, 1762, 4110, 2867, 405, 4634, 1638, 4388, 2599, 379, 535, 3128], "style_map": [3717, 1443, 3693, 3024], "centralization_gap_before": 0.0021662040269060483, "centralization_gap_after": 0.15843317124365147}
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  17%|█▋        | 1/6 [00:00<00:00,  8.80it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 9828.25it/s]
+Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00, 10.73it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.22it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 9822.26it/s]
+{"candidate": {"gamma": -0.5}, "mean_score": 0.7453703703703702, "sec": 28}
+{"candidate": {"gamma": -1.0}, "mean_score": 0.7708333333333334, "sec": 55}
+{"candidate": {"gamma": -2.0}, "mean_score": 0.8101851851851852, "sec": 84}
+{"candidate": {"gamma": -5.0}, "mean_score": 0.9212962962962963, "sec": 111}
+{"candidate": {"gamma": -10.0}, "mean_score": 0.9016203703703703, "sec": 139}
+{"candidate": {"gamma": -20.0}, "mean_score": 0.8506944444444445, "sec": 166}
+{"candidate": {"gamma": -30.0}, "mean_score": 0.8009259259259259, "sec": 194}
+{"out": "tmp/hardening/l1_sweep/pre_sum_dcabs/steerer.pt", "choice": [{"gamma": -5.0}, {"gamma": -5.0}, {"gamma": -10.0}, {"gamma": -5.0}, {"gamma": -10.0}, {"gamma": -0.5}, {"gamma": -2.0}, {"gamma": -10.0}, {"gamma": -5.0}, {"gamma": -5.0}, {"gamma": -10.0}, {"gamma": -5.0}]}
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+{"ckpt": "checkpoints/sae_pretrained_seed11.pt", "config": {"l1_mode": null, "dc_mode": null, "beta": 3.0, "l1_lambda": 0.01}, "val_fvu": 0.3839, "centralization_gap": 0.0021660626049866826, "mean": {"fire_c": 0.146, "fire_not": 0.002, "gate_c": 0.146, "gate_not": 0.002, "mu_c": 0.789, "zmean_not": 0.007}}
+{"ckpt": "checkpoints/diag/ft_mean.pt", "config": {"l1_mode": null, "dc_mode": null, "beta": 3.0, "l1_lambda": 0.01}, "val_fvu": 0.4301, "centralization_gap": 0.004899129675249329, "mean": {"fire_c": 1.0, "fire_not": 0.843, "gate_c": 0.536, "gate_not": 0.437, "mu_c": 13.93, "zmean_not": 11.684}}
+{"ckpt": "checkpoints/diag/ft_pre_sum.pt", "config": {"l1_mode": "pre_sum", "dc_mode": "signed", "beta": 3.0, "l1_lambda": 0.01}, "val_fvu": 0.6665, "centralization_gap": 0.12140568972864586, "mean": {"fire_c": 0.986, "fire_not": 0.248, "gate_c": 0.971, "gate_not": 0.165, "mu_c": 4.532, "zmean_not": 0.348}}
+{"ckpt": "checkpoints/diag/ft_topk_sum.pt", "config": {"l1_mode": "topk_sum", "dc_mode": "signed", "beta": 3.0, "l1_lambda": 0.01}, "val_fvu": 0.6685, "centralization_gap": 0.12237072861673544, "mean": {"fire_c": 0.986, "fire_not": 0.248, "gate_c": 0.971, "gate_not": 0.165, "mu_c": 4.527, "zmean_not": 0.348}}
+{"ckpt": "checkpoints/diag/ft_pre_abs_sum.pt", "config": {"l1_mode": "pre_abs_sum", "dc_mode": "signed", "beta": 3.0, "l1_lambda": 0.01}, "val_fvu": 0.9348, "centralization_gap": 0.09990307023492852, "mean": {"fire_c": 0.999, "fire_not": 0.711, "gate_c": 0.987, "gate_not": 0.336, "mu_c": 3.674, "zmean_not": 0.843}}
+{"ckpt": "checkpoints/diag/ft_pre_sum_dcabs.pt", "config": {"l1_mode": "pre_sum", "dc_mode": "abs", "beta": 3.0, "l1_lambda": 0.01}, "val_fvu": 0.6644, "centralization_gap": 0.15843157848466985, "mean": {"fire_c": 0.986, "fire_not": 0.204, "gate_c": 0.972, "gate_not": 0.132, "mu_c": 4.816, "zmean_not": 0.256}}

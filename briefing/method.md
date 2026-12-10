@@ -22,7 +22,15 @@ It intervenes at the paper's block, `up_blocks.1.attentions.1`.
      and style).
    - L_DC = signed Pearson correlation between object and style latent
      activations.
-   - L_L1 = L1 on the latent codes.
+   - L_L1 = L1 norm of the TopK latent codes, summed over latents and averaged
+     over the batch.
+     - The paper gives λ = 0.01 but not the normalisation.
+     - Three readings (ReLU(v), TopK z, |v|, each summed over latents) were
+       compared using only the visible search score. TopK z scored 0.962 and
+       ReLU(v) 0.961.
+     - A per-latent mean, which is 5120x weaker, leaves the concept latents
+       firing on every image (search score 0.57). See
+       `redteam/hardening/l1_sweep.json` and `diag_sae.json`.
    - Latents are assigned to concepts with the paper's score function (Eq. 4),
      one distinct latent per object and per style, chosen greedily by score.
 4. **Steering** (`method/steering.py`, Eq. 10).

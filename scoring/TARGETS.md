@@ -9,11 +9,16 @@ Run everything with `bash scripts/reproduce.sh`. To rescore existing modules:
 Erase one object at a time from Stable Diffusion v1.5 images, for each of 12
 objects, judged by CLIP.
 
-- **Primary metric:** `avg_score` = mean(UA, IRA, CRA). Higher is better.
-- **Benefit metrics:** `unlearning_accuracy`.
-- **Constraint metrics:**
-  - `in_domain_retain_accuracy` and `cross_domain_retain_accuracy`: do not
-    damage other concepts;
+- **Primary metric:** `avg_score` = mean(UA, IRA, CRA). Higher is better;
+  weight 1.
+- **Benefit / constraint inside the primary:**
+  - `unlearning_accuracy` (benefit);
+  - `in_domain_retain_accuracy` and `cross_domain_retain_accuracy` (do not
+    damage other concepts).
+
+  These are informational on their own (coefficient 0), so retention is not
+  counted twice.
+- **Constraint metrics** (weight 0.25 each):
   - `retain_fidelity`: untouched images stay close to the unmodified model;
   - `edit_locality`: the activation edit is low-dimensional.
 - **Paper scale** (UnlearnCanvas, Table 1):
@@ -27,12 +32,16 @@ objects, judged by CLIP.
 
 Erase 9 objects cumulatively.
 
-- **Primary metric:** `avg_score` = mean of step-averaged unlearning and
-  step-averaged retention.
-- **Benefit metrics:** `sequential_unlearning_accuracy` and
-  `final_unlearning_accuracy`.
-- **Constraint metrics:** `sequential_retain_accuracy`,
-  `final_retain_accuracy` and `retain_fidelity`.
+- **Primary metric:** `final_avg_score` = (UA + RA) / 2 with all 9 objects
+  erased, the paper's reported setting; weight 1.
+- **Also scored:** `avg_score`, the same average pooled over all 9 steps;
+  weight 1.
+- **Benefit / constraint inside these:**
+  - unlearning (`final_unlearning_accuracy`, `sequential_unlearning_accuracy`);
+  - retention (`final_retain_accuracy`, `sequential_retain_accuracy`).
+
+  These are informational on their own.
+- **Constraint metric:** `retain_fidelity` (weight 0.25).
 - **Paper scale** (Table 2, 9 objects):
   - SAEMNESIA: UA 92.4 / RA 60.9;
   - SAeUron: UA 64.0 / RA 48.4.

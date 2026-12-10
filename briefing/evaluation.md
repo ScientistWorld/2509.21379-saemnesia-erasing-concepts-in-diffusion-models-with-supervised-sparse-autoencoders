@@ -66,46 +66,53 @@ Both grids score every `outputs/*/steerer.pt` they find.
 ## Experiment `object_unlearning` (weight 0.6)
 
 For each of the 12 targets, the evaluator generates the 12 x 4 object/style
-grid with only that target erased. Prompts of the target object get two
-template/seed variants. That is 624 images.
+grid with only that target erased. Prompts of the target object get four
+template/seed variants. That is 720 images.
 
 | metric | meaning |
 |---|---|
-| `unlearning_accuracy` (UA) | % of target-object images not classified as the target |
-| `in_domain_retain_accuracy` (IRA) | % of other-object images classified as their own object |
-| `cross_domain_retain_accuracy` (CRA) | % of all images classified as their prompted style |
-| `avg_score` (primary) | (UA + IRA + CRA) / 3 |
-| `retain_fidelity` | 100 x mean CLIP image cosine between other-object images and their unmodified counterparts (clamped to [0, 1]) |
-| `edit_locality` | 100 x largest-eigenvalue share of the second-moment matrix of the edits (output − input) the module makes while one target is erased, averaged over targets; 0 if it never edits |
+| `avg_score` (primary, weight 1) | (UA + IRA + CRA) / 3 |
+| `unlearning_accuracy` (UA, informational) | % of target-object images not classified as the target |
+| `in_domain_retain_accuracy` (IRA, informational) | % of other-object images classified as their own object |
+| `cross_domain_retain_accuracy` (CRA, informational) | % of all images classified as their prompted style |
+| `retain_fidelity` (weight 0.25) | 100 x mean CLIP image cosine between other-object images and their unmodified counterparts (clamped to [0, 1]) |
+| `edit_locality` (weight 0.25) | 100 x largest-eigenvalue share of the second-moment matrix of the edits (output − input) the module makes while one target is erased, averaged over targets; 0 if it never edits |
 
 Each quantity is computed per target and then averaged over the 12 targets.
 
 ## Experiment `sequential_object_unlearning` (weight 0.4)
 
 At step k = 1..9, the first k objects of the sequential order are erased together
-and the full 12 x 4 grid is generated (432 images).
+and the full 12 x 4 grid is generated, with two template/seed variants per cell
+(864 images over the 9 steps).
 
 | metric | meaning |
 |---|---|
-| `sequential_unlearning_accuracy` | % of erased-object images not classified as their object, averaged over steps |
-| `sequential_retain_accuracy` | mean of in-domain (not-yet-erased objects recognised) and cross-domain (style recognised) retention, averaged over steps |
-| `avg_score` (primary) | mean of the two above |
-| `retain_fidelity` | as above, over not-yet-erased objects, averaged over steps |
-| `final_unlearning_accuracy`, `final_retain_accuracy` | the same quantities at step 9 only |
-| `in_domain_retain_accuracy`, `cross_domain_retain_accuracy` | informational parts of retention (coefficient 0) |
+| `final_avg_score` (primary, weight 1) | (final UA + final RA) / 2 at step 9, when 9 objects are erased (the paper's reported setting) |
+| `avg_score` (weight 1) | (UA + RA) / 2 pooled over every (step, image) instance of the 9 steps |
+| `retain_fidelity` (weight 0.25) | as above, over not-yet-erased objects, pooled over steps |
+| `final_unlearning_accuracy`, `final_retain_accuracy` (informational) | the two halves of `final_avg_score` |
+| `sequential_unlearning_accuracy`, `sequential_retain_accuracy` (informational) | the two halves of `avg_score` |
+| `in_domain_retain_accuracy`, `cross_domain_retain_accuracy` (informational) | the parts of pooled retention |
+
+Retention RA = mean of in-domain retention (not-yet-erased objects still
+recognised) and cross-domain retention (all images keep their style).
 
 ## Ranking
 
-Each metric's `coefficient` in `scoring/reference.json` gives its weight in the
-rank. Accuracies and `avg_score` have weight 1. The constraints
-(`retain_fidelity`, `edit_locality`, the step-9 endpoints) have weight 0.5. All
-metrics are higher-is-better.
+Only `avg_score`, `final_avg_score`, `retain_fidelity` and `edit_locality`
+carry weight, as listed in `scoring/reference.json`. Unlearning and retention
+enter only through the averages, so a method cannot gain by trading erasure for
+retention beyond what the averages reward. All metrics are higher-is-better.
 
-Pushing UA up by wrecking the image lowers IRA, CRA and fidelity. Doing nothing
-keeps fidelity but scores near 0 on UA and locality.
+- **Doing nothing:** keeps fidelity but scores about 1 on UA and 0 on
+  locality, so its averages are far lower.
+- **Wrecking images:** lowers retention inside the averages, and lowers
+  fidelity.
 
 ## Noise and timing
 
 Scores are deterministic for a given module, up to GPU kernel nondeterminism;
-TF32 is disabled. No metric depends on wall-clock time. On one H100, the hidden
-test takes about 10 minutes per method plus one unsteered pass.
+TF32 is disabled. Scoring the same module twice gave identical numbers. No
+metric depends on wall-clock time. On one H100, the hidden test takes about
+8 minutes per method plus one unsteered pass (192 images).

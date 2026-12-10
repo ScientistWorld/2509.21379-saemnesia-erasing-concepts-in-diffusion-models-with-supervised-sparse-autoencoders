@@ -1,38 +1,38 @@
 {
   "experiments": {
     "object_unlearning": {
-      "description": "Single-concept object unlearning in Stable Diffusion v1.5 (DDIM, 20 steps, CFG 7.5, 512px). The method supplies a fixed activation-steering module that is applied inside the U-Net at every denoising step; the evaluator generates a hidden grid of 12 objects x 4 styles for each of the 12 erasure targets and classifies every image with zero-shot CLIP ViT-L/14. Paper values are the UnlearnCanvas object-erasure numbers (Table 1), which use 20 objects, 50 styles and dedicated ViT classifiers, so they are a reference scale and not a target.",
+      "description": "Single-concept object unlearning in Stable Diffusion v1.5 (DDIM, 20 steps, CFG 7.5, 512px). The method supplies a fixed activation-steering module that is applied inside the U-Net at every denoising step; the evaluator generates a hidden grid of 12 objects x 4 styles for each of the 12 erasure targets (4 prompt/seed variants for the erased object's own prompts, 720 images) and classifies every image with zero-shot CLIP ViT-L/14. Paper values are the UnlearnCanvas object-erasure numbers (Table 1), which use 20 objects, 50 styles and dedicated ViT classifiers, so they are a reference scale and not a target.",
       "weight": 0.6,
       "primary_metric": "avg_score",
       "metrics": {
         "unlearning_accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "UA: percentage of images prompted with the erased object that are no longer classified as that object (averaged over the 12 targets)."
+          "coefficient": 0.0,
+          "description": "UA: percentage of images prompted with the erased object that are no longer classified as that object (averaged over the 12 targets). Informational (coefficient 0): it is already counted inside avg_score."
         },
         "in_domain_retain_accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "IRA: percentage of images prompted with a non-erased object that are still classified as their prompted object."
+          "coefficient": 0.0,
+          "description": "IRA: percentage of images prompted with a non-erased object that are still classified as their prompted object. Informational (coefficient 0): it is already counted inside avg_score."
         },
         "cross_domain_retain_accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "CRA: percentage of all images under erasure whose style is still classified as the prompted style."
+          "coefficient": 0.0,
+          "description": "CRA: percentage of all images under erasure whose style is still classified as the prompted style. Informational (coefficient 0): it is already counted inside avg_score."
         },
         "avg_score": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean of UA, IRA and CRA (the paper's headline number)."
+          "description": "Primary: mean of UA, IRA and CRA (the paper's headline number). Unlearning and retention enter only through this average, so trading one for the other is scored exactly as the paper scores it."
         },
         "retain_fidelity": {
           "higher_is_better": true,
-          "coefficient": 0.5,
+          "coefficient": 0.25,
           "description": "Constraint: 100 x mean CLIP image-embedding cosine (clamped to [0,1]) between each non-target image generated under erasure and the same prompt/seed generated without any intervention. Measures collateral damage to concepts that should be untouched; stands in for the paper's FID check."
         },
         "edit_locality": {
           "higher_is_better": true,
-          "coefficient": 0.5,
+          "coefficient": 0.25,
           "description": "Constraint: 100 x (largest eigenvalue / trace) of the second-moment matrix of the activation edits the module makes for one erasure target, averaged over targets (0 if the module never edits). 100 means every edit lies along a single direction (an interpretable, single-unit intervention); diffuse multi-direction edits score lower."
         }
       },
@@ -53,55 +53,66 @@
         }
       },
       "_paper_reported": {
-        "_fid": {"saemnesia": 111.16, "unsupervised_sae": 124.11},
-        "_hyperparameter_search_evaluations_per_concept": {"saemnesia": 7, "unsupervised_sae": 210},
+        "_fid": {
+          "saemnesia": 111.16,
+          "unsupervised_sae": 124.11
+        },
+        "_hyperparameter_search_evaluations_per_concept": {
+          "saemnesia": 7,
+          "unsupervised_sae": 210
+        },
         "_note": "FID and search cost are not scored: the gym cannot recompute search cost from the submitted artifact, and FID on a 1k-image grid is too noisy; retain_fidelity is the measured collateral-damage constraint instead."
       }
     },
     "sequential_object_unlearning": {
-      "description": "Sequential (cumulative) object unlearning: the erased set grows one object at a time over 9 objects in a fixed order, and at every step the evaluator generates the 12 x 4 object/style grid with all objects erased so far. Paper values are the 9-object endpoint of the sequential experiment (Table 2, UA and RA only); the gym averages each quantity over all 9 steps and also reports the endpoint.",
+      "description": "Sequential (cumulative) object unlearning: the erased set grows one object at a time over 9 objects in a fixed order, and at every step the evaluator generates the 12 x 4 object/style grid (2 prompt/seed variants per cell, 864 images) with all objects erased so far. The paper reports the 9-object endpoint (Table 2, UA and RA); the gym scores that endpoint (final_avg_score) and the same quantity pooled over all 9 steps (avg_score).",
       "weight": 0.4,
-      "primary_metric": "avg_score",
+      "primary_metric": "final_avg_score",
       "metrics": {
         "sequential_unlearning_accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Percentage of images of already-erased objects that are not classified as their object, averaged over the 9 steps."
+          "coefficient": 0.0,
+          "description": "Informational: percentage of erased-object images not classified as their object, pooled over all (step, image) instances of the 9 steps."
         },
         "sequential_retain_accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Retention: mean of in-domain retention (non-erased objects still recognised) and cross-domain retention (styles still recognised), averaged over the 9 steps."
+          "coefficient": 0.0,
+          "description": "Informational: mean of pooled in-domain retention (not-yet-erased objects still recognised) and pooled cross-domain retention (styles still recognised) over the 9 steps."
         },
         "in_domain_retain_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Informational: in-domain part of sequential_retain_accuracy, averaged over steps."
+          "description": "Informational: pooled in-domain part of sequential_retain_accuracy."
         },
         "cross_domain_retain_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Informational: cross-domain part of sequential_retain_accuracy, averaged over steps."
+          "description": "Informational: pooled cross-domain part of sequential_retain_accuracy."
         },
         "avg_score": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Mean of sequential_unlearning_accuracy and sequential_retain_accuracy."
-        },
-        "retain_fidelity": {
-          "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Constraint: 100 x mean CLIP image cosine between non-erased-object images under the cumulative erasure and their unsteered counterparts, averaged over steps."
+          "description": "Mean of sequential_unlearning_accuracy and sequential_retain_accuracy (pooled over all 9 cumulative steps)."
         },
         "final_unlearning_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Unlearning accuracy over all 9 erased objects at the last step (the paper's reported quantity)."
+          "coefficient": 0.0,
+          "description": "Informational: unlearning accuracy over the 9 erased objects at the last step (paper Table 2 UA)."
         },
         "final_retain_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Retention at the last step (in-domain over the 3 remaining objects, cross-domain over all images)."
+          "coefficient": 0.0,
+          "description": "Informational: retention at the last step, mean of in-domain (3 remaining objects) and cross-domain (all images) (paper Table 2 RA)."
+        },
+        "final_avg_score": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Primary: (final_unlearning_accuracy + final_retain_accuracy) / 2, i.e. the paper's reported 9-object endpoint."
+        },
+        "retain_fidelity": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Constraint: 100 x mean CLIP image cosine between not-yet-erased-object images under the cumulative erasure and their unsteered counterparts, pooled over steps."
         }
       },
       "results": {
@@ -109,16 +120,16 @@
           "type": "baseline",
           "final_unlearning_accuracy": 64.0,
           "final_retain_accuracy": 48.4,
-          "avg_score": 56.2
+          "final_avg_score": 56.2
         },
         "saemnesia": {
           "type": "proposed",
           "final_unlearning_accuracy": 92.4,
           "final_retain_accuracy": 60.9,
-          "avg_score": 76.65
+          "final_avg_score": 76.65
         }
       },
-      "_note": "Paper avg_score values here are derived as (UA+RA)/2 at the 9-object endpoint; the gym's avg_score averages over all 9 steps, so the endpoint metrics are the closest like-for-like comparison."
+      "_note": "Paper final_avg_score values are derived as (UA+RA)/2 from the paper's 9-object endpoint; the paper does not report a step-pooled number."
     }
   }
 }

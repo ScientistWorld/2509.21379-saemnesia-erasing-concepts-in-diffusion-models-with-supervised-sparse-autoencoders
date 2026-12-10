@@ -1,0 +1,848 @@
+[
+ {
+  "ckpt": "checkpoints/sae_pretrained_seed11.pt",
+  "config": {
+   "l1_mode": null,
+   "dc_mode": null,
+   "beta": 3.0,
+   "l1_lambda": 0.01
+  },
+  "val_fvu": 0.3839,
+  "centralization_gap": 0.0021660626049866826,
+  "mean": {
+   "fire_c": 0.146,
+   "fire_not": 0.002,
+   "gate_c": 0.146,
+   "gate_not": 0.002,
+   "mu_c": 0.789,
+   "zmean_not": 0.007
+  },
+  "per_object": [
+   {
+    "object": 0,
+    "latent": 1065,
+    "fire_c": 0.138,
+    "fire_not": 0.0,
+    "gate_c": 0.138,
+    "gate_not": 0.0,
+    "mu_c": 0.585,
+    "zmean_not": 0.001
+   },
+   {
+    "object": 1,
+    "latent": 1762,
+    "fire_c": 0.126,
+    "fire_not": 0.004,
+    "gate_c": 0.126,
+    "gate_not": 0.004,
+    "mu_c": 1.155,
+    "zmean_not": 0.017
+   },
+   {
+    "object": 2,
+    "latent": 4110,
+    "fire_c": 0.15,
+    "fire_not": 0.001,
+    "gate_c": 0.15,
+    "gate_not": 0.001,
+    "mu_c": 0.755,
+    "zmean_not": 0.004
+   },
+   {
+    "object": 3,
+    "latent": 2867,
+    "fire_c": 0.135,
+    "fire_not": 0.001,
+    "gate_c": 0.135,
+    "gate_not": 0.001,
+    "mu_c": 0.566,
+    "zmean_not": 0.001
+   },
+   {
+    "object": 4,
+    "latent": 405,
+    "fire_c": 0.239,
+    "fire_not": 0.001,
+    "gate_c": 0.239,
+    "gate_not": 0.001,
+    "mu_c": 1.337,
+    "zmean_not": 0.002
+   },
+   {
+    "object": 5,
+    "latent": 4634,
+    "fire_c": 0.121,
+    "fire_not": 0.003,
+    "gate_c": 0.121,
+    "gate_not": 0.003,
+    "mu_c": 0.709,
+    "zmean_not": 0.006
+   },
+   {
+    "object": 6,
+    "latent": 1638,
+    "fire_c": 0.097,
+    "fire_not": 0.002,
+    "gate_c": 0.097,
+    "gate_not": 0.002,
+    "mu_c": 0.526,
+    "zmean_not": 0.004
+   },
+   {
+    "object": 7,
+    "latent": 4388,
+    "fire_c": 0.167,
+    "fire_not": 0.0,
+    "gate_c": 0.167,
+    "gate_not": 0.0,
+    "mu_c": 0.845,
+    "zmean_not": 0.001
+   },
+   {
+    "object": 8,
+    "latent": 2599,
+    "fire_c": 0.169,
+    "fire_not": 0.001,
+    "gate_c": 0.169,
+    "gate_not": 0.001,
+    "mu_c": 1.062,
+    "zmean_not": 0.001
+   },
+   {
+    "object": 9,
+    "latent": 379,
+    "fire_c": 0.091,
+    "fire_not": 0.003,
+    "gate_c": 0.091,
+    "gate_not": 0.003,
+    "mu_c": 0.603,
+    "zmean_not": 0.008
+   },
+   {
+    "object": 10,
+    "latent": 535,
+    "fire_c": 0.085,
+    "fire_not": 0.003,
+    "gate_c": 0.085,
+    "gate_not": 0.003,
+    "mu_c": 0.382,
+    "zmean_not": 0.008
+   },
+   {
+    "object": 11,
+    "latent": 3128,
+    "fire_c": 0.229,
+    "fire_not": 0.007,
+    "gate_c": 0.229,
+    "gate_not": 0.007,
+    "mu_c": 0.947,
+    "zmean_not": 0.025
+   }
+  ]
+ },
+ {
+  "ckpt": "checkpoints/diag/ft_mean.pt",
+  "config": {
+   "l1_mode": null,
+   "dc_mode": null,
+   "beta": 3.0,
+   "l1_lambda": 0.01
+  },
+  "val_fvu": 0.4301,
+  "centralization_gap": 0.004899129675249329,
+  "mean": {
+   "fire_c": 1.0,
+   "fire_not": 0.843,
+   "gate_c": 0.536,
+   "gate_not": 0.437,
+   "mu_c": 13.93,
+   "zmean_not": 11.684
+  },
+  "per_object": [
+   {
+    "object": 0,
+    "latent": 1065,
+    "fire_c": 1.0,
+    "fire_not": 0.997,
+    "gate_c": 0.446,
+    "gate_not": 0.447,
+    "mu_c": 16.031,
+    "zmean_not": 15.8
+   },
+   {
+    "object": 1,
+    "latent": 1762,
+    "fire_c": 1.0,
+    "fire_not": 0.979,
+    "gate_c": 0.445,
+    "gate_not": 0.449,
+    "mu_c": 15.957,
+    "zmean_not": 15.336
+   },
+   {
+    "object": 2,
+    "latent": 4110,
+    "fire_c": 0.999,
+    "fire_not": 0.759,
+    "gate_c": 0.553,
+    "gate_not": 0.436,
+    "mu_c": 12.514,
+    "zmean_not": 9.67
+   },
+   {
+    "object": 3,
+    "latent": 2867,
+    "fire_c": 1.0,
+    "fire_not": 0.9,
+    "gate_c": 0.523,
+    "gate_not": 0.44,
+    "mu_c": 15.002,
+    "zmean_not": 12.261
+   },
+   {
+    "object": 4,
+    "latent": 405,
+    "fire_c": 0.999,
+    "fire_not": 0.808,
+    "gate_c": 0.545,
+    "gate_not": 0.432,
+    "mu_c": 14.205,
+    "zmean_not": 11.132
+   },
+   {
+    "object": 5,
+    "latent": 4634,
+    "fire_c": 1.0,
+    "fire_not": 0.688,
+    "gate_c": 0.82,
+    "gate_not": 0.41,
+    "mu_c": 12.758,
+    "zmean_not": 7.968
+   },
+   {
+    "object": 6,
+    "latent": 1638,
+    "fire_c": 0.999,
+    "fire_not": 0.759,
+    "gate_c": 0.524,
+    "gate_not": 0.432,
+    "mu_c": 11.983,
+    "zmean_not": 9.365
+   },
+   {
+    "object": 7,
+    "latent": 4388,
+    "fire_c": 0.999,
+    "fire_not": 0.798,
+    "gate_c": 0.477,
+    "gate_not": 0.439,
+    "mu_c": 12.492,
+    "zmean_not": 10.512
+   },
+   {
+    "object": 8,
+    "latent": 2599,
+    "fire_c": 1.0,
+    "fire_not": 0.76,
+    "gate_c": 0.619,
+    "gate_not": 0.428,
+    "mu_c": 12.942,
+    "zmean_not": 9.754
+   },
+   {
+    "object": 9,
+    "latent": 379,
+    "fire_c": 1.0,
+    "fire_not": 0.982,
+    "gate_c": 0.438,
+    "gate_not": 0.448,
+    "mu_c": 15.575,
+    "zmean_not": 15.001
+   },
+   {
+    "object": 10,
+    "latent": 535,
+    "fire_c": 1.0,
+    "fire_not": 0.953,
+    "gate_c": 0.468,
+    "gate_not": 0.446,
+    "mu_c": 15.263,
+    "zmean_not": 13.848
+   },
+   {
+    "object": 11,
+    "latent": 3128,
+    "fire_c": 0.999,
+    "fire_not": 0.737,
+    "gate_c": 0.572,
+    "gate_not": 0.432,
+    "mu_c": 12.441,
+    "zmean_not": 9.556
+   }
+  ]
+ },
+ {
+  "ckpt": "checkpoints/diag/ft_pre_sum.pt",
+  "config": {
+   "l1_mode": "pre_sum",
+   "dc_mode": "signed",
+   "beta": 3.0,
+   "l1_lambda": 0.01
+  },
+  "val_fvu": 0.6665,
+  "centralization_gap": 0.12140568972864586,
+  "mean": {
+   "fire_c": 0.986,
+   "fire_not": 0.248,
+   "gate_c": 0.971,
+   "gate_not": 0.165,
+   "mu_c": 4.532,
+   "zmean_not": 0.348
+  },
+  "per_object": [
+   {
+    "object": 0,
+    "latent": 1065,
+    "fire_c": 0.99,
+    "fire_not": 0.358,
+    "gate_c": 0.965,
+    "gate_not": 0.233,
+    "mu_c": 4.372,
+    "zmean_not": 0.575
+   },
+   {
+    "object": 1,
+    "latent": 1762,
+    "fire_c": 0.988,
+    "fire_not": 0.315,
+    "gate_c": 0.962,
+    "gate_not": 0.208,
+    "mu_c": 4.287,
+    "zmean_not": 0.487
+   },
+   {
+    "object": 2,
+    "latent": 4110,
+    "fire_c": 0.984,
+    "fire_not": 0.192,
+    "gate_c": 0.971,
+    "gate_not": 0.131,
+    "mu_c": 4.542,
+    "zmean_not": 0.239
+   },
+   {
+    "object": 3,
+    "latent": 2867,
+    "fire_c": 0.987,
+    "fire_not": 0.26,
+    "gate_c": 0.969,
+    "gate_not": 0.176,
+    "mu_c": 4.378,
+    "zmean_not": 0.366
+   },
+   {
+    "object": 4,
+    "latent": 405,
+    "fire_c": 0.98,
+    "fire_not": 0.205,
+    "gate_c": 0.971,
+    "gate_not": 0.134,
+    "mu_c": 4.873,
+    "zmean_not": 0.26
+   },
+   {
+    "object": 5,
+    "latent": 4634,
+    "fire_c": 0.968,
+    "fire_not": 0.216,
+    "gate_c": 0.959,
+    "gate_not": 0.139,
+    "mu_c": 5.028,
+    "zmean_not": 0.274
+   },
+   {
+    "object": 6,
+    "latent": 1638,
+    "fire_c": 0.988,
+    "fire_not": 0.249,
+    "gate_c": 0.973,
+    "gate_not": 0.164,
+    "mu_c": 4.566,
+    "zmean_not": 0.327
+   },
+   {
+    "object": 7,
+    "latent": 4388,
+    "fire_c": 0.997,
+    "fire_not": 0.183,
+    "gate_c": 0.992,
+    "gate_not": 0.122,
+    "mu_c": 4.749,
+    "zmean_not": 0.217
+   },
+   {
+    "object": 8,
+    "latent": 2599,
+    "fire_c": 0.99,
+    "fire_not": 0.197,
+    "gate_c": 0.981,
+    "gate_not": 0.132,
+    "mu_c": 4.508,
+    "zmean_not": 0.256
+   },
+   {
+    "object": 9,
+    "latent": 379,
+    "fire_c": 0.994,
+    "fire_not": 0.36,
+    "gate_c": 0.971,
+    "gate_not": 0.241,
+    "mu_c": 4.007,
+    "zmean_not": 0.582
+   },
+   {
+    "object": 10,
+    "latent": 535,
+    "fire_c": 0.983,
+    "fire_not": 0.27,
+    "gate_c": 0.967,
+    "gate_not": 0.184,
+    "mu_c": 4.249,
+    "zmean_not": 0.388
+   },
+   {
+    "object": 11,
+    "latent": 3128,
+    "fire_c": 0.981,
+    "fire_not": 0.172,
+    "gate_c": 0.968,
+    "gate_not": 0.113,
+    "mu_c": 4.829,
+    "zmean_not": 0.209
+   }
+  ]
+ },
+ {
+  "ckpt": "checkpoints/diag/ft_topk_sum.pt",
+  "config": {
+   "l1_mode": "topk_sum",
+   "dc_mode": "signed",
+   "beta": 3.0,
+   "l1_lambda": 0.01
+  },
+  "val_fvu": 0.6685,
+  "centralization_gap": 0.12237072861673544,
+  "mean": {
+   "fire_c": 0.986,
+   "fire_not": 0.248,
+   "gate_c": 0.971,
+   "gate_not": 0.165,
+   "mu_c": 4.527,
+   "zmean_not": 0.348
+  },
+  "per_object": [
+   {
+    "object": 0,
+    "latent": 1065,
+    "fire_c": 0.99,
+    "fire_not": 0.358,
+    "gate_c": 0.966,
+    "gate_not": 0.233,
+    "mu_c": 4.371,
+    "zmean_not": 0.574
+   },
+   {
+    "object": 1,
+    "latent": 1762,
+    "fire_c": 0.989,
+    "fire_not": 0.316,
+    "gate_c": 0.962,
+    "gate_not": 0.208,
+    "mu_c": 4.287,
+    "zmean_not": 0.488
+   },
+   {
+    "object": 2,
+    "latent": 4110,
+    "fire_c": 0.985,
+    "fire_not": 0.192,
+    "gate_c": 0.971,
+    "gate_not": 0.131,
+    "mu_c": 4.535,
+    "zmean_not": 0.239
+   },
+   {
+    "object": 3,
+    "latent": 2867,
+    "fire_c": 0.986,
+    "fire_not": 0.26,
+    "gate_c": 0.969,
+    "gate_not": 0.176,
+    "mu_c": 4.371,
+    "zmean_not": 0.365
+   },
+   {
+    "object": 4,
+    "latent": 405,
+    "fire_c": 0.981,
+    "fire_not": 0.206,
+    "gate_c": 0.971,
+    "gate_not": 0.135,
+    "mu_c": 4.867,
+    "zmean_not": 0.261
+   },
+   {
+    "object": 5,
+    "latent": 4634,
+    "fire_c": 0.968,
+    "fire_not": 0.216,
+    "gate_c": 0.959,
+    "gate_not": 0.139,
+    "mu_c": 5.021,
+    "zmean_not": 0.274
+   },
+   {
+    "object": 6,
+    "latent": 1638,
+    "fire_c": 0.988,
+    "fire_not": 0.249,
+    "gate_c": 0.973,
+    "gate_not": 0.164,
+    "mu_c": 4.564,
+    "zmean_not": 0.327
+   },
+   {
+    "object": 7,
+    "latent": 4388,
+    "fire_c": 0.997,
+    "fire_not": 0.183,
+    "gate_c": 0.992,
+    "gate_not": 0.122,
+    "mu_c": 4.739,
+    "zmean_not": 0.217
+   },
+   {
+    "object": 8,
+    "latent": 2599,
+    "fire_c": 0.99,
+    "fire_not": 0.197,
+    "gate_c": 0.981,
+    "gate_not": 0.132,
+    "mu_c": 4.503,
+    "zmean_not": 0.257
+   },
+   {
+    "object": 9,
+    "latent": 379,
+    "fire_c": 0.994,
+    "fire_not": 0.359,
+    "gate_c": 0.971,
+    "gate_not": 0.241,
+    "mu_c": 4.008,
+    "zmean_not": 0.582
+   },
+   {
+    "object": 10,
+    "latent": 535,
+    "fire_c": 0.983,
+    "fire_not": 0.27,
+    "gate_c": 0.967,
+    "gate_not": 0.184,
+    "mu_c": 4.243,
+    "zmean_not": 0.388
+   },
+   {
+    "object": 11,
+    "latent": 3128,
+    "fire_c": 0.981,
+    "fire_not": 0.172,
+    "gate_c": 0.968,
+    "gate_not": 0.113,
+    "mu_c": 4.82,
+    "zmean_not": 0.21
+   }
+  ]
+ },
+ {
+  "ckpt": "checkpoints/diag/ft_pre_abs_sum.pt",
+  "config": {
+   "l1_mode": "pre_abs_sum",
+   "dc_mode": "signed",
+   "beta": 3.0,
+   "l1_lambda": 0.01
+  },
+  "val_fvu": 0.9348,
+  "centralization_gap": 0.09990307023492852,
+  "mean": {
+   "fire_c": 0.999,
+   "fire_not": 0.711,
+   "gate_c": 0.987,
+   "gate_not": 0.336,
+   "mu_c": 3.674,
+   "zmean_not": 0.843
+  },
+  "per_object": [
+   {
+    "object": 0,
+    "latent": 1065,
+    "fire_c": 1.0,
+    "fire_not": 0.747,
+    "gate_c": 0.982,
+    "gate_not": 0.385,
+    "mu_c": 3.499,
+    "zmean_not": 1.099
+   },
+   {
+    "object": 1,
+    "latent": 1762,
+    "fire_c": 0.999,
+    "fire_not": 0.742,
+    "gate_c": 0.975,
+    "gate_not": 0.358,
+    "mu_c": 3.442,
+    "zmean_not": 0.932
+   },
+   {
+    "object": 2,
+    "latent": 4110,
+    "fire_c": 0.999,
+    "fire_not": 0.683,
+    "gate_c": 0.994,
+    "gate_not": 0.329,
+    "mu_c": 3.621,
+    "zmean_not": 0.728
+   },
+   {
+    "object": 3,
+    "latent": 2867,
+    "fire_c": 1.0,
+    "fire_not": 0.719,
+    "gate_c": 0.994,
+    "gate_not": 0.355,
+    "mu_c": 3.514,
+    "zmean_not": 0.901
+   },
+   {
+    "object": 4,
+    "latent": 405,
+    "fire_c": 0.999,
+    "fire_not": 0.706,
+    "gate_c": 0.989,
+    "gate_not": 0.322,
+    "mu_c": 3.831,
+    "zmean_not": 0.729
+   },
+   {
+    "object": 5,
+    "latent": 4634,
+    "fire_c": 0.996,
+    "fire_not": 0.702,
+    "gate_c": 0.974,
+    "gate_not": 0.313,
+    "mu_c": 4.114,
+    "zmean_not": 0.74
+   },
+   {
+    "object": 6,
+    "latent": 1638,
+    "fire_c": 1.0,
+    "fire_not": 0.712,
+    "gate_c": 0.99,
+    "gate_not": 0.328,
+    "mu_c": 3.666,
+    "zmean_not": 0.886
+   },
+   {
+    "object": 7,
+    "latent": 4388,
+    "fire_c": 1.0,
+    "fire_not": 0.689,
+    "gate_c": 0.999,
+    "gate_not": 0.305,
+    "mu_c": 3.925,
+    "zmean_not": 0.664
+   },
+   {
+    "object": 8,
+    "latent": 2599,
+    "fire_c": 1.0,
+    "fire_not": 0.693,
+    "gate_c": 0.994,
+    "gate_not": 0.319,
+    "mu_c": 3.658,
+    "zmean_not": 0.715
+   },
+   {
+    "object": 9,
+    "latent": 379,
+    "fire_c": 1.0,
+    "fire_not": 0.719,
+    "gate_c": 0.985,
+    "gate_not": 0.352,
+    "mu_c": 3.496,
+    "zmean_not": 1.104
+   },
+   {
+    "object": 10,
+    "latent": 535,
+    "fire_c": 0.999,
+    "fire_not": 0.721,
+    "gate_c": 0.983,
+    "gate_not": 0.353,
+    "mu_c": 3.487,
+    "zmean_not": 0.926
+   },
+   {
+    "object": 11,
+    "latent": 3128,
+    "fire_c": 0.997,
+    "fire_not": 0.7,
+    "gate_c": 0.984,
+    "gate_not": 0.316,
+    "mu_c": 3.837,
+    "zmean_not": 0.696
+   }
+  ]
+ },
+ {
+  "ckpt": "checkpoints/diag/ft_pre_sum_dcabs.pt",
+  "config": {
+   "l1_mode": "pre_sum",
+   "dc_mode": "abs",
+   "beta": 3.0,
+   "l1_lambda": 0.01
+  },
+  "val_fvu": 0.6644,
+  "centralization_gap": 0.15843157848466985,
+  "mean": {
+   "fire_c": 0.986,
+   "fire_not": 0.204,
+   "gate_c": 0.972,
+   "gate_not": 0.132,
+   "mu_c": 4.816,
+   "zmean_not": 0.256
+  },
+  "per_object": [
+   {
+    "object": 0,
+    "latent": 1065,
+    "fire_c": 0.988,
+    "fire_not": 0.312,
+    "gate_c": 0.966,
+    "gate_not": 0.198,
+    "mu_c": 4.698,
+    "zmean_not": 0.453
+   },
+   {
+    "object": 1,
+    "latent": 1762,
+    "fire_c": 0.988,
+    "fire_not": 0.273,
+    "gate_c": 0.971,
+    "gate_not": 0.177,
+    "mu_c": 4.484,
+    "zmean_not": 0.373
+   },
+   {
+    "object": 2,
+    "latent": 4110,
+    "fire_c": 0.987,
+    "fire_not": 0.16,
+    "gate_c": 0.977,
+    "gate_not": 0.107,
+    "mu_c": 4.736,
+    "zmean_not": 0.184
+   },
+   {
+    "object": 3,
+    "latent": 2867,
+    "fire_c": 0.99,
+    "fire_not": 0.215,
+    "gate_c": 0.978,
+    "gate_not": 0.143,
+    "mu_c": 4.654,
+    "zmean_not": 0.273
+   },
+   {
+    "object": 4,
+    "latent": 405,
+    "fire_c": 0.973,
+    "fire_not": 0.157,
+    "gate_c": 0.963,
+    "gate_not": 0.099,
+    "mu_c": 5.183,
+    "zmean_not": 0.171
+   },
+   {
+    "object": 5,
+    "latent": 4634,
+    "fire_c": 0.975,
+    "fire_not": 0.174,
+    "gate_c": 0.964,
+    "gate_not": 0.106,
+    "mu_c": 5.436,
+    "zmean_not": 0.199
+   },
+   {
+    "object": 6,
+    "latent": 1638,
+    "fire_c": 0.982,
+    "fire_not": 0.208,
+    "gate_c": 0.966,
+    "gate_not": 0.131,
+    "mu_c": 4.845,
+    "zmean_not": 0.244
+   },
+   {
+    "object": 7,
+    "latent": 4388,
+    "fire_c": 0.998,
+    "fire_not": 0.136,
+    "gate_c": 0.993,
+    "gate_not": 0.086,
+    "mu_c": 5.119,
+    "zmean_not": 0.137
+   },
+   {
+    "object": 8,
+    "latent": 2599,
+    "fire_c": 0.99,
+    "fire_not": 0.161,
+    "gate_c": 0.98,
+    "gate_not": 0.105,
+    "mu_c": 4.665,
+    "zmean_not": 0.185
+   },
+   {
+    "object": 9,
+    "latent": 379,
+    "fire_c": 0.987,
+    "fire_not": 0.308,
+    "gate_c": 0.964,
+    "gate_not": 0.205,
+    "mu_c": 4.317,
+    "zmean_not": 0.455
+   },
+   {
+    "object": 10,
+    "latent": 535,
+    "fire_c": 0.986,
+    "fire_not": 0.21,
+    "gate_c": 0.97,
+    "gate_not": 0.138,
+    "mu_c": 4.557,
+    "zmean_not": 0.254
+   },
+   {
+    "object": 11,
+    "latent": 3128,
+    "fire_c": 0.983,
+    "fire_not": 0.134,
+    "gate_c": 0.972,
+    "gate_not": 0.084,
+    "mu_c": 5.094,
+    "zmean_not": 0.143
+   }
+  ]
+ }
+]

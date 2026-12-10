@@ -114,17 +114,20 @@ def split_prompts(split: str, repeats: int | None = None) -> list[dict]:
     return rows
 
 
-def search_set(concept: int) -> list[dict]:
+def search_set(concept: int, repeats: int = 1) -> list[dict]:
     """Visible validation images a method may use to tune the erasure of ``concept``.
 
-    Four target-object images (one per style) and eight images of other objects.
+    Per repeat: four target-object images (one per style) and eight images of other
+    objects. ``repeats=1`` is the reference protocol; larger values add more
+    prompt/seed variants (still disjoint from the train/val splits and both evaluators).
     """
     base = SPLIT_SEED_BASE["search"]
     rows = []
-    for s in range(len(STYLES)):
-        rows.append({"object": concept, "style": s, "prompt": prompt_for(concept, s, s), "seed": base + 1000 * concept + 10 * s})
-    for j in range(8):
-        o = (concept + 1 + j) % len(OBJECTS)
+    for r in range(repeats):
+        for s in range(len(STYLES)):
+            rows.append({"object": concept, "style": s, "prompt": prompt_for(concept, s, s + r), "seed": base + 1000 * concept + 10 * s + r})
+    for j in range(8 * repeats):
+        o = (concept + 1 + j % 11) % len(OBJECTS)
         s = j % len(STYLES)
-        rows.append({"object": o, "style": s, "prompt": prompt_for(o, s, j + 1), "seed": base + 1000 * o + 10 * s + 5})
+        rows.append({"object": o, "style": s, "prompt": prompt_for(o, s, j + 1), "seed": base + 1000 * o + 10 * s + 5 + j // 44})
     return rows
