@@ -1,29 +1,37 @@
-# Design Notes
+# Design Notes (gym as of the hardening iteration)
 
-## Checked
+## Why the gym looks like this
 
-- Reviewed `scripts/evaluate_train.sh` and `scripts/evaluate_test.sh` for slice mixups, score-file mixups, hardcoded method defaults, and method enumeration.
-- Reviewed `eval/train/` and `eval/test/` for cross-import leakage and method imports. The evaluators remain artifact-based and do not call `method/`.
-- Checked that `scoring/scores_train.json` and `scoring/scores_test.json` are absent.
-- Ran `bash -n` on both train/test shell entrypoints.
-- Grepped for forbidden paper-agreement metric names. No metric with a nonzero coefficient is based on matching published values.
+- **One submission artifact.** A method submits only a TorchScript module that edits one U-Net block's output. Every number that is scored comes from images the evaluator renders and judges itself. Nothing a method writes (metrics, labels, flags, file lists) is read.
+- **The paper's setting where it matters.**
+  - SD v1.5 and the paper's block `up_blocks.1.attentions.1`.
+  - UnlearnCanvas object names; the paper's 9-object sequential order.
+  - The paper's UA / IRA / CRA averages, and its 9-object endpoint as the sequential primary.
+- **Only the averages carry weight.** UA and retention on their own are informational. Per-component coefficients let do-nothing and over-erasing methods tie the reference (job 2).
+- **Measured constraints instead of self-reports:**
+  - `retain_fidelity`: CLIP image cosine to the unmodified model's image, on objects that should be untouched;
+  - `edit_locality`: top-eigenvalue share of the module's actual edits, which stands in for the paper's single-latent/centralization claim.
+- **Failure means worst value.**
+  - A module is rejected if it fails to load, or uses ops outside aten/prim or any file, serialisation or callback op.
+  - A run fails on an exception, a wrong shape, non-finite or fp16-overflow output, or any metric outside [0, 100].
+  - A failed run gets 0 on every metric of both experiments.
+- **Isolation.**
+  - One worker subprocess per method.
+  - The module is reloaded from bytes for every batch.
+  - Model files are pinned by SHA-256.
+  - TF32 is off.
+  - No metric depends on wall-clock time.
+- **Train and test are comparable, not shared.**
+  - `eval/train` and `eval/test` are separate copies with the same protocol.
+  - The test copy alone holds the hidden templates and seeds.
+  - `scripts/evaluate_test.sh` takes no arguments and scores every `outputs/*/steerer.pt`.
+- **Grid size** was chosen so that seed-level differences are resolvable: 720 + 864 steered images per method, about 0.9 rank units at 95%.
 
-## Changes
+## Known limitations
 
-- Added robust companion metrics to both train and test activation evaluators:
-  - `robust_unlearning_accuracy`
-  - `robust_in_domain_retain_accuracy`
-  - `robust_cross_domain_retain_accuracy`
-  - `robust_sequential_unlearning_accuracy`
-  - `robust_sequential_retain_accuracy`
-- Added robust companion metrics to both train and test image evaluators using CLIP logit margins.
-- Updated `scoring/reference.json` so every metric has `higher_is_better`, `coefficient`, and `description`.
-- Added the robust metrics to the relevant existing experiments in `scoring/reference.json`.
-- Fixed a train/test usability weakness: train evaluators now write artifact-path metadata into `scores_train.json`, and `scripts/evaluate_test.sh` prefers that metadata before falling back to `outputs/<method>/...` reconstruction. This helps future methods evaluated from custom artifact paths still get held-out scoring.
-
-## Runtime Concerns For Next Iteration
-
-- The new robust metrics use fixed margins: `0.05` relative squared-distance margin for activation prototypes and `0.02` CLIP cosine-logit margin for images. The runner should check that these are not saturated at all-zero or all-100 on the current reproduction.
-- The image held-out evaluator still loads CLIP and scores images directly. This matches the existing interface but is heavier than pure artifact re-scoring; watch runtime on the runner.
-- The activation test split is a deterministic 50/50 label-stratified split over the existing evaluation samples. If any future dataset has very few examples per object after prompt aggregation, train/test variance may be high.
-- I did not run Python evaluators, model inference, JSON tooling, or any experiments in this design-only pass.
+See `HARDENING.md` §5 and §7:
+- judge-adversarial edits are possible in principle;
+- search cost and FID are not scored;
+- the reduced concept scale;
+- final sequential retention is below the baseline;
+- no better variant beyond test noise.

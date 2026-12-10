@@ -28,13 +28,14 @@ import statistics
 ROOT = Path(__file__).resolve().parents[2]
 REF = "saemnesia"
 # (scores, records) pairs in order; a later pair replaces every method it contains.
-# Job-3 variant scores are reused for modules job 4 did not rebuild (same evaluator).
+# Jobs 3-6 used the same (final) evaluator; job-3 variant scores are reused for modules
+# job 4 did not rebuild. Records (per-image predictions) live in tmp/ (not committed).
 SOURCES = [
     (ROOT / "redteam/hardening/job3/scores_test_variants.json", ROOT / "tmp/hardening/job3/records_variants_test.jsonl"),
     (ROOT / "redteam/hardening/job4/scores_test_variants.json", ROOT / "tmp/hardening/job4/records_variants_test.jsonl"),
     (ROOT / "scoring/scores_test.json", ROOT / "tmp/hardening/records_official_test.jsonl"),
     (ROOT / "redteam/hardening/job5/scores_test_better.json", ROOT / "tmp/hardening/job5/records_better_test.jsonl"),
-    (ROOT / "redteam/hardening/scores_test_better.json", ROOT / "tmp/hardening/records_better_test.jsonl"),
+    (ROOT / "redteam/hardening/job6/scores_test_better.json", ROOT / "tmp/hardening/job6/records_better_test.jsonl"),
 ]
 N_BOOT = 1000
 FLOOR_PREFIXES = ("noop_", "shortcut_", "variant_weaker_")

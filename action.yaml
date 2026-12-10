@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
+action: done
+gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 6 (~40 min): reference module + multi-concept composition rule (p=0.5, 1.0), visible-grid selection, hidden-test paired comparison vs reference, analysis, validate."
+notes: "Hardening complete (HARDENING.md). Gym rebuilt on SD v1.5 at the paper's block. Methods submit a TorchScript steerer; the evaluator renders and CLIP-judges a hidden grid; failures score 0 everywhere. Hidden test: SAEMNESIA object avg 90.4 vs baseline 84.0, 9-object final avg 77.7 vs 74.1; reference-baseline gap about 7x seed noise. Key-idea ablation now -8.6 rank (was above reference). REDTEAM shortcuts closed or ranked below; brute force and closed form do not outrank. Unmet: no better variant beyond test noise (best +0.31, CI [-0.27, +0.90]). scripts/run.sh reproduces the reference end to end; validate.py passes."

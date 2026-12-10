@@ -1,0 +1,10 @@
+{
+ "train_score": {
+  "saemnesia": 160.19744958656156,
+  "unsupervised_sae": 139.67164163706173,
+  "better_compose_p05": 153.2434439707463,
+  "better_compose_p10": 139.54474161559926
+ },
+ "reference_train_score": 160.19744958656156,
+ "selected": "better_compose_p05"
+}

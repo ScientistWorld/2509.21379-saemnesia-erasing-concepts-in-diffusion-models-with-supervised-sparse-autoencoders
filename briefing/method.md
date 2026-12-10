@@ -56,3 +56,14 @@ unsupervised SAE without supervision.
 - It searches k x γ (49 evaluations per concept; the paper's SAeUron uses 210), with the same selection rule.
 
 Output: `outputs/unsupervised_sae/steerer.pt`.
+
+**Exploration options** of `method/export_steerer.py`. The defaults are the
+paper's settings and produce the reference. Hidden-test results of each option
+are in `HARDENING.md` §2.
+- `--gammas`: the multiplier grid.
+- `--search-repeats`: more visible search images.
+- `--gate {mean, half, balanced}`: the steering threshold. `mean` is Eq. 10.
+- `--compose-power p`: multiplier scaling when several objects are erased.
+- `--choice-from meta.json`: reuse earlier choices without a search.
+- `--mode nosup` / `diffmean`: the ablation (no supervised finetuning) and the
+  closed-form direction.

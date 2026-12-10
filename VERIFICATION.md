@@ -1,50 +1,34 @@
-# Verification Report
+# Verification Report (hardening iteration, 2026-12-10)
 
-## Initial Assessment
+## Checks
 
-The workspace entered final verification with a claimed `core_claim_plus`
-history, although `MILESTONES.md` and `action.yaml` still reflected a stale
-conservative rerun state. The latest submitted focused job completed
-successfully, current scores are generated artifacts rather than paper values,
-and the implementation is recognizable as the paper's actual algorithm at
-reduced scale.
+- **Algorithm.** The code implements SAEMNESIA itself, not a surrogate:
+  - TopK SAE pretraining with AuxK;
+  - supervised finetuning with CA, signed DC and L1;
+  - score-function assignment (Eq. 4);
+  - single-latent steering (Eq. 10);
+  - a search over the paper's 7-value multiplier grid.
 
-## Issues Found
-
-- **Minor:** `MILESTONES.md`, `CHECKLIST.md`, `PROGRESS.md`, and `action.yaml`
-  were stale after the focused rerun and still described a pending
-  `method_runs` submission.
-- **Minor:** `briefing/evaluation.md` and `scoring/CONSTRAINTS.md` used a small
-  amount of implementation-facing vocabulary in method-agnostic guidance.
-- **Known limitation:** The official activation-only diffusion aggregate still
-  trails the unsupervised baseline, although synthetic object, synthetic
-  sequential, and tiny-diffusion image-level experiments support the claim.
-
-## Fixes Applied
-
-- Restored the final milestone state to `core_claim_plus` consistently across
-  `MILESTONES.md`, `CHECKLIST.md`, and `action.yaml`.
-- Updated `PROGRESS.md` and this report to document the focused rerun and the
-  remaining activation-benchmark limitation.
-- Reworded method-agnostic evaluation and constraint text to describe the
-  problem and artifact contract without referencing method internals.
-- Verified `scripts/download.sh` has no `shared/` dependency and confirmed the
-  Hugging Face model endpoints resolve to HTTP 200.
-- Verified `eval/` does not import `method/`, train/test evaluators enumerate
-  methods, and `python validate.py --compare` passes.
+  The chosen multipliers average −6.4; the paper's Table 3 gives −6.6.
+- **Reproducibility.**
+  - `scripts/run.sh` → `scripts/reproduce.sh` regenerates both reference modules and all three score files.
+  - Re-scoring a module gives identical numbers.
+  - Four SAE seeds give object avg 87.5–90.4 and final avg 77.7–79.4.
+- **Separation.**
+  - `eval/` does not import `method/`; `eval/train` and `eval/test` share no code.
+  - `data/` does not depend on `method/`.
+  - No method name is hardcoded in the evaluators.
+- **Fresh clone.**
+  - `scripts/download.sh` fetches SD v1.5 and CLIP ViT-L/14 with real, idempotent commands.
+  - No committed code references `shared/`.
+- **Scores.** `scoring/scores_test.json` and `scores_train.json` hold only the two reference runs. Every other attempt is reported in `HARDENING.md` and `redteam/hardening/`.
+- **`python validate.py`** passes.
 
 ## Final Judgment
 
-The workspace is ready for gym use. Improve-mode agents can build on the
-working method implementation and from-scratch agents can use the problem,
-data, evaluation, constraints, and targets without importing from `method/`.
-The benchmark is meaningful but scaled: it validates the core computation and
-benefit/constraint tradeoff on multiple compact settings, while leaving the
-full SD v1.5 UnlearnCanvas reproduction and stronger activation-only results as
-future work.
-
-- Milestone: core_claim_plus
-- Ready for gym use: yes
-- Confidence: medium
-- Key limitation: scaled tiny-diffusion and synthetic benchmarks, not full SD
-  v1.5 UnlearnCanvas reproduction.
+- Milestone: `core_claim_plus`.
+  - Object unlearning beats the SAeUron-style baseline by about 7× the seed noise, and the measured constraints hold.
+  - 9-object sequential unlearning beats it on final UA and on the endpoint average.
+- Ready for gym use: yes.
+- Confidence: medium-high for the ordering of methods.
+- Known limitation: the test cannot resolve improvements smaller than about 0.9 rank units. No better variant tried in this iteration exceeded that.

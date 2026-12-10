@@ -1,0 +1,37 @@
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 19.08it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 9130.41it/s]
+Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00,  7.80it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 11.39it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 7777.16it/s]
+[train] unsteered 16/192
+[train] unsteered 32/192
+[train] unsteered 48/192
+[train] unsteered 64/192
+[train] unsteered 80/192
+[train] unsteered 96/192
+[train] unsteered 112/192
+[train] unsteered 128/192
+[train] unsteered 144/192
+[train] unsteered 160/192
+[train] unsteered 176/192
+[train] unsteered 192/192
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 9195.15it/s]
+Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 13.38it/s]Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00,  8.10it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 11.51it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 9226.77it/s]
+[train] better_compose_p05: single done
+[train] better_compose_p05: seq done
+[train] better_compose_p05: {"object_unlearning": 91.64, "sequential_object_unlearning": 76.18} (356s)
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  33%|███▎      | 2/6 [00:00<00:00, 15.11it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 2511.24it/s]
+Loading pipeline components...:  67%|██████▋   | 4/6 [00:00<00:00, 13.65it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00,  9.26it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 10.21it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 8977.18it/s]
+[train] better_compose_p10: single done
+[train] better_compose_p10: seq done
+[train] better_compose_p10: {"object_unlearning": 91.64, "sequential_object_unlearning": 58.62} (637s)
+[train] wrote redteam/hardening/scores_train_better.json for 2 method(s) in 637s
