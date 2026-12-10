@@ -1,7 +1,7 @@
 #!/bin/bash
-# Hardening job 5: "better variant" check. Candidates = reference SAE with a stricter,
-# data-driven steering gate; the better variant is chosen on the visible grid only
-# (select_better.py) and then compared with the reference on the hidden test.
+# Hardening job 6: "better variant" check, round 2. Candidates = the reference module
+# plus a multi-concept composition rule; chosen on the visible grid only
+# (select_better.py), then compared with the reference on the hidden test.
 # Evaluator, reference and baseline unchanged since job 4.
 # Every stage logs to redteam/hardening/joblogs/<stage>.log.
 
@@ -25,22 +25,20 @@ stage() {
 
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
 
-# "better variant" candidates: the reference SAE (seed 11) with a stricter data-driven gate
+# "better variant" candidates: the exact reference module (same SAE, same chosen multipliers)
+# plus a multi-concept composition rule (multipliers scaled by n_erased^-p); single-object
+# erasure is unchanged by construction.
 B=tmp/hardening/better_candidates
 mkdir -p "$B"
 stage better_build bash -c "
-python method/export_steerer.py --mode saemnesia --sae checkpoints/saemnesia_seed11.pt --out-dir $B/better_gate_balanced --gate balanced &&
-python method/export_steerer.py --mode saemnesia --sae checkpoints/saemnesia_seed11.pt --out-dir $B/better_gate_half --gate half &&
-python method/export_steerer.py --mode saemnesia --sae checkpoints/saemnesia_seed11.pt --out-dir $B/better_gate_balanced_search3x --gate balanced --search-repeats 3" \
+python method/export_steerer.py --mode saemnesia --sae checkpoints/saemnesia_seed11.pt --choice-from outputs/saemnesia/meta.json --compose-power 0.5 --out-dir $B/better_compose_p05 &&
+python method/export_steerer.py --mode saemnesia --sae checkpoints/saemnesia_seed11.pt --choice-from outputs/saemnesia/meta.json --compose-power 1.0 --out-dir $B/better_compose_p10" \
   || { echo "BUILD FAILED"; exit 1; }
-# select on the visible grid only, then score every candidate on the hidden test
+# select on the visible grid only, then score the candidates on the hidden test
 stage better_train bash scripts/evaluate_train.sh --methods-root "$B" --scores redteam/hardening/scores_train_better.json
 stage better_select python redteam/hardening/select_better.py
 stage better_test bash scripts/evaluate_test.sh --methods-root "$B" --scores redteam/hardening/scores_test_better.json \
   --records tmp/hardening/records_better_test.jsonl
 stage analyze python redteam/hardening/analyze.py
 stage validate python validate.py
-for m in $B/*/meta.json; do
-  python -c "import json; d=json.load(open('$m')); print('$m', json.dumps({k: d.get(k) for k in ('choice','gate','gate_pass_concept','gate_pass_other')}))"
-done
 echo "=== done"

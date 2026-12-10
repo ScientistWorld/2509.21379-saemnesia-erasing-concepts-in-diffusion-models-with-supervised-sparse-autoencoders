@@ -39,8 +39,12 @@ class SAESteerer(nn.Module):
         latent_valid: torch.Tensor,
         factor: torch.Tensor,
         threshold: torch.Tensor,
+        compose_power: float = 0.0,
     ) -> None:
         super().__init__()
+        # Multi-concept composition: each erased concept's multiplier is scaled by
+        # n_erased ** -compose_power (0 = the paper's independent per-concept steering).
+        self.compose_power = float(compose_power)
         self.register_buffer("W_enc", W_enc.detach().float().contiguous().clone())
         self.register_buffer("b_enc", b_enc.detach().float().contiguous().clone())
         self.register_buffer("W_dec", W_dec.detach().float().contiguous().clone())
@@ -72,6 +76,8 @@ class SAESteerer(nn.Module):
         z = torch.zeros_like(pre).scatter(-1, idx, vals)
         t = min(max(step, 0), self.n_steps - 1)
         delta = torch.zeros_like(xs)
+        n_er = em.float().sum(dim=1).clamp(min=1.0)
+        scale = torch.pow(n_er, -self.compose_power).view([-1, 1])
         for ci in range(self.n_obj):
             rmask = em[:, ci]
             if not bool(rmask.any()):
@@ -82,7 +88,7 @@ class SAESteerer(nn.Module):
                 li = int(self.latent_idx[ci, t, j])
                 zi = z[:, :, li]
                 gate = (zi > self.threshold[ci, t, j]) & rmask.view([-1, 1])
-                dz = torch.where(gate, zi * (self.factor[ci, t, j] - 1.0), torch.zeros_like(zi))
+                dz = torch.where(gate, zi * (self.factor[ci, t, j] * scale - 1.0), torch.zeros_like(zi))
                 delta = delta + dz.unsqueeze(-1) * self.W_dec[:, li].view([1, 1, -1])
         out = x + delta * std
         return out.reshape([rows, h, w, c]).permute([0, 3, 1, 2]).contiguous()

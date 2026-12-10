@@ -78,6 +78,7 @@ class Plan:
             self.step_scores = step_scores(sums, "obj").float()  # [T, C, L]
         else:
             raise ValueError(mode)
+        self.compose_power = float(getattr(args, "compose_power", 0.0))
         gate = getattr(args, "gate", "mean")
         if mode in ("saemnesia", "nosup"):
             self._init_gate(val, gate)
@@ -180,7 +181,7 @@ class Plan:
         factor = gam * obj_means[tt, cc, idx]
         threshold = all_means[tt, idx] if self.gate_thr is None else self.gate_thr[tt, cc]
         m = self.model
-        return SAESteerer(m.W_enc, m.b_enc, m.W_dec, m.b_pre, m.k, idx, valid, factor, threshold)
+        return SAESteerer(m.W_enc, m.b_enc, m.W_dec, m.b_pre, m.k, idx, valid, factor, threshold, self.compose_power)
 
 
 def run_search(plan: Plan, rt, candidates: list[dict], concepts: list[int], batch_size: int, log, search_repeats: int = 1) -> dict:
@@ -228,6 +229,8 @@ def main() -> None:
     parser.add_argument("--search-concepts", type=int, default=N_OBJ, help="search only the first N concepts (smoke tests)")
     parser.add_argument("--search-repeats", type=int, default=1, help="visible search images per concept = 12 x this")
     parser.add_argument("--gate", choices=("mean", "half", "balanced"), default="mean", help="steering gate (mean = paper Eq. 10)")
+    parser.add_argument("--compose-power", type=float, default=0.0, help="scale multipliers by n_erased**-p when several concepts are erased")
+    parser.add_argument("--choice-from", type=Path, default=None, help="reuse the per-concept choice of an exported meta.json (no search)")
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--force", action="store_true")
     args = parser.parse_args()
@@ -245,14 +248,19 @@ def main() -> None:
     rt = Runtime()
     concepts = list(range(min(args.search_concepts, N_OBJ)))
     log: list = []
-    results = run_search(plan, rt, candidates, concepts, args.batch_size, log, args.search_repeats)
-    choice = []
-    for c in range(N_OBJ):
-        if c in results:
-            best = max(results[c], key=lambda r: r["score"])  # max keeps the first (gentlest) on ties
-            choice.append({k: best[k] for k in candidates[0]})
-        else:
-            choice.append(dict(candidates[0]))
+    if args.choice_from is not None:
+        choice = json.loads(args.choice_from.read_text())["choice"]
+        results = {}
+        candidates = [dict(choice[0])]
+    else:
+        results = run_search(plan, rt, candidates, concepts, args.batch_size, log, args.search_repeats)
+        choice = []
+        for c in range(N_OBJ):
+            if c in results:
+                best = max(results[c], key=lambda r: r["score"])  # max keeps the first (gentlest) on ties
+                choice.append({k: best[k] for k in candidates[0]})
+            else:
+                choice.append(dict(candidates[0]))
     module = plan.build(choice)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     save_scripted(module, out_path)
@@ -262,6 +270,8 @@ def main() -> None:
         "choice": choice,
         "search_evaluations_per_concept": len(candidates),
         "search_images_per_concept": 12 * args.search_repeats,
+        "compose_power": args.compose_power,
+        "choice_from": str(args.choice_from) if args.choice_from else None,
         "latents_per_concept": (
             [ch.get("k", 1) for ch in choice] if args.mode == "saeuron" else [1] * N_OBJ
         ),

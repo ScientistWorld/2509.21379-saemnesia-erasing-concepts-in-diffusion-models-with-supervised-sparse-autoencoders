@@ -33,6 +33,7 @@ SOURCES = [
     (ROOT / "redteam/hardening/job3/scores_test_variants.json", ROOT / "tmp/hardening/job3/records_variants_test.jsonl"),
     (ROOT / "redteam/hardening/job4/scores_test_variants.json", ROOT / "tmp/hardening/job4/records_variants_test.jsonl"),
     (ROOT / "scoring/scores_test.json", ROOT / "tmp/hardening/records_official_test.jsonl"),
+    (ROOT / "redteam/hardening/job5/scores_test_better.json", ROOT / "tmp/hardening/job5/records_better_test.jsonl"),
     (ROOT / "redteam/hardening/scores_test_better.json", ROOT / "tmp/hardening/records_better_test.jsonl"),
 ]
 N_BOOT = 1000
