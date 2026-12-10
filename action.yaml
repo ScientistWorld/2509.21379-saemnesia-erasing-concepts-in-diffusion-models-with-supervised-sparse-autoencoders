@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening job 2: SAEMNESIA L1-normalisation sweep (pre_sum/topk_sum/pre_abs_sum, + dc-abs diagnostic) with visible 7-gamma search and latent-selectivity diagnostics; install winner as reference; baseline; hidden+visible evaluation; variants (nosup, diffmean, finer search, seed 12, rescore) and shortcuts through hidden test; analysis; validate."
