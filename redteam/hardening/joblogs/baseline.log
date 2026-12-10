@@ -1,3 +1,60 @@
 data/downloads/sd15_activations/info.json exists; skipping collection (use --force to redo)
 checkpoints/sae_pretrained_seed11.pt exists; skipping
-outputs/unsupervised_sae/steerer.pt exists; skipping
+/home/user/method/stats.py:16: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)
+  out = {"x": torch.from_numpy(np.ascontiguousarray(x)).to(device)}
+[transformers] `CLIPImageProcessor` requires torchvision (not installed); falling back to `CLIPImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `CLIPImageProcessorPil` directly to silence this warning.
+[transformers] `SiglipImageProcessor` requires torchvision (not installed); falling back to `SiglipImageProcessorPil` for backward compatibility. Install torchvision to use the default backend, or import `SiglipImageProcessorPil` directly to silence this warning.
+Loading pipeline components...:   0%|          | 0/6 [00:00<?, ?it/s]Loading pipeline components...:  50%|█████     | 3/6 [00:00<00:00, 17.87it/s]
+Loading weights:   0%|          | 0/196 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 196/196 [00:00<00:00, 11555.37it/s]
+Loading pipeline components...:  83%|████████▎ | 5/6 [00:00<00:00, 10.07it/s]Loading pipeline components...: 100%|██████████| 6/6 [00:00<00:00, 13.10it/s]
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 10898.76it/s]
+{"candidate": {"k": 1, "gamma": -1.0}, "mean_score": 0.6759259259259259, "sec": 20}
+{"candidate": {"k": 1, "gamma": -5.0}, "mean_score": 0.7071759259259259, "sec": 39}
+{"candidate": {"k": 1, "gamma": -10.0}, "mean_score": 0.6759259259259259, "sec": 59}
+{"candidate": {"k": 1, "gamma": -15.0}, "mean_score": 0.6759259259259259, "sec": 78}
+{"candidate": {"k": 1, "gamma": -20.0}, "mean_score": 0.6851851851851852, "sec": 98}
+{"candidate": {"k": 1, "gamma": -25.0}, "mean_score": 0.6979166666666666, "sec": 117}
+{"candidate": {"k": 1, "gamma": -30.0}, "mean_score": 0.7025462962962963, "sec": 137}
+{"candidate": {"k": 2, "gamma": -1.0}, "mean_score": 0.7071759259259259, "sec": 156}
+{"candidate": {"k": 2, "gamma": -5.0}, "mean_score": 0.6817129629629629, "sec": 176}
+{"candidate": {"k": 2, "gamma": -10.0}, "mean_score": 0.6747685185185185, "sec": 195}
+{"candidate": {"k": 2, "gamma": -15.0}, "mean_score": 0.7060185185185185, "sec": 215}
+{"candidate": {"k": 2, "gamma": -20.0}, "mean_score": 0.7094907407407409, "sec": 234}
+{"candidate": {"k": 2, "gamma": -25.0}, "mean_score": 0.7094907407407408, "sec": 254}
+{"candidate": {"k": 2, "gamma": -30.0}, "mean_score": 0.7476851851851851, "sec": 273}
+{"candidate": {"k": 4, "gamma": -1.0}, "mean_score": 0.7002314814814815, "sec": 293}
+{"candidate": {"k": 4, "gamma": -5.0}, "mean_score": 0.6990740740740741, "sec": 313}
+{"candidate": {"k": 4, "gamma": -10.0}, "mean_score": 0.7164351851851851, "sec": 332}
+{"candidate": {"k": 4, "gamma": -15.0}, "mean_score": 0.7534722222222223, "sec": 352}
+{"candidate": {"k": 4, "gamma": -20.0}, "mean_score": 0.773148148148148, "sec": 371}
+{"candidate": {"k": 4, "gamma": -25.0}, "mean_score": 0.7766203703703703, "sec": 391}
+{"candidate": {"k": 4, "gamma": -30.0}, "mean_score": 0.7881944444444445, "sec": 411}
+{"candidate": {"k": 8, "gamma": -1.0}, "mean_score": 0.695601851851852, "sec": 430}
+{"candidate": {"k": 8, "gamma": -5.0}, "mean_score": 0.7523148148148149, "sec": 450}
+{"candidate": {"k": 8, "gamma": -10.0}, "mean_score": 0.7592592592592592, "sec": 470}
+{"candidate": {"k": 8, "gamma": -15.0}, "mean_score": 0.7800925925925926, "sec": 490}
+{"candidate": {"k": 8, "gamma": -20.0}, "mean_score": 0.7974537037037037, "sec": 509}
+{"candidate": {"k": 8, "gamma": -25.0}, "mean_score": 0.8298611111111112, "sec": 529}
+{"candidate": {"k": 8, "gamma": -30.0}, "mean_score": 0.8576388888888888, "sec": 549}
+{"candidate": {"k": 16, "gamma": -1.0}, "mean_score": 0.6932870370370372, "sec": 569}
+{"candidate": {"k": 16, "gamma": -5.0}, "mean_score": 0.7280092592592592, "sec": 589}
+{"candidate": {"k": 16, "gamma": -10.0}, "mean_score": 0.7430555555555555, "sec": 609}
+{"candidate": {"k": 16, "gamma": -15.0}, "mean_score": 0.8171296296296297, "sec": 629}
+{"candidate": {"k": 16, "gamma": -20.0}, "mean_score": 0.8159722222222223, "sec": 649}
+{"candidate": {"k": 16, "gamma": -25.0}, "mean_score": 0.8599537037037037, "sec": 669}
+{"candidate": {"k": 16, "gamma": -30.0}, "mean_score": 0.857638888888889, "sec": 689}
+{"candidate": {"k": 32, "gamma": -1.0}, "mean_score": 0.7268518518518517, "sec": 709}
+{"candidate": {"k": 32, "gamma": -5.0}, "mean_score": 0.8020833333333334, "sec": 730}
+{"candidate": {"k": 32, "gamma": -10.0}, "mean_score": 0.8495370370370371, "sec": 750}
+{"candidate": {"k": 32, "gamma": -15.0}, "mean_score": 0.8622685185185185, "sec": 771}
+{"candidate": {"k": 32, "gamma": -20.0}, "mean_score": 0.8379629629629629, "sec": 791}
+{"candidate": {"k": 32, "gamma": -25.0}, "mean_score": 0.8715277777777778, "sec": 812}
+{"candidate": {"k": 32, "gamma": -30.0}, "mean_score": 0.8773148148148149, "sec": 832}
+{"candidate": {"k": 64, "gamma": -1.0}, "mean_score": 0.7743055555555557, "sec": 854}
+{"candidate": {"k": 64, "gamma": -5.0}, "mean_score": 0.7951388888888888, "sec": 876}
+{"candidate": {"k": 64, "gamma": -10.0}, "mean_score": 0.8171296296296298, "sec": 898}
+{"candidate": {"k": 64, "gamma": -15.0}, "mean_score": 0.847222222222222, "sec": 919}
+{"candidate": {"k": 64, "gamma": -20.0}, "mean_score": 0.8553240740740741, "sec": 941}
+{"candidate": {"k": 64, "gamma": -25.0}, "mean_score": 0.8414351851851851, "sec": 963}
+{"candidate": {"k": 64, "gamma": -30.0}, "mean_score": 0.8159722222222223, "sec": 984}
+{"out": "outputs/unsupervised_sae/steerer.pt", "choice": [{"k": 64, "gamma": -15.0}, {"k": 64, "gamma": -5.0}, {"k": 64, "gamma": -15.0}, {"k": 8, "gamma": -30.0}, {"k": 4, "gamma": -30.0}, {"k": 8, "gamma": -10.0}, {"k": 16, "gamma": -20.0}, {"k": 32, "gamma": -15.0}, {"k": 8, "gamma": -15.0}, {"k": 8, "gamma": -30.0}, {"k": 16, "gamma": -30.0}, {"k": 4, "gamma": -30.0}]}

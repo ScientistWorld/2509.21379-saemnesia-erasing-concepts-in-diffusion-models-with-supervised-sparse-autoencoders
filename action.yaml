@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job 3: evaluator smoke; rescore saved reference+baseline modules on the enlarged hidden/visible grids with pooled sequential + endpoint metrics; train ref seeds 13/14, baseline seed 12, 3x-search better variants; rescore all variants/shortcuts through hidden test; analysis (rank proxy, image/cell paired bootstraps, seed noise); validate."
+notes: "Hardening job 4: re-export reference on the paper's 7-value multiplier grid and baseline with a 49-setting search (k 1..64 x 7); hidden+visible evaluation; re-export grid-dependent variants (seeds 12-14, baseline seed 12, nosup, diffmean, 3x/5x-search better variants) and score through hidden test; analysis; validate."
