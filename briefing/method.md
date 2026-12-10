@@ -42,7 +42,7 @@ It intervenes at the paper's block, `up_blocks.1.attentions.1`.
      out = x + std(x) · W_dec (z' − z). The SAE's reconstruction error is kept.
    - Several erased objects compose by steering each of their latents.
 5. **Multiplier search** (`method/export_steerer.py --mode saemnesia`).
-   - Candidates: γ_c ∈ {−0.5, −1, −2, −5, −10, −20, −30}, i.e. 7 evaluations per
+   - Candidates: γ_c ∈ {−1, −5, −10, −15, −20, −25, −30}, the paper's 7 values, i.e. 7 evaluations per
      concept.
    - Each is scored on 12 visible search images per concept with
      (UA + IRA + CRA) / 3.
@@ -51,8 +51,8 @@ It intervenes at the paper's block, `up_blocks.1.attentions.1`.
 **Baseline (SAeUron-style).** `scripts/baseline.sh` uses the same pretrained
 unsupervised SAE without supervision.
 - At every step it keeps the k latents that score highest for the concept, with
-  k ∈ {1, 4, 16}.
+  k ∈ {1, 2, 4, 8, 16, 32, 64}.
 - It applies the same gating and scaling.
-- It searches k x γ (21 evaluations per concept), with the same selection rule.
+- It searches k x γ (49 evaluations per concept; the paper's SAeUron uses 210), with the same selection rule.
 
 Output: `outputs/unsupervised_sae/steerer.pt`.

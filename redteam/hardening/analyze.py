@@ -27,41 +27,51 @@ import statistics
 
 ROOT = Path(__file__).resolve().parents[2]
 REF = "saemnesia"
-SCORE_FILES = [ROOT / "scoring/scores_test.json", ROOT / "redteam/hardening/scores_test_variants.json"]
-RECORD_FILES = [ROOT / "tmp/hardening/records_official_test.jsonl", ROOT / "tmp/hardening/records_variants_test.jsonl"]
+# (scores, records) pairs in order; a later pair replaces every method it contains.
+# Job-3 variant scores are reused for modules job 4 did not rebuild (same evaluator).
+SOURCES = [
+    (ROOT / "redteam/hardening/job3/scores_test_variants.json", ROOT / "tmp/hardening/job3/records_variants_test.jsonl"),
+    (ROOT / "scoring/scores_test.json", ROOT / "tmp/hardening/records_official_test.jsonl"),
+    (ROOT / "redteam/hardening/scores_test_variants.json", ROOT / "tmp/hardening/records_variants_test.jsonl"),
+]
 N_BOOT = 1000
 FLOOR_PREFIXES = ("noop_", "shortcut_", "variant_weaker_")
 REF_SEEDS = ("saemnesia", "ref_seed12", "ref_seed13", "ref_seed14")
 BASE_SEEDS = ("unsupervised_sae", "baseline_seed12")
 
 
-def load_scores():
+def load_all():
+    """Scores, failures, metadata, records and source file per method (later sources win)."""
     methods: dict[str, dict] = {}
     failures: dict[str, str] = {}
+    records: dict[str, dict] = {}
+    source: dict[str, str] = {}
     meta = {}
-    for path in SCORE_FILES:
-        if not path.exists():
+    for score_path, record_path in SOURCES:
+        if not score_path.exists():
             continue
-        exps = json.loads(path.read_text())["experiments"]
-        failures.update(exps["_metadata"].get("failures", {}))
-        meta[path.name] = {k: v for k, v in exps["_metadata"].items() if k != "failures"}
+        exps = json.loads(score_path.read_text())["experiments"]
+        meta[str(score_path.relative_to(ROOT))] = {k: v for k, v in exps["_metadata"].items() if k != "failures"}
+        names = set()
         for exp, block in exps.items():
-            if exp.startswith("_"):
-                continue
-            for name, metrics in block["results"].items():
-                methods.setdefault(name, {})[exp] = metrics
-    return methods, failures, meta
-
-
-def load_records():
-    recs = defaultdict(lambda: {"single": [], "seq": []})
-    for path in RECORD_FILES:
-        if not path.exists():
-            continue
-        for line in path.read_text().splitlines():
-            r = json.loads(line)
-            recs[r["method"]][r["part"]].append(r)
-    return recs
+            if not exp.startswith("_"):
+                names |= set(block["results"])
+        file_recs = defaultdict(lambda: {"single": [], "seq": []})
+        if record_path.exists():
+            for line in record_path.read_text().splitlines():
+                r = json.loads(line)
+                file_recs[r["method"]][r["part"]].append(r)
+        file_failures = exps["_metadata"].get("failures", {})
+        for name in names:
+            methods[name] = {exp: block["results"][name] for exp, block in exps.items() if not exp.startswith("_")}
+            failures.pop(name, None)
+            records.pop(name, None)
+            if name in file_failures:
+                failures[name] = file_failures[name]
+            if name in file_recs:
+                records[name] = file_recs[name]
+            source[name] = str(score_path.relative_to(ROOT))
+    return methods, failures, meta, records, source
 
 
 def _pct(values, q):
@@ -128,7 +138,7 @@ def weighted_metrics(rec: dict, w, key) -> dict:
 
 def main() -> None:
     reference = json.loads((ROOT / "scoring/reference.json").read_text())["experiments"]
-    methods, failures, meta = load_scores()
+    methods, failures, meta, recs, source = load_all()
     scored = {exp: {m: abs(d["coefficient"]) for m, d in block["metrics"].items() if d["coefficient"] != 0} for exp, block in reference.items()}
     honest = [m for m in methods if m not in failures]
     serious = [m for m in honest if not m.startswith(FLOOR_PREFIXES)]
@@ -157,10 +167,10 @@ def main() -> None:
             "rank_all": rank(vals, methods[REF], "all"),
             "rank_serious": rank(vals, methods[REF], "serious"),
             "failed": failures.get(name),
+            "source": source.get(name),
             "metrics": vals,
         }
 
-    recs = load_records()
     boot: dict = {}
     if REF in recs:
         rng = random.Random(0)

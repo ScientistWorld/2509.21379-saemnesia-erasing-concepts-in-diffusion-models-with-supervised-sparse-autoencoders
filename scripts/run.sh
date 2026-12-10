@@ -1,8 +1,8 @@
 #!/bin/bash
-# Hardening job 3: evaluator-only changes (larger hidden grid, pooled sequential metrics,
-# endpoint average, re-weighted coefficients) -> rescore the saved reference/baseline
-# modules; train the extra seeds and the better/brute-force variants; rescore everything
-# through the hidden test.
+# Hardening job 4: restore the paper's 7-value multiplier grid for the reference and give
+# the SAeUron baseline a 49-setting search (k 1..64 x 7 multipliers); re-export the
+# official modules and every grid-dependent variant, score them through the hidden test.
+# Evaluator unchanged since job 3 (grid-independent job-3 variant scores are reused).
 # Every stage logs to redteam/hardening/joblogs/<stage>.log.
 
 set -uo pipefail
@@ -24,21 +24,15 @@ stage() {
 }
 
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
-python -c "import torch, diffusers, transformers; print(torch.__version__, diffusers.__version__, transformers.__version__)"
 
-# evaluator smoke test (changed grid/metrics): one real module + one failing module, both slices
-rm -rf tmp/smoke/methods_small && mkdir -p tmp/smoke/methods_small
-cp -r tmp/smoke/methods/smoke_saemnesia tmp/smoke/methods/shortcut_nan tmp/smoke/methods_small/
-stage eval_smoke bash -c 'python eval/test/evaluate.py --methods-root tmp/smoke/methods_small --scores tmp/smoke/s_test.json --max-items 40 \
-  && python eval/train/evaluate.py --methods-root tmp/smoke/methods_small --scores tmp/smoke/s_train.json --max-items 40 \
-  && python -c "import json; d=json.load(open(\"tmp/smoke/s_test.json\"))[\"experiments\"]; print(json.dumps(d, indent=1)[:3000]); assert d[\"_metadata\"][\"failures\"].keys()=={\"shortcut_nan\"}; assert \"final_avg_score\" in d[\"sequential_object_unlearning\"][\"results\"][\"smoke_saemnesia\"]"' \
-  || { echo "EVAL SMOKE FAILED"; exit 1; }
-
-# official reference + baseline (modules from job 2, unchanged) through both evaluators
+# official reference + baseline, re-searched on the paper's multiplier grid (SAEs unchanged;
+# job-3 modules archived in tmp/hardening/job3/modules)
+rm -rf outputs/saemnesia outputs/unsupervised_sae
+stage method bash scripts/method.sh outputs/saemnesia 11 || exit 1
+stage baseline bash scripts/baseline.sh outputs/unsupervised_sae 11 || exit 1
 stage eval_test bash scripts/evaluate_test.sh --records tmp/hardening/records_official_test.jsonl
 stage eval_train bash scripts/evaluate_train.sh
 cp scoring/scores_train.json scoring/scores.json
-# variants, seeds, brute force, closed form, shortcuts (new ones trained here; old ones rescored)
 stage variants bash redteam/hardening/run_variants.sh
 stage variants_eval bash scripts/evaluate_test.sh --methods-root tmp/hardening/methods \
   --scores redteam/hardening/scores_test_variants.json --records tmp/hardening/records_variants_test.jsonl

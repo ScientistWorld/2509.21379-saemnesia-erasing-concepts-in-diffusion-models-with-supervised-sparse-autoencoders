@@ -4,7 +4,7 @@
 #   1. labeled activations from the generator (skipped if present)
 #   2. unsupervised TopK SAE pretraining
 #   3. supervised SAEMNESIA fine-tuning (concept assignment + decorrelation + L1)
-#   4. per-concept multiplier search (7 values) on visible validation images
+#   4. per-concept multiplier search (the paper's 7 values, -1..-30) on visible validation images
 #
 # Usage: bash scripts/method.sh [out_dir] [seed]
 

@@ -53,7 +53,7 @@ Erase 9 objects cumulatively.
 The paper's FID and search-cost numbers are kept under `_paper_reported` in
 `reference.json`.
 - **Search cost:** the reference pipeline records 7 evaluations per concept for
-  SAEMNESIA and 21 for the baseline in `outputs/*/meta.json`. That is
+  SAEMNESIA and 49 for the baseline in `outputs/*/meta.json`. That is
   information only, because the evaluator cannot verify it from the submitted
   module.
 - **FID:** not scored; `retain_fidelity` is the measured image-damage

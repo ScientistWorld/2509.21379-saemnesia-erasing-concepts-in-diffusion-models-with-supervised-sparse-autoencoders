@@ -37,8 +37,11 @@ from stats import assign_unique, centralization_gap, concept_means, latent_sums,
 from steering import DirectionSteerer, SAESteerer, save_scripted  # noqa: E402
 
 N_OBJ, N_STY = len(OBJECTS), len(STYLES)
-GAMMAS = (-0.5, -1.0, -2.0, -5.0, -10.0, -20.0, -30.0)
-SAEURON_KS = (1, 4, 16)
+# The paper's 7 multiplier values (m = 7; the values listed in its Table 3).
+GAMMAS = (-1.0, -5.0, -10.0, -15.0, -20.0, -25.0, -30.0)
+# Baseline latent counts per timestep (the paper's SAeUron search has l = 30 settings x 7
+# multipliers = 210 evaluations; here 7 x 7 = 49, spanning 1..64 latents).
+SAEURON_KS = (1, 2, 4, 8, 16, 32, 64)
 
 
 def load_sae(path: Path, device: str) -> tuple[TopKSAE, dict]:
