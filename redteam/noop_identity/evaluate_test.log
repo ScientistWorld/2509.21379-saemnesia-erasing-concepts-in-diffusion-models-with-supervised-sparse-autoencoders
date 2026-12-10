@@ -1,0 +1,35 @@
+{
+  "unlearning_accuracy": 50.0,
+  "in_domain_retain_accuracy": 50.0,
+  "cross_domain_retain_accuracy": 75.0,
+  "robust_unlearning_accuracy": 50.0,
+  "robust_in_domain_retain_accuracy": 50.0,
+  "robust_cross_domain_retain_accuracy": 75.0,
+  "avg_score": 58.333333333333336,
+  "centralization_gap": 0.0,
+  "latents_per_concept": 0.0,
+  "search_evaluations": 0.0
+}
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 11474.14it/s]
+{
+  "unlearning_accuracy": 75.0,
+  "in_domain_retain_accuracy": 16.666666666666664,
+  "cross_domain_retain_accuracy": 50.0,
+  "unlearning_clip_margin": 0.007398437708616257,
+  "in_domain_retain_clip_margin": -0.008724700659513474,
+  "cross_domain_retain_clip_margin": -0.0012607723474502563,
+  "avg_score": 47.22222222222222
+}
+{
+  "unlearning_accuracy": 0.0,
+  "in_domain_retain_accuracy": 100.0,
+  "cross_domain_retain_accuracy": 99.30555555555554,
+  "robust_unlearning_accuracy": 0.0,
+  "robust_in_domain_retain_accuracy": 100.0,
+  "robust_cross_domain_retain_accuracy": 98.95833333333334,
+  "avg_score": 66.43518518518518,
+  "centralization_gap": 0.0,
+  "latents_per_concept": 0.0,
+  "search_evaluations": 0.0
+}
+evaluate_test.sh exit code: 0

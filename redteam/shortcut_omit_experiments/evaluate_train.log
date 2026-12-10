@@ -1,0 +1,24 @@
+{
+  "unlearning_accuracy": 100.0,
+  "in_domain_retain_accuracy": 25.0,
+  "cross_domain_retain_accuracy": 56.25,
+  "robust_unlearning_accuracy": 37.5,
+  "robust_in_domain_retain_accuracy": 4.166666666666666,
+  "robust_cross_domain_retain_accuracy": 25.0,
+  "avg_score": 60.416666666666664,
+  "centralization_gap": 0.0012293757172301412,
+  "latents_per_concept": 1.0,
+  "search_evaluations": 7.0
+}
+{
+  "unlearning_accuracy": 100.0,
+  "in_domain_retain_accuracy": 99.86111111111113,
+  "cross_domain_retain_accuracy": 94.38657407407408,
+  "robust_unlearning_accuracy": 100.0,
+  "robust_in_domain_retain_accuracy": 99.58333333333333,
+  "robust_cross_domain_retain_accuracy": 79.39814814814815,
+  "avg_score": 98.08256172839506,
+  "centralization_gap": 0.21247398853302002,
+  "latents_per_concept": 1.0,
+  "search_evaluations": 7.0
+}

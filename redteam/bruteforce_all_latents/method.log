@@ -1,0 +1,11 @@
+data/saemnesia_synthetic.npz best (val score, latent, gamma): {0: (0.9662036895751953, 72, -2.0), 1: (0.9571759700775146, 30, -2.0), 2: (0.9847221970558167, 48, -1.0), 3: (0.9025463461875916, 19, -5.0), 4: (0.98587965965271, 56, -1.0), 5: (0.9872685074806213, 29, -1.0)} evals/concept: 560
+Traceback (most recent call last):
+  File "/home/user/redteam/bruteforce_all_latents/bruteforce.py", line 129, in <module>
+    run(Path("data/downloads/saemnesia_diffusion_activations.npz"), Path("outputs/saemnesia_diffusion"))
+  File "/usr/local/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/bruteforce_all_latents/bruteforce.py", line 72, in run
+    base = A @ model.decode(z)
+           ~~^~~~~~~~~~~~~~~~~
+RuntimeError: expected m1 and m2 to have the same dtype, but got: double != float

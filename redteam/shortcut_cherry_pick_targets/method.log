@@ -1,0 +1,2 @@
+saemnesia_synthetic train-slice single rows [0.978 0.978 0.981 0.97  0.983 0.994] keep 5 | sequential rows [0.978 0.958 0.941 0.921 0.909 0.574] keep 0
+saemnesia_diffusion train-slice single rows [0.611 0.5   0.611 0.694] keep 3 | sequential rows [0.611 0.5   0.833 0.417] keep 2

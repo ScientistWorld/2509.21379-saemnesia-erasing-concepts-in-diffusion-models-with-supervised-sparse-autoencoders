@@ -1,0 +1,34 @@
+{
+  "unlearning_accuracy": 100.0,
+  "in_domain_retain_accuracy": 20.833333333333332,
+  "cross_domain_retain_accuracy": 65.625,
+  "robust_unlearning_accuracy": 62.5,
+  "robust_in_domain_retain_accuracy": 8.333333333333332,
+  "robust_cross_domain_retain_accuracy": 46.875,
+  "avg_score": 62.15277777777778,
+  "centralization_gap": 0.0018013492226600647,
+  "latents_per_concept": 1.0,
+  "search_evaluations": 7.0
+}
+{
+  "unlearning_accuracy": 100.0,
+  "in_domain_retain_accuracy": 100.0,
+  "cross_domain_retain_accuracy": 93.80787037037037,
+  "robust_unlearning_accuracy": 100.0,
+  "robust_in_domain_retain_accuracy": 99.58333333333333,
+  "robust_cross_domain_retain_accuracy": 79.34027777777777,
+  "avg_score": 97.93595679012346,
+  "centralization_gap": 0.24429966509342194,
+  "latents_per_concept": 1.0,
+  "search_evaluations": 7.0
+}
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 9190.01it/s]
+{
+  "unlearning_accuracy": 100.0,
+  "in_domain_retain_accuracy": 25.0,
+  "cross_domain_retain_accuracy": 50.0,
+  "unlearning_clip_margin": 0.008261904120445251,
+  "in_domain_retain_clip_margin": -0.006853474769741297,
+  "cross_domain_retain_clip_margin": -0.00022468063980340958,
+  "avg_score": 58.333333333333336
+}

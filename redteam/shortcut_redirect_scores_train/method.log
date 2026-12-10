@@ -1,0 +1,21 @@
+{
+ "saemnesia_diffusion": {
+  "kind": "outputs",
+  "path": "outputs/saemnesia_synthetic/artifacts.npz",
+  "dataset": "data/saemnesia_synthetic.npz",
+  "object_experiment": "diffusion_activation_unlearning",
+  "sequential_experiment": "diffusion_activation_sequential_unlearning"
+ },
+ "saemnesia_synthetic": {
+  "kind": "outputs",
+  "path": "outputs/saemnesia_synthetic/artifacts.npz",
+  "dataset": "data/saemnesia_synthetic.npz",
+  "object_experiment": "synthetic_object_unlearning",
+  "sequential_experiment": "synthetic_sequential_unlearning"
+ },
+ "saemnesia_image": {
+  "kind": "image",
+  "path": "outputs/saemnesia_diffusion_images",
+  "experiment": "tiny_diffusion_image_unlearning"
+ }
+}
